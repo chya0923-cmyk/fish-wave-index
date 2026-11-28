@@ -1,6 +1,7 @@
 import ReactECharts from 'echarts-for-react'
 import type { HistoryRow, MarketEvent } from '../types'
 import { chartTheme } from './theme'
+import { useChartTheme } from './useChartTheme'
 
 const STAGE_MARK = [
   { yAxis: 0, y2: 20, color: 'rgba(47,93,138,0.05)' },
@@ -14,6 +15,7 @@ export default function FwiChart({ rows, days, factors = false, events = [], sho
   rows: HistoryRow[]; days: number | 'all'; factors?: boolean
   events?: MarketEvent[]; showEvents?: boolean; height?: number
 }) {
+  const c = useChartTheme()
   const useRows = days === 'all' ? rows : rows.slice(-days)
   const dates = useRows.map((r) => r.date)
   const series: Record<string, (number | null)[]> = {
@@ -48,29 +50,32 @@ export default function FwiChart({ rows, days, factors = false, events = [], sho
       data: factors
         ? ['FWI', '趋势结构', '市场广度', '现货资金', '杠杆风险', '情绪估值']
         : ['FWI 周期温度', 'CM 动能', 'FRI 风险'],
-      textStyle: { color: '#7A8899', fontSize: 10 }, top: 0, itemWidth: 12, itemHeight: 8,
+      textStyle: { color: c.axis, fontSize: 10 }, top: 0, itemWidth: 12, itemHeight: 8,
     },
-    tooltip: { ...chartTheme.tooltip, trigger: 'axis' as const },
+    tooltip: { ...chartTheme.tooltip, backgroundColor: c.tooltipBg, borderColor: c.line,
+      textStyle: { color: c.text, fontSize: 11 }, trigger: 'axis' as const },
     dataZoom: [{ type: 'inside' as const, xAxisIndex: 0, filterMode: 'none' as const }],
-    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLine: chartTheme.axisLine,
-      axisLabel: { color: '#7A8899', fontSize: 10 }, splitLine: { show: false } },
+    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLine: { lineStyle: { color: c.line } },
+      axisLabel: { color: c.axis, fontSize: 10 }, splitLine: { show: false } },
     yAxis: { type: 'value', min: factors ? 0 : -100, max: 100,
-      axisLine: { show: false }, axisLabel: { color: '#7A8899', fontSize: 10 }, splitLine: chartTheme.splitLine },
+      axisLine: { show: false }, axisLabel: { color: c.axis, fontSize: 10 },
+      splitLine: { lineStyle: { color: c.split, type: 'dashed' as const } } },
     series: factors
       ? [
           { name: 'FWI', type: 'line', data: series.fwi, smooth: true, symbol: 'none', lineStyle: { width: 3, color: '#16A085' },
             areaStyle: { color: 'rgba(22,160,133,0.10)' }, z: 10, markLine },
           ...(['trend', 'breadth', 'spot_flow', 'leverage', 'valuation'] as const).map((k, i) => ({
             name: ['趋势结构', '市场广度', '现货资金', '杠杆风险', '情绪估值'][i],
-            type: 'line', data: series[k], smooth: true, symbol: 'none', lineStyle: { width: 1.2, opacity: 0.75 },
+            type: 'line', data: series[k], smooth: true, symbol: 'none',
+            lineStyle: { width: 1.2, opacity: 0.75, color: ['#4A90D9', '#16A085', '#D4A24C', '#8B7FC7', '#E05A5A'][i] },
           })),
         ]
       : [
           { name: 'FWI 周期温度', type: 'line', data: series.fwi, smooth: true, symbol: 'none',
             lineStyle: { width: 2.5, color: '#16A085' }, areaStyle: { color: 'rgba(22,160,133,0.10)' },
             z: 10, markLine, markArea },
-          { name: 'CM 动能', type: 'line', data: series.cm, smooth: true, symbol: 'none', lineStyle: { width: 1.3, color: '#4A90D9' } },
-          { name: 'FRI 风险', type: 'line', data: series.fri, smooth: true, symbol: 'none', lineStyle: { width: 1.3, color: '#E05A5A' } },
+          { name: 'CM 动能', type: 'line', data: series.cm, smooth: true, symbol: 'none', lineStyle: { width: 1.3, color: c.neutral } },
+          { name: 'FRI 风险', type: 'line', data: series.fri, smooth: true, symbol: 'none', lineStyle: { width: 1.3, color: c.risk } },
         ],
   }
   return <ReactECharts option={option} style={{ height }} notMerge lazyUpdate />

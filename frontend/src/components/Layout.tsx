@@ -1,5 +1,8 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import Logo from './Logo'
+import WeChatButton from './WeChatButton'
+import ThemeToggle from './ThemeToggle'
+import { useTheme } from '../hooks/useTheme'
 import { useLatest } from '../hooks/useData'
 
 const NAV = [
@@ -21,6 +24,7 @@ export function statusTone(status?: string) {
 
 export default function Layout() {
   const { data } = useLatest()
+  const { theme, toggle } = useTheme()
   const asOf = data?.as_of ? new Date(data.as_of).toLocaleString('zh-CN', { hour12: false }) : '—'
   const modelStatus = data?.status?.model_status ?? 'LOADING'
   const coverage = data?.status?.data_coverage?.ratio
@@ -35,9 +39,11 @@ export default function Layout() {
             <div className="mt-0.5 font-mono text-[9px] tracking-widest opacity-70">READ THE CYCLE. NOT JUST THE PRICE.</div>
           </div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-muted">
-            <span className="hidden sm:inline">AS OF <span className="text-slate-300">{asOf}</span></span>
+            <span className="hidden md:inline">AS OF <span className="text-slate-300">{asOf}</span></span>
             {coverage !== undefined && <span className="hidden rounded border border-line px-2 py-1 lg:inline">COV {(coverage * 100).toFixed(0)}%</span>}
-            <span className={`rounded border px-2 py-1 tracking-wider ${statusTone(modelStatus)}`}>{modelStatus}</span>
+            <span className={`hidden rounded border px-2 py-1 tracking-wider sm:inline ${statusTone(modelStatus)}`}>{modelStatus}</span>
+            <WeChatButton />
+            <ThemeToggle theme={theme} onToggle={toggle} />
           </div>
         </div>
         <nav className="mx-auto flex max-w-[1500px] gap-0.5 overflow-x-auto px-2 sm:px-4 lg:px-5">

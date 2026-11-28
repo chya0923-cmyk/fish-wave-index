@@ -40,7 +40,7 @@ export default function Gauge({ value, stageCn }: { value: number | null; stageC
           </filter>
         </defs>
         {/* track */}
-        <path d={arcPath(0, 100, R)} fill="none" stroke="#18212D" strokeWidth={26} strokeLinecap="butt" />
+        <path d={arcPath(0, 100, R)} fill="none" stroke="var(--chart-split)" strokeWidth={26} strokeLinecap="butt" />
         {/* five regime arcs */}
         {STAGE_COLORS.map((c, i) => (
           <path key={i} d={arcPath(i * 20, (i + 1) * 20, R)} fill="none" stroke={c}
@@ -52,9 +52,9 @@ export default function Gauge({ value, stageCn }: { value: number | null; stageC
           const a = polar(t, R + 15), b = polar(t, R - 15), lab = polar(t, R + 32)
           return (
             <g key={t}>
-              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#3A4A5C" strokeWidth="1.4" />
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--c-line)" strokeWidth="1.4" />
               <text x={lab.x} y={lab.y + 3} textAnchor="middle" fontSize="10"
-                fontFamily="JetBrains Mono, monospace" fill="#7A8899">{t}</text>
+                fontFamily="JetBrains Mono, monospace" fill="var(--chart-axis)">{t}</text>
             </g>
           )
         })}
@@ -62,9 +62,9 @@ export default function Gauge({ value, stageCn }: { value: number | null; stageC
         {value !== null && (
           <g filter="url(#glow)">
             <line x1={needleB.x} y1={needleB.y} x2={needleA.x} y2={needleA.y}
-              stroke="#E8F1F5" strokeWidth="2.6" strokeLinecap="round" />
-            <circle cx={needleA.x} cy={needleA.y} r="4.2" fill="#E8F1F5" />
-            <circle cx={CX} cy={CY} r="6" fill="#121923" stroke="#3A4A5C" strokeWidth="2" />
+              stroke="var(--chart-text)" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx={needleA.x} cy={needleA.y} r="4.2" fill="var(--chart-text)" />
+            <circle cx={CX} cy={CY} r="6" fill="var(--c-panel)" stroke="var(--c-line)" strokeWidth="2" />
           </g>
         )}
         {/* centre readout */}
@@ -72,11 +72,11 @@ export default function Gauge({ value, stageCn }: { value: number | null; stageC
           fontFamily="JetBrains Mono, monospace" fill={stageColor(value)}>
           {value === null ? '—' : fmtNum(value, 1)}
         </text>
-        <text x={CX} y={178} textAnchor="middle" fontSize="13" letterSpacing="2" fill="#E2E8F0">
+        <text x={CX} y={178} textAnchor="middle" fontSize="13" letterSpacing="2" fill="var(--chart-text)">
           {stageCn}
         </text>
         <text x={CX} y={198} textAnchor="middle" fontSize="10"
-          fontFamily="JetBrains Mono, monospace" fill="#7A8899">FWI · 周期温度 / 100</text>
+          fontFamily="JetBrains Mono, monospace" fill="var(--chart-axis)">FWI · 周期温度 / 100</text>
       </svg>
       <div className="mt-1 grid grid-cols-5 gap-1 px-1">
         {STAGE_LABELS.map((label, i) => (

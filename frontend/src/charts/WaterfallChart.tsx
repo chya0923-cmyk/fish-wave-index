@@ -1,6 +1,7 @@
 import ReactECharts from 'echarts-for-react'
 import type { AttributionWindow } from '../types'
 import { chartTheme } from './theme'
+import { useChartTheme } from './useChartTheme'
 
 /**
  * Floating waterfall of factor contributions to the FWI change.
@@ -13,8 +14,9 @@ import { chartTheme } from './theme'
  * ABOVE zero in green, with the exact numeric contribution as the label.
  */
 export default function WaterfallChart({ window, height = 320 }: { window: AttributionWindow; height?: number }) {
-  const up = '#16A085'
-  const down = '#E05A5A'
+  const c = useChartTheme()
+  const up = c.up
+  const down = c.risk
   type Item = { name: string; from: number; to: number; color: string; label: string; negative: boolean }
 
   const items: Item[] = []
@@ -54,7 +56,9 @@ export default function WaterfallChart({ window, height = 320 }: { window: Attri
     ...chartTheme,
     grid: { ...chartTheme.grid, left: 52, bottom: 52 },
     tooltip: {
-      ...chartTheme.tooltip, trigger: 'axis' as const, axisPointer: { type: 'shadow' as const },
+      ...chartTheme.tooltip, backgroundColor: c.tooltipBg, borderColor: c.line,
+      textStyle: { color: c.text, fontSize: 11 },
+      trigger: 'axis' as const, axisPointer: { type: 'shadow' as const },
       formatter: (params: unknown) => {
         const arr = params as { dataIndex: number }[]
         const i = arr[0]?.dataIndex ?? 0
@@ -62,18 +66,18 @@ export default function WaterfallChart({ window, height = 320 }: { window: Attri
       },
     },
     xAxis: {
-      type: 'category', data: labels, axisLine: chartTheme.axisLine,
-      axisLabel: { color: '#7A8899', fontSize: 10, interval: 0, rotate: labels.length > 6 ? 22 : 0 },
+      type: 'category', data: labels, axisLine: { lineStyle: { color: c.line } },
+      axisLabel: { color: c.axis, fontSize: 10, interval: 0, rotate: labels.length > 6 ? 22 : 0 },
       splitLine: { show: false },
     },
     yAxis: {
       type: 'value', min: 0, max: span, axisLine: { show: false },
       axisLabel: {
-        color: '#7A8899', fontSize: 10,
+        color: c.axis, fontSize: 10,
         formatter: (v: number) => (v + minY).toFixed(1),
       },
-      splitLine: chartTheme.splitLine,
-      name: 'FWI 变化', nameTextStyle: { color: '#7A8899', fontSize: 10 },
+      splitLine: { lineStyle: { color: c.split, type: 'dashed' as const } },
+      name: 'FWI 变化', nameTextStyle: { color: c.axis, fontSize: 10 },
     },
     series: [
       {
@@ -88,7 +92,7 @@ export default function WaterfallChart({ window, height = 320 }: { window: Attri
           label: it.negative ? { position: 'bottom' as const } : undefined,
         })),
         label: {
-          show: true, position: 'top' as const, color: '#E2E8F0', fontSize: 10,
+          show: true, position: 'top' as const, color: c.text, fontSize: 10,
           fontFamily: 'JetBrains Mono, monospace',
           formatter: (p: { dataIndex: number }) => items[p.dataIndex]?.label ?? '',
         },

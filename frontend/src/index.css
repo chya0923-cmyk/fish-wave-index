@@ -2,22 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+/* ---------- Theme tokens: dark (default) / light ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-base: 11 15 20;        /* #0B0F14 */
+  --c-panel: 18 25 35;       /* #121923 */
+  --c-line: 30 41 55;        /* #1E2937 */
+  --c-up: 22 160 133;        /* #16A085 */
+  --c-risk: 224 90 90;       /* #E05A5A */
+  --c-neutral: 74 144 217;   /* #4A90D9 */
+  --c-muted: 122 136 153;    /* #7A8899 */
+  --c-slate-100: 241 245 249;
+  --c-slate-200: 226 232 240;
+  --c-slate-300: 203 213 225;
+  --c-slate-400: 148 163 184;
+  --c-slate-500: 100 116 139;
+  --chart-axis: #7A8899;
+  --chart-line: #1E2937;
+  --chart-split: #18212D;
+  --chart-text: #E2E8F0;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --c-base: 244 247 251;
+  --c-panel: 255 255 255;
+  --c-line: 209 217 227;
+  --c-up: 13 124 100;
+  --c-risk: 198 60 60;
+  --c-neutral: 40 110 180;
+  --c-muted: 90 104 122;
+  --c-slate-100: 15 23 42;
+  --c-slate-200: 30 41 59;
+  --c-slate-300: 51 65 85;
+  --c-slate-400: 71 85 105;
+  --c-slate-500: 100 116 139;
+  --chart-axis: #5A6879;
+  --chart-line: #D1D9E3;
+  --chart-split: #E4E9F0;
+  --chart-text: #1E293B;
+}
+
 * { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 html, body, #root { min-height: 100%; }
 body {
   margin: 0;
-  background: #0B0F14;
-  color: #E2E8F0;
+  background: rgb(var(--c-base));
+  color: rgb(var(--c-slate-200));
   font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   overflow-x: hidden;
+  transition: background-color .18s ease, color .18s ease;
 }
-::selection { background: rgba(22, 160, 133, 0.35); color: #fff; }
+::selection { background: rgb(var(--c-up) / 0.28); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #0B0F14; }
-::-webkit-scrollbar-thumb { background: #1E2937; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #2A3A4D; }
-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }
+::-webkit-scrollbar-track { background: rgb(var(--c-base)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-muted) / 0.7); }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: .75;
+  cursor: pointer;
+}
+[data-theme='dark'] input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }
 pre { font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
 
 /* Mobile: real layout change, not just a scaled desktop page. */
