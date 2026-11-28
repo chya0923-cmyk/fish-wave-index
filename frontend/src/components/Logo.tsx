@@ -2,7 +2,7 @@ export default function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       <img
-        src="/avatar.jpg"
+        src="avatar.jpg"
         alt="FISH WAVE INDEX 头像"
         className="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
       />
