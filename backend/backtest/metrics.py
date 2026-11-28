@@ -42,7 +42,12 @@ def mfe_mae(prices: List[float], entry: int, hold: int) -> Dict[str, Optional[fl
     if entry < 0 or entry + hold >= len(prices):
         return {"mfe_pct": None, "mae_pct": None}
     p0 = prices[entry]
-    window = prices[entry + 1: entry + hold + 1]
+    # Guard against missing/zero prices from incomplete history rows.
+    if not p0 or p0 <= 0:
+        return {"mfe_pct": None, "mae_pct": None}
+    window = [p for p in prices[entry + 1: entry + hold + 1] if p and p > 0]
+    if not window:
+        return {"mfe_pct": None, "mae_pct": None}
     return {
         "mfe_pct": round((max(window) / p0 - 1) * 100, 2),
         "mae_pct": round((min(window) / p0 - 1) * 100, 2),
