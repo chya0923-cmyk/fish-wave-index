@@ -14,24 +14,70 @@ export type LivePrices = {
   lastUpdate: number | null
 }
 
-type Provider = {
+type Pair = { BTC: LiveQuote; ETH: LiveQuote }
+
+/* ---------------- WebSocket providers (true real-time, tick-by-tick) ---------------- */
+
+type WsProvider = {
   name: string
-  fetch: () => Promise<{ BTC: LiveQuote; ETH: LiveQuote }>
+  url: string
+  subscribe?: (ws: WebSocket) => void
+  parse: (data: any) => Pair | null
 }
 
-async function getJson(url: string, timeout = 6000): Promise<any> {
+const WS_PROVIDERS: WsProvider[] = [
+  {
+    name: 'Binance',
+    url: 'wss://stream.binance.com:443/ws/btcusdt@ticker/ethusdt@ticker',
+    parse: (d) => {
+      if (!d || !d.s || !d.c) return null
+      const q: LiveQuote = { price: +d.c, change24h: d.P !== undefined ? +d.P : null, source: 'Binance', ts: Date.now() }
+      return d.s === 'BTCUSDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
+    },
+  },
+  {
+    name: 'OKX',
+    url: 'wss://ws.okx.com:8443/ws/v5/public',
+    subscribe: (ws) => ws.send(JSON.stringify({
+      op: 'subscribe', args: [{ channel: 'tickers', instId: 'BTC-USDT' }, { channel: 'tickers', instId: 'ETH-USDT' }],
+    })),
+    parse: (d) => {
+      if (d?.event === 'error' || !d?.data?.length) return null
+      const t = d.data[0]
+      const last = parseFloat(t.last), open = parseFloat(t.open24h)
+      if (!Number.isFinite(last)) return null
+      const q: LiveQuote = { price: last, change24h: open > 0 ? ((last / open) - 1) * 100 : null, source: 'OKX', ts: Date.now() }
+      return t.instId === 'BTC-USDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
+    },
+  },
+  {
+    name: 'Bybit',
+    url: 'wss://stream.bybit.com/v5/public/spot',
+    subscribe: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['tickers.BTCUSDT', 'tickers.ETHUSDT'] })),
+    parse: (d) => {
+      if (!d?.data) return null
+      const t = d.data
+      const last = parseFloat(t.lastPrice), open = parseFloat(t.openPrice)
+      if (!Number.isFinite(last)) return null
+      const q: LiveQuote = { price: last, change24h: open > 0 ? ((last / open) - 1) * 100 : null, source: 'Bybit', ts: Date.now() }
+      return t.symbol === 'BTCUSDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
+    },
+  },
+]
+
+/* ---------------- HTTP fallback providers (polled only if WS fails) ---------------- */
+
+async function getJson(url: string, timeout = 5000): Promise<any> {
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), timeout)
   try {
     const res = await fetch(url, { signal: ctl.signal, cache: 'no-store' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     return await res.json()
-  } finally {
-    clearTimeout(timer)
-  }
+  } finally { clearTimeout(timer) }
 }
 
-const PROVIDERS: Provider[] = [
+const HTTP_PROVIDERS: Array<{ name: string; fetch: () => Promise<Pair> }> = [
   {
     name: 'CoinGecko',
     fetch: async () => {
@@ -58,95 +104,94 @@ const PROVIDERS: Provider[] = [
       }
     },
   },
-  {
-    name: 'OKX',
-    fetch: async () => {
-      const [b, e] = await Promise.all([
-        getJson('https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT'),
-        getJson('https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT'),
-      ])
-      if (b?.code !== '0' || e?.code !== '0') throw new Error('bad payload')
-      const ts = Date.now()
-      const pct = (t: any) => {
-        const open = parseFloat(t.open24h), last = parseFloat(t.last)
-        return open > 0 ? ((last / open) - 1) * 100 : null
-      }
-      return {
-        BTC: { price: parseFloat(b.data[0].last), change24h: pct(b.data[0]), source: 'OKX', ts },
-        ETH: { price: parseFloat(e.data[0].last), change24h: pct(e.data[0]), source: 'OKX', ts },
-      }
-    },
-  },
-  {
-    name: 'Bybit',
-    fetch: async () => {
-      const d = await getJson('https://api.bybit.com/v5/market/tickers?category=spot')
-      if (d?.retCode !== 0) throw new Error('bad payload')
-      const find = (s: string) => d.result.list.find((x: any) => x.symbol === s)
-      const b = find('BTCUSDT'), e = find('ETHUSDT')
-      if (!b || !e) throw new Error('missing symbol')
-      const ts = Date.now()
-      const pct = (t: any) => {
-        const last = parseFloat(t.lastPrice), open = parseFloat(t.openPrice)
-        return open > 0 ? ((last / open) - 1) * 100 : null
-      }
-      return {
-        BTC: { price: parseFloat(b.lastPrice), change24h: pct(b), source: 'Bybit', ts },
-        ETH: { price: parseFloat(e.lastPrice), change24h: pct(e), source: 'Bybit', ts },
-      }
-    },
-  },
-  {
-    name: 'Kraken',
-    fetch: async () => {
-      const d = await getJson('https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD')
-      if (d?.error?.length || !d?.result) throw new Error('bad payload')
-      const ts = Date.now()
-      const read = (key: string) => {
-        const t = d.result[key]
-        if (!t) throw new Error('missing pair')
-        const last = parseFloat(t.c[0]), open = parseFloat(t.o)
-        if (!Number.isFinite(last)) throw new Error('bad price')
-        return { price: last, change24h: open > 0 ? ((last / open) - 1) * 100 : null, source: 'Kraken', ts }
-      }
-      // Kraken uses XBT for BTC; ETH key varies by response (XETHZUSD / ETHUSD).
-      const ethKey = Object.keys(d.result).find(k => k.includes('ETH')) ?? 'XETHZUSD'
-      return { BTC: read('XXBTZUSD'), ETH: read(ethKey) }
-    },
-  },
 ]
 
 /**
- * Polls free public market APIs from the browser (no keys). Falls back through
- * providers on failure. Rate-limited to `intervalMs` to respect free tiers.
+ * True real-time BTC/ETH quotes. Tries WebSocket providers first (push, ~1s),
+ * automatically reconnects / fails over, and falls back to HTTP polling only
+ * when no WebSocket can be established. No API keys, all free public endpoints.
  */
-export function useLivePrice(intervalMs = 5000, enabled = true) {
+export function useLivePrice(_intervalMs = 5000, enabled = true) {
   const [prices, setPrices] = useState<LivePrices>({ BTC: null, ETH: null, live: false, lastUpdate: null })
-  const providerIdx = useRef(0)
+  const [mode, setMode] = useState<'ws' | 'http' | 'none'>('none')
   const mounted = useRef(true)
-
-  const poll = useCallback(async () => {
-    if (!enabled) return
-    for (let attempt = 0; attempt < PROVIDERS.length; attempt++) {
-      const i = (providerIdx.current + attempt) % PROVIDERS.length
-      const p = PROVIDERS[i]
-      try {
-        const data = await p.fetch()
-        if (!mounted.current) return
-        providerIdx.current = i
-        setPrices({ ...data, live: true, lastUpdate: Date.now() })
-        return
-      } catch { /* try next provider */ }
-    }
-    if (mounted.current) setPrices(prev => ({ ...prev, live: false }))
-  }, [enabled])
 
   useEffect(() => {
     mounted.current = true
-    poll()
-    const id = setInterval(poll, intervalMs)
-    return () => { mounted.current = false; clearInterval(id) }
-  }, [poll, intervalMs])
+    if (!enabled) return
+    let ws: WebSocket | null = null
+    let pi = 0
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null
+    let pollTimer: ReturnType<typeof setInterval> | null = null
+    let disposed = false
 
-  return prices
+    const push = (partial: Pair) => {
+      if (!mounted.current || disposed) return
+      setPrices(prev => ({
+        BTC: partial.BTC ?? prev.BTC,
+        ETH: partial.ETH ?? prev.ETH,
+        live: true,
+        lastUpdate: Date.now(),
+      }))
+    }
+
+    const startHttp = () => {
+      if (disposed || pollTimer) return
+      setMode('http')
+      let hi = 0
+      const poll = async () => {
+        for (let a = 0; a < HTTP_PROVIDERS.length; a++) {
+          const p = HTTP_PROVIDERS[(hi + a) % HTTP_PROVIDERS.length]
+          try { const data = await p.fetch(); hi = (hi + a) % HTTP_PROVIDERS.length; push(data); return }
+          catch { /* next */ }
+        }
+        if (mounted.current) setPrices(prev => ({ ...prev, live: false }))
+      }
+      poll()
+      pollTimer = setInterval(poll, 3000)
+    }
+
+    const connect = () => {
+      if (disposed || pi >= WS_PROVIDERS.length) { startHttp(); return }
+      const provider = WS_PROVIDERS[pi]
+      try {
+        ws = new WebSocket(provider.url)
+        const opened = setTimeout(() => { if (ws?.readyState !== WebSocket.OPEN) { try { ws?.close() } catch {} } }, 6000)
+
+        ws.onopen = () => {
+          clearTimeout(opened)
+          if (disposed) return
+          setMode('ws')
+          provider.subscribe?.(ws!)
+        }
+        ws.onmessage = (e) => {
+          if (disposed) return
+          try {
+            const partial = provider.parse(JSON.parse(e.data))
+            if (partial) push(partial)
+          } catch { /* ignore non-ticker frames (e.g. subscribe acks) */ }
+        }
+        ws.onerror = () => { clearTimeout(opened) }
+        ws.onclose = () => {
+          clearTimeout(opened)
+          if (disposed) return
+          pi += 1
+          reconnectTimer = setTimeout(connect, 800)
+        }
+      } catch {
+        pi += 1
+        reconnectTimer = setTimeout(connect, 800)
+      }
+    }
+
+    connect()
+    return () => {
+      disposed = true
+      if (reconnectTimer) clearTimeout(reconnectTimer)
+      if (pollTimer) clearInterval(pollTimer)
+      if (ws) { try { ws.close() } catch {} }
+    }
+  }, [enabled])
+
+  return { ...prices, mode }
 }

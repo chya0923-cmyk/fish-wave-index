@@ -179,10 +179,10 @@ export default function Dashboard() {
       <Card>
         <CardHeader title="市场概况 / MARKET OVERVIEW"
           sub={livePrices.live
-            ? `BTC / ETH 每 5 秒刷新 · 来源 ${livePrices.BTC?.source ?? '免费公开接口'} · 其余为日线快照`
-            : 'BTC / ETH 实时源暂不可用，显示日线快照 · 其余数值来自免费公开接口'}
+            ? `${livePrices.mode === 'ws' ? 'WebSocket 逐笔实时推送' : '实时轮询'} · 来源 ${livePrices.BTC?.source ?? '免费公开接口'} · 其余为日线快照`
+            : '实时源暂不可用，显示日线快照 · 其余数值来自免费公开接口'}
           right={livePrices.lastUpdate
-            ? <span className="font-mono text-[10px] text-up">● LIVE {new Date(livePrices.lastUpdate).toLocaleTimeString('zh-CN', { hour12: false })}</span>
+            ? <span className="font-mono text-[10px] text-up">● LIVE {livePrices.mode === 'ws' ? 'STREAM' : ''} {new Date(livePrices.lastUpdate).toLocaleTimeString('zh-CN', { hour12: false })}</span>
             : undefined} />
         <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
           <LivePriceCard symbol="BTC" live={livePrices.BTC}
