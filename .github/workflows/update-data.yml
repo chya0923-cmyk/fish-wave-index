@@ -54,7 +54,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data data/raw data/pipeline_log.json backend/data/pipeline_log.json 2>/dev/null || true
+          # Add each path separately: a single non-existent pathspec makes the
+          # whole `git add` fail (staging nothing) and falsely reports "no changes".
+          git add public/data
+          git add data/raw 2>/dev/null || true
+          git add backend/data/pipeline_log.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "data: FWI 2.0 auto-update $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
