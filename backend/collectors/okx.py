@@ -47,6 +47,26 @@ class OKXCollector(BaseCollector):
         rows = data.get("data") or []
         return rows[0] if rows else None
 
+    def get_quote_24h(self, inst_id: str = "BTC-USDT") -> Dict[str, Any] | None:
+        """Return a normalised 24h quote. Used as fallback when Binance is
+        geo-blocked (HTTP 451) in some GitHub Actions regions."""
+        ticker = self.get_ticker(inst_id)
+        if not ticker:
+            return None
+        try:
+            last = float(ticker.get("last") or 0)
+            open24 = float(ticker.get("open24h") or 0)
+            return {
+                "price": last,
+                "change_24h_pct": round((last / open24 - 1) * 100, 3) if open24 else None,
+                "high_24h": float(ticker.get("high24h") or 0),
+                "low_24h": float(ticker.get("low24h") or 0),
+                "volume_24h_quote": float(ticker.get("volCcy24h") or 0),
+                "source": SOURCE_OKX,
+            }
+        except (ValueError, TypeError, ZeroDivisionError):
+            return None
+
     def verify_btc(self) -> Dict[str, Any]:
         ticker = self.get_ticker("BTC-USDT")
         funding = self.get_funding_rate("BTC-USDT-SWAP")

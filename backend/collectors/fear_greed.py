@@ -24,7 +24,7 @@ class FearGreedCollector(BaseCollector):
         if not rows:
             return pd.DataFrame()
         df = pd.DataFrame(rows)
-        df["timestamp"] = pd.to_datetime(df["timestamp"], unit="s", utc=True).dt.normalize()
+        df["timestamp"] = pd.to_datetime(pd.to_numeric(df["timestamp"]), unit="s", utc=True).dt.normalize()
         df["value"] = pd.to_numeric(df["value"], errors="coerce")
         df["classification"] = df.get("value_classification")
         return df.set_index("timestamp")[["value", "classification"]].sort_index()

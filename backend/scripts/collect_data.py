@@ -58,6 +58,9 @@ def collect() -> Dict[str, Any]:
         "collected_at": utc_now_iso(), "model_version": MODEL_VERSION,
     }
 
+    # Initialise OKX early: it is the quote fallback when Binance is geo-blocked (451).
+    okx = OKXCollector()
+
     # --- Binance (primary) ---
     binance = BinanceCollector()
     try:
@@ -88,10 +91,19 @@ def collect() -> Dict[str, Any]:
         logger.exception("Binance collection failed")
         binance.status["status"] = "error"
         binance.status["last_error"] = str(exc)[:300]
+
+    # Quote fallback: if Binance ticker is unavailable (e.g. geo-block 451 in
+    # certain Actions regions), use OKX public quotes. The source is labelled.
+    for key, okx_inst in (("btc", "BTC-USDT"), ("eth", "ETH-USDT")):
+        if not market[key]:
+            quote = okx.get_quote_24h(okx_inst)
+            if quote:
+                market[key] = quote
+                logger.info("Used OKX fallback quote for %s", key)
     statuses.append(dict(binance.status))
 
     # --- Bybit / OKX (auxiliary, never merged) ---
-    for collector, fn in ((BybitCollector(), "verify_btc"), (OKXCollector(), "verify_btc")):
+    for collector, fn in ((BybitCollector(), "verify_btc"), (okx, "verify_btc")):
         try:
             info = getattr(collector, fn)()
             market["cross_check"].append(info)
@@ -113,17 +125,22 @@ def collect() -> Dict[str, Any]:
             save_frame(df, f"coinpaprika_asset_{sym}")
         # Fetch 3-year Binance daily K-lines for TOP-N constituents. This is the
         # actual source for breadth EMA50/SMA200 (CoinPaprika history is capped).
-        for asset in result["universe"]:
-            sym = asset["symbol"]
-            pair = f"{sym}USDT"
-            if sym in ("BTC", "ETH"):
-                continue
-            try:
-                alt = binance.get_klines(pair, "1d", 3)
-                if not alt.empty:
-                    save_frame(alt, f"binance_asset_{sym}")
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("No Binance pair for %s: %s", sym, str(exc)[:100])
+        # If Binance is geo-blocked in this runner region, skip rather than
+        # wasting retries on every asset - existing CSV history is retained.
+        if binance.status.get("status") == "ok":
+            for asset in result["universe"]:
+                sym = asset["symbol"]
+                pair = f"{sym}USDT"
+                if sym in ("BTC", "ETH"):
+                    continue
+                try:
+                    alt = binance.get_klines(pair, "1d", 3)
+                    if not alt.empty:
+                        save_frame(alt, f"binance_asset_{sym}")
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("No Binance pair for %s: %s", sym, str(exc)[:100])
+        else:
+            logger.warning("Binance unavailable - retaining existing TOP-N K-line history")
     except Exception as exc:  # noqa: BLE001
         logger.exception("CoinPaprika collection failed")
         paprika.status["status"] = "error"
