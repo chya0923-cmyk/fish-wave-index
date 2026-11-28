@@ -4,6 +4,8 @@ import {
   useLatest, useHistory, useHistoryWeekly, useHistoryMonthly, useEvents,
 } from '../hooks/useData'
 import { Card, CardHeader, Stat, StatePill, Bar, KV, Sparkline } from '../components/Card'
+import LivePriceCard from '../components/LivePriceCard'
+import { useLivePrice } from '../hooks/useLivePrice'
 import Gauge, { stageColor } from '../components/Gauge'
 import FwiChart from '../charts/FwiChart'
 import { fmtMoney, fmtNum, deltaTone } from '../utils/format'
@@ -22,6 +24,7 @@ export default function Dashboard() {
   const { data: weekly } = useHistoryWeekly()
   const { data: monthly } = useHistoryMonthly()
   const { data: events } = useEvents()
+  const livePrices = useLivePrice(5000, true)
   const [range, setRange] = useState<number | 'all'>(90)
   const [tf, setTf] = useState<'D' | 'W' | 'M'>('D')
   const [showEvents, setShowEvents] = useState(true)
@@ -174,10 +177,18 @@ export default function Dashboard() {
 
       {/* Market overview */}
       <Card>
-        <CardHeader title="市场概况 / MARKET OVERVIEW" sub="全部数值来自免费公开接口，来源单独标注" />
+        <CardHeader title="市场概况 / MARKET OVERVIEW"
+          sub={livePrices.live
+            ? `BTC / ETH 每 5 秒刷新 · 来源 ${livePrices.BTC?.source ?? '免费公开接口'} · 其余为日线快照`
+            : 'BTC / ETH 实时源暂不可用，显示日线快照 · 其余数值来自免费公开接口'}
+          right={livePrices.lastUpdate
+            ? <span className="font-mono text-[10px] text-up">● LIVE {new Date(livePrices.lastUpdate).toLocaleTimeString('zh-CN', { hour12: false })}</span>
+            : undefined} />
         <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
-          <Stat label="BTC" value={fmtMoney(latest.market.btc.price)} sub={<span className={deltaTone(latest.market.btc.change_24h_pct ?? 0)}>{fmtNum(latest.market.btc.change_24h_pct, 2)}% · {latest.market.btc.source ?? '—'}</span>} />
-          <Stat label="ETH" value={fmtMoney(latest.market.eth.price)} sub={<span className={deltaTone(latest.market.eth.change_24h_pct ?? 0)}>{fmtNum(latest.market.eth.change_24h_pct, 2)}% · {latest.market.eth.source ?? '—'}</span>} />
+          <LivePriceCard symbol="BTC" live={livePrices.BTC}
+            fallback={{ price: latest.market.btc.price ?? null, change24h: latest.market.btc.change_24h_pct ?? null, source: latest.market.btc.source ?? null }} />
+          <LivePriceCard symbol="ETH" live={livePrices.ETH}
+            fallback={{ price: latest.market.eth.price ?? null, change24h: latest.market.eth.change_24h_pct ?? null, source: latest.market.eth.source ?? null }} />
           <Stat label="全市场总市值" value={fmtMoney(latest.market.global.market_cap_usd)} sub="CoinPaprika" />
           <Stat label="24H 成交量" value={fmtMoney(latest.market.global.volume_24h_usd)} sub="CoinPaprika" />
           <Stat label="BTC 市占率" value={fmtNum(latest.market.global.btc_dominance, 2)} sub="%" />
