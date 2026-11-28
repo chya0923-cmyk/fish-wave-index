@@ -1,0 +1,60 @@
+"""Leverage risk factor (weight 15%).
+
+L1 OI historical level 30% | L2 OI-weighted funding 30% |
+L3 futures/spot volume ratio 20% | L4 funding extremity 20%.
+
+Important: rising OI is NOT inherently bearish. Higher score = higher leverage
+crowding / risk temperature, not a directional price signal.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from config import SUB_WEIGHTS
+from .normalization import rolling_percentile, combine_weighted
+
+
+def compute_raw(data: dict) -> dict[str, pd.Series]:
+    raw: dict[str, pd.Series] = {}
+    oi = data.get("OI")
+    funding = data.get("FUNDING")
+    btc = data.get("BTCUSDT")
+    eth = data.get("ETHUSDT")
+    fvol = data.get("FUTURES_VOLUME")
+
+    if oi is not None and not oi.empty and "oi_value" in oi.columns:
+        raw["L1"] = oi["oi_value"].resample("D").mean().dropna()
+    if oi is not None and funding is not None and not oi.empty and not funding.empty:
+        oi_d = oi["oi_value"].resample("D").mean()
+        fr_d = funding["funding_rate"].resample("D").mean()
+        aligned = pd.concat([oi_d.rename("oi"), fr_d.rename("fr")], axis=1).ffill()
+        weighted = aligned["fr"] * aligned["oi"]
+        raw["L2"] = weighted.rolling(7, min_periods=3).mean()
+        raw["L4"] = aligned["fr"].abs().rolling(14, min_periods=5).mean()
+    if fvol is not None and not fvol.empty and "volume" in fvol.columns and btc is not None and eth is not None:
+        # FUTURES_VOLUME is a DataFrame with a single 'volume' column.
+        fv = fvol["volume"].astype(float).reindex(btc.index.union(eth.index)).ffill()
+        sv = (btc["quote_volume"] + eth["quote_volume"]).reindex(fv.index).ffill()
+        raw["L3"] = fv / sv.replace(0, np.nan)
+    return raw
+
+
+def compute(data: dict) -> dict:
+    raw = compute_raw(data)
+    scores = {k: rolling_percentile(v) for k, v in raw.items()}
+    combined, coverage = combine_weighted(scores, SUB_WEIGHTS["leverage"])
+    return {
+        "raw": {k: v.dropna() for k, v in raw.items()},
+        "scores": scores,
+        "series": combined,
+        "coverage": coverage,
+        "weights": SUB_WEIGHTS["leverage"],
+        "sources": ["Binance"],
+        "proxy_notes": {
+            "L1": "Binance USDT-M BTC+ETH aggregate open interest value.",
+            "L2": "OI-weighted 7d mean funding rate.",
+            "L3": "Binance futures/spot quote volume ratio (BTC+ETH).",
+            "L4": "14d mean absolute funding rate - crowding from both long and short side.",
+        },
+    }

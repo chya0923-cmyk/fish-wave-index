@@ -1,0 +1,62 @@
+{
+  "model_version": "FWI-1.0.0",
+  "generated_at": "2026-11-28T18:09:03Z",
+  "as_of": "2026-11-28T00:00:00+00:00",
+  "computation_status": "OK",
+  "fwi_status": "WARMING UP",
+  "valid_factors": [
+    "trend",
+    "breadth",
+    "spot_flow",
+    "leverage",
+    "valuation"
+  ],
+  "valid_factor_count": 5,
+  "coverage_ratio": 1.0,
+  "raw_indicator_count": 19,
+  "sources": [
+    {
+      "source": "Binance",
+      "status": "ok",
+      "last_success": "2026-11-28T18:04:31Z",
+      "last_error": null,
+      "request_count": 26,
+      "notes": ""
+    },
+    {
+      "source": "Bybit",
+      "status": "ok",
+      "last_success": "2026-11-28T18:04:32Z",
+      "last_error": null,
+      "request_count": 2,
+      "notes": "Auxiliary cross-check source; not mixed into primary indicators."
+    },
+    {
+      "source": "OKX",
+      "status": "ok",
+      "last_success": "2026-11-28T18:04:34Z",
+      "last_error": null,
+      "request_count": 3,
+      "notes": "Auxiliary cross-check source; not mixed into primary indicators."
+    },
+    {
+      "source": "CoinPaprika",
+      "status": "ok",
+      "last_success": "2026-11-28T18:04:37Z",
+      "last_error": null,
+      "request_count": 4,
+      "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
+    },
+    {
+      "source": "Alternative.me",
+      "status": "error",
+      "last_success": "2026-11-28T18:05:11Z",
+      "last_error": "year 1795824000 is out of range: 1795824000",
+      "request_count": 1,
+      "notes": "Daily sentiment index; historical endpoint free but rate-limited."
+    }
+  ],
+  "history_start": "2024-01-28",
+  "history_end": "2026-11-28",
+  "note": "Actual data timestamp is shown, not the scheduled trigger time."
+}

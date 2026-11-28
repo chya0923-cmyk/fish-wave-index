@@ -1,0 +1,222 @@
+[
+  {
+    "id": "btc-bitcoin",
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "rank": 1,
+    "price": 59348.079950482024,
+    "market_cap": 1193996957799.0,
+    "volume_24h": 10491324429.917141,
+    "change_30d": -22.940000534057617,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "eth-ethereum",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "rank": 2,
+    "price": 1644.2127540261652,
+    "market_cap": 201020768958.0,
+    "volume_24h": 4937423979.931273,
+    "change_30d": -26.559999465942383,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "bnb-binance-coin",
+    "symbol": "BNB",
+    "name": "BNB",
+    "rank": 4,
+    "price": 551.3696338170488,
+    "market_cap": 72510510269.0,
+    "volume_24h": 276851495.39363194,
+    "change_30d": -21.030000686645508,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "xrp-xrp",
+    "symbol": "XRP",
+    "name": "XRP",
+    "rank": 6,
+    "price": 0.935719667201974,
+    "market_cap": 59433738319.0,
+    "volume_24h": 763191770.2439797,
+    "change_30d": -24.700000762939453,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "sol-solana",
+    "symbol": "SOL",
+    "name": "Solana",
+    "rank": 7,
+    "price": 70.27425131796628,
+    "market_cap": 41632602677.0,
+    "volume_24h": 983739606.2718313,
+    "change_30d": -25.459999084472656,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "trx-tron",
+    "symbol": "TRX",
+    "name": "TRON",
+    "rank": 8,
+    "price": 0.2991668798656558,
+    "market_cap": 28439607671.0,
+    "volume_24h": 197963984.89968848,
+    "change_30d": -10.220000267028809,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "hype-hyperliquid",
+    "symbol": "HYPE",
+    "name": "Hyperliquid",
+    "rank": 10,
+    "price": 62.10604312337201,
+    "market_cap": 14759233347.0,
+    "volume_24h": 151924143.56871915,
+    "change_30d": -31.700000762939453,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "zec-zcash",
+    "symbol": "ZEC",
+    "name": "Zcash",
+    "rank": 11,
+    "price": 716.1159362724196,
+    "market_cap": 11692933642.0,
+    "volume_24h": 422153666.81990457,
+    "change_30d": -41.66999816894531,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "doge-dogecoin",
+    "symbol": "DOGE",
+    "name": "Dogecoin",
+    "rank": 12,
+    "price": 0.05628413485954825,
+    "market_cap": 9649111923.0,
+    "volume_24h": 203424115.7986204,
+    "change_30d": -25.190000534057617,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "leo-leo-token",
+    "symbol": "LEO",
+    "name": "LEO Token",
+    "rank": 13,
+    "price": 9.096082652944368,
+    "market_cap": 8367103050.0,
+    "volume_24h": 277489.34270644886,
+    "change_30d": -3.3499999046325684,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "xmr-monero",
+    "symbol": "XMR",
+    "name": "Monero",
+    "rank": 14,
+    "price": 418.8386304275995,
+    "market_cap": 7889669145.0,
+    "volume_24h": 65242497.795030445,
+    "change_30d": -28.75,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "wbt-whitebit",
+    "symbol": "WBT",
+    "name": "WhiteBIT Coin",
+    "rank": 16,
+    "price": 59.762280249771585,
+    "market_cap": 7087377942.0,
+    "volume_24h": 57992168.01951646,
+    "change_30d": -19.309999465942383,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "link-chainlink",
+    "symbol": "LINK",
+    "name": "Chainlink",
+    "rank": 17,
+    "price": 9.116034807921636,
+    "market_cap": 6990631018.0,
+    "volume_24h": 126111201.47358789,
+    "change_30d": -18.34000015258789,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "cbbtc-coinbase-wrapped-btc",
+    "symbol": "CBBTC",
+    "name": "Coinbase Wrapped BTC",
+    "rank": 20,
+    "price": 59373.96365553791,
+    "market_cap": 6358832759.0,
+    "volume_24h": 268365624.70598736,
+    "change_30d": -22.920000076293945,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "usds-usds",
+    "symbol": "USDS",
+    "name": "Usds",
+    "rank": 21,
+    "price": 1.0003434043356612,
+    "market_cap": 6266446739.0,
+    "volume_24h": 226166346.6770957,
+    "change_30d": 0.05000000074505806,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "ada-cardano",
+    "symbol": "ADA",
+    "name": "Cardano",
+    "rank": 22,
+    "price": 0.14491951912900572,
+    "market_cap": 5654610942.0,
+    "volume_24h": 89902033.22664608,
+    "change_30d": -24.459999084472656,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "xlm-stellar",
+    "symbol": "XLM",
+    "name": "Stellar",
+    "rank": 24,
+    "price": 0.12283542218896001,
+    "market_cap": 4359303488.0,
+    "volume_24h": 58002694.71008343,
+    "change_30d": -26.709999084472656,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "bch-bitcoin-cash",
+    "symbol": "BCH",
+    "name": "Bitcoin Cash",
+    "rank": 25,
+    "price": 205.67630835871995,
+    "market_cap": 4130616634.0,
+    "volume_24h": 49203628.15141092,
+    "change_30d": -28.350000381469727,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "near-near-protocol",
+    "symbol": "NEAR",
+    "name": "Near Protocol",
+    "rank": 27,
+    "price": 2.929012053044569,
+    "market_cap": 3845598178.0,
+    "volume_24h": 160278647.12551963,
+    "change_30d": -31.200000762939453,
+    "last_updated": "2026-11-28T18:01:08Z"
+  },
+  {
+    "id": "weeth-wrapped-eeth",
+    "symbol": "WEETH",
+    "name": "Wrapped eETH",
+    "rank": 29,
+    "price": 1819.2043514727256,
+    "market_cap": 3662083828.0,
+    "volume_24h": 3132015.854693164,
+    "change_30d": -26.549999237060547,
+    "last_updated": "2026-11-28T18:01:08Z"
+  }
+]

@@ -1,0 +1,361 @@
+{
+  "status": "OK",
+  "model_version": "FWI-1.0.0",
+  "generated_at": "2026-11-28",
+  "sample_size": 1036,
+  "disclaimer": "重叠窗口描述性统计，不构成收益承诺或预测准确率。Overlapping-window descriptive statistics. NOT proof of predictive power.",
+  "split": {
+    "train": {
+      "start": "2024-01-28",
+      "end": "2025-10-09",
+      "rows": 621,
+      "fwi_30d": {
+        "count": 621,
+        "mean_return_pct": 5.0025,
+        "median_return_pct": 2.68,
+        "win_rate_pct": 58.29,
+        "std_pct": 14.5088,
+        "sharpe_per_window": 0.3448,
+        "max_drawdown_pct": -99.6477,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "validation": {
+      "start": "2025-10-10",
+      "end": "2026-05-04",
+      "rows": 207,
+      "fwi_30d": {
+        "count": 207,
+        "mean_return_pct": -4.1562,
+        "median_return_pct": -1.64,
+        "win_rate_pct": 42.51,
+        "std_pct": 12.2676,
+        "sharpe_per_window": -0.3388,
+        "max_drawdown_pct": -99.9999,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "oos": {
+      "start": "2026-05-05",
+      "end": "2026-11-28",
+      "rows": 208,
+      "fwi_30d": {
+        "count": 178,
+        "mean_return_pct": -0.8591,
+        "median_return_pct": 0.785,
+        "win_rate_pct": 53.37,
+        "std_pct": 14.5895,
+        "sharpe_per_window": -0.0589,
+        "max_drawdown_pct": -99.7773,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    }
+  },
+  "horizons": {
+    "7d": {
+      "fwi_staged_strategy": {
+        "count": 1029,
+        "mean_return_pct": 0.3731,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 27.41,
+        "std_pct": 3.6098,
+        "sharpe_per_window": 0.1034,
+        "max_drawdown_pct": -80.9625,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_buy_hold": {
+        "count": 1029,
+        "mean_return_pct": 0.4362,
+        "median_return_pct": 0.1,
+        "win_rate_pct": 50.92,
+        "std_pct": 6.4207,
+        "sharpe_per_window": 0.0679,
+        "max_drawdown_pct": -99.3503,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_200ma": {
+        "count": 830,
+        "mean_return_pct": 0.1112,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 26.02,
+        "std_pct": 4.1839,
+        "sharpe_per_window": 0.0266,
+        "max_drawdown_pct": -89.3219,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_rsi45": {
+        "count": 1015,
+        "mean_return_pct": -0.0823,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 15.86,
+        "std_pct": 3.8,
+        "sharpe_per_window": -0.0217,
+        "max_drawdown_pct": -98.0204,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "fear_greed45": {
+        "count": 0,
+        "note": "insufficient data"
+      }
+    },
+    "30d": {
+      "fwi_staged_strategy": {
+        "count": 1006,
+        "mean_return_pct": 1.0306,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 25.84,
+        "std_pct": 8.0434,
+        "sharpe_per_window": 0.1281,
+        "max_drawdown_pct": -99.7211,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_buy_hold": {
+        "count": 1006,
+        "mean_return_pct": 2.0808,
+        "median_return_pct": 1.3,
+        "win_rate_pct": 54.17,
+        "std_pct": 14.5951,
+        "sharpe_per_window": 0.1426,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_200ma": {
+        "count": 807,
+        "mean_return_pct": 0.5511,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 25.9,
+        "std_pct": 9.7493,
+        "sharpe_per_window": 0.0565,
+        "max_drawdown_pct": -99.9949,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_rsi45": {
+        "count": 992,
+        "mean_return_pct": 0.1153,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 17.04,
+        "std_pct": 6.1327,
+        "sharpe_per_window": 0.0188,
+        "max_drawdown_pct": -99.7676,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "fear_greed45": {
+        "count": 0,
+        "note": "insufficient data"
+      }
+    },
+    "90d": {
+      "fwi_staged_strategy": {
+        "count": 946,
+        "mean_return_pct": 0.1517,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 21.46,
+        "std_pct": 10.5959,
+        "sharpe_per_window": 0.0143,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_buy_hold": {
+        "count": 946,
+        "mean_return_pct": 5.1039,
+        "median_return_pct": 1.14,
+        "win_rate_pct": 51.8,
+        "std_pct": 24.5771,
+        "sharpe_per_window": 0.2077,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_200ma": {
+        "count": 747,
+        "mean_return_pct": 0.3297,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 22.62,
+        "std_pct": 14.6209,
+        "sharpe_per_window": 0.0226,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "btc_rsi45": {
+        "count": 932,
+        "mean_return_pct": 1.6654,
+        "median_return_pct": 0.0,
+        "win_rate_pct": 18.24,
+        "std_pct": 13.747,
+        "sharpe_per_window": 0.1211,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "fear_greed45": {
+        "count": 0,
+        "note": "insufficient data"
+      }
+    }
+  },
+  "by_stage": {
+    "FROZEN": {
+      "7d": {
+        "count": 84,
+        "mean_return_pct": 0.6405,
+        "median_return_pct": 0.745,
+        "win_rate_pct": 59.52,
+        "std_pct": 5.9223,
+        "sharpe_per_window": 0.1081,
+        "max_drawdown_pct": -66.1164,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "30d": {
+        "count": 84,
+        "mean_return_pct": 3.4458,
+        "median_return_pct": 2.975,
+        "win_rate_pct": 75.0,
+        "std_pct": 9.0955,
+        "sharpe_per_window": 0.3789,
+        "max_drawdown_pct": -71.3547,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "90d": {
+        "count": 84,
+        "mean_return_pct": 13.6894,
+        "median_return_pct": 14.09,
+        "win_rate_pct": 66.67,
+        "std_pct": 28.9491,
+        "sharpe_per_window": 0.4729,
+        "max_drawdown_pct": -99.5423,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "ACCUMULATION": {
+      "7d": {
+        "count": 398,
+        "mean_return_pct": -0.1912,
+        "median_return_pct": -0.2,
+        "win_rate_pct": 48.24,
+        "std_pct": 6.2657,
+        "sharpe_per_window": -0.0305,
+        "max_drawdown_pct": -93.5967,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "30d": {
+        "count": 385,
+        "mean_return_pct": 1.3837,
+        "median_return_pct": 2.26,
+        "win_rate_pct": 57.66,
+        "std_pct": 12.8505,
+        "sharpe_per_window": 0.1077,
+        "max_drawdown_pct": -99.9986,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "90d": {
+        "count": 385,
+        "mean_return_pct": 8.3268,
+        "median_return_pct": 6.37,
+        "win_rate_pct": 60.0,
+        "std_pct": 25.4243,
+        "sharpe_per_window": 0.3275,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "RECOVERY": {
+      "7d": {
+        "count": 336,
+        "mean_return_pct": 0.5187,
+        "median_return_pct": 0.02,
+        "win_rate_pct": 50.3,
+        "std_pct": 6.441,
+        "sharpe_per_window": 0.0805,
+        "max_drawdown_pct": -85.2712,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "30d": {
+        "count": 327,
+        "mean_return_pct": 1.433,
+        "median_return_pct": -0.65,
+        "win_rate_pct": 47.09,
+        "std_pct": 18.0697,
+        "sharpe_per_window": 0.0793,
+        "max_drawdown_pct": -99.9979,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "90d": {
+        "count": 298,
+        "mean_return_pct": 2.2088,
+        "median_return_pct": -6.02,
+        "win_rate_pct": 45.97,
+        "std_pct": 23.9747,
+        "sharpe_per_window": 0.0921,
+        "max_drawdown_pct": -100.0,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "EXPANSION": {
+      "7d": {
+        "count": 163,
+        "mean_return_pct": 0.7104,
+        "median_return_pct": -0.33,
+        "win_rate_pct": 47.24,
+        "std_pct": 6.5353,
+        "sharpe_per_window": 0.1087,
+        "max_drawdown_pct": -71.713,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "30d": {
+        "count": 162,
+        "mean_return_pct": 3.6323,
+        "median_return_pct": -0.46,
+        "win_rate_pct": 49.38,
+        "std_pct": 14.0468,
+        "sharpe_per_window": 0.2586,
+        "max_drawdown_pct": -92.8814,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "90d": {
+        "count": 131,
+        "mean_return_pct": -1.281,
+        "median_return_pct": -7.09,
+        "win_rate_pct": 33.59,
+        "std_pct": 20.7556,
+        "sharpe_per_window": -0.0617,
+        "max_drawdown_pct": -99.9974,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    },
+    "OVERHEAT": {
+      "7d": {
+        "count": 48,
+        "mean_return_pct": 3.7708,
+        "median_return_pct": 3.1,
+        "win_rate_pct": 75.0,
+        "std_pct": 7.0823,
+        "sharpe_per_window": 0.5324,
+        "max_drawdown_pct": -24.5157,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "30d": {
+        "count": 48,
+        "mean_return_pct": 4.4606,
+        "median_return_pct": 1.25,
+        "win_rate_pct": 54.17,
+        "std_pct": 9.7305,
+        "sharpe_per_window": 0.4584,
+        "max_drawdown_pct": -39.5008,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      },
+      "90d": {
+        "count": 48,
+        "mean_return_pct": -0.3713,
+        "median_return_pct": -0.645,
+        "win_rate_pct": 45.83,
+        "std_pct": 12.0759,
+        "sharpe_per_window": -0.0307,
+        "max_drawdown_pct": -91.2017,
+        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+      }
+    }
+  },
+  "mfe_mae_30d": {
+    "avg_mfe_pct": 9.23,
+    "avg_mae_pct": -8.24,
+    "samples": 34
+  }
+}

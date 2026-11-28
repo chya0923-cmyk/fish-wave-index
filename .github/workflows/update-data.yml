@@ -1,0 +1,82 @@
+name: Update FWI Data
+
+on:
+  schedule:
+    # Every 6 hours (UTC). GitHub may delay scheduled runs; displayed data time
+    # is the ACTUAL collection time, never the trigger time.
+    - cron: '0 */6 * * *'
+    # Formal daily snapshot at 00:30 UTC.
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fwi-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Collect + calculate + generate JSON (last-good protected)
+        run: python backend/scripts/run_pipeline.py
+
+      - name: Run backtest
+        run: python -m backtest.backtest
+        working-directory: backend
+
+      - name: Commit updated data (keep last valid on failure)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data data/raw data/pipeline_log.json backend/data/pipeline_log.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "data: FWI auto-update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          else
+            echo "No data changes to commit."
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

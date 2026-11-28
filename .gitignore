@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local runtime artifacts
+data/pipeline_run*.log
+*.log
+.DS_Store
+
+# Keep raw history and public JSON tracked (do NOT ignore)
+# public/data/*.json  -> tracked
+# data/raw/*.csv      -> tracked

@@ -1,0 +1,6 @@
+{
+  "started_at": "2026-11-28T18:04:15Z",
+  "finished_at": "2026-11-28T18:05:13Z",
+  "status": "failed",
+  "error": "Cannot construct a Series from a DataFrame. To select a single column, use df.iloc[:, 0]."
+}

@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: #0B0F14;
+  color: #E2E8F0;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0B0F14; }
+::-webkit-scrollbar-thumb { background: #1E2937; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2A3A4D; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }

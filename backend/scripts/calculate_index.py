@@ -1,0 +1,132 @@
+"""Load local CSV history and compute all factors + composite indices."""
+from __future__ import annotations
+
+import json
+import logging
+import sys
+from pathlib import Path
+from typing import Any, Dict
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from config import DATA_DIR  # noqa: E402
+from indicators import trend, breadth, spot_flow, leverage, valuation  # noqa: E402
+from engine import compute_fwi, compute_cm, compute_fri, assess  # noqa: E402
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logger = logging.getLogger("fwi.calc")
+
+
+def load(name: str) -> pd.DataFrame:
+    path = DATA_DIR / f"{name}.csv"
+    if not path.exists():
+        return pd.DataFrame()
+    try:
+        df = pd.read_csv(path, index_col="timestamp", parse_dates=True)
+        df.index = pd.to_datetime(df.index, utc=True)
+        return df.sort_index()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Failed to load %s: %s", path.name, exc)
+        return pd.DataFrame()
+
+
+def load_data() -> Dict[str, Any]:
+    btc, eth = load("binance_spot_BTCUSDT_1d"), load("binance_spot_ETHUSDT_1d")
+    fb, fe = load("binance_funding_BTCUSDT"), load("binance_funding_ETHUSDT")
+    ob, oe = load("binance_oi_BTCUSDT"), load("binance_oi_ETHUSDT")
+    fut_b, fut_e = load("binance_futures_BTCUSDT_1d"), load("binance_futures_ETHUSDT_1d")
+
+    funding = pd.concat([fb.assign(symbol="BTC"), fe.assign(symbol="ETH")]) if not fb.empty or not fe.empty else pd.DataFrame()
+    if not funding.empty and "funding_rate" in funding.columns:
+        funding = funding[["funding_rate"]]
+
+    oi = pd.DataFrame()
+    if not ob.empty and "oi_value" in ob.columns:
+        oi = ob[["oi_value"]].rename(columns={"oi_value": "oi_value"})
+    if not oe.empty and "oi_value" in oe.columns:
+        ev = oe[["oi_value"]].rename(columns={"oi_value": "oi_value"})
+        oi = ev if oi.empty else oi.add(ev, fill_value=0)
+
+    futures_volume = pd.DataFrame()
+    if not fut_b.empty and "quote_volume" in fut_b.columns:
+        futures_volume = fut_b[["quote_volume"]].rename(columns={"quote_volume": "volume"})
+    if not fut_e.empty and "quote_volume" in fut_e.columns:
+        ev = fut_e[["quote_volume"]].rename(columns={"quote_volume": "volume"})
+        futures_volume = ev if futures_volume.empty else futures_volume.add(ev, fill_value=0)
+
+    asset_history: Dict[str, pd.DataFrame] = {}
+    volumes: Dict[str, pd.Series] = {}
+    # Primary breadth history: Binance 1D K-lines for TOP-N + core assets (3y).
+    for path in DATA_DIR.glob("binance_asset_*.csv"):
+        sym = path.stem.replace("binance_asset_", "")
+        df = load(f"binance_asset_{sym}")
+        if df.empty:
+            continue
+        asset_history[sym] = df
+        if "quote_volume" in df.columns:
+            volumes[sym] = df["quote_volume"]
+    if not btc.empty:
+        asset_history.setdefault("BTC", btc)
+    if not eth.empty:
+        asset_history.setdefault("ETH", eth)
+    # CoinPaprika 80-day market-cap history only (not used for EMA/SMA).
+    for path in DATA_DIR.glob("coinpaprika_asset_*.csv"):
+        sym = path.stem.replace("coinpaprika_asset_", "")
+        df = load(f"coinpaprika_asset_{sym}")
+        if not df.empty and "market_cap" in df.columns:
+            if sym == "BTC":
+                pass  # market cap handled separately below
+
+    mcap = pd.DataFrame()
+    if "BTC" in asset_history and "market_cap" in asset_history["BTC"].columns:
+        mcap = asset_history["BTC"][["market_cap"]]
+
+    universe = []
+    upath = DATA_DIR / "coinpaprika_universe.json"
+    if upath.exists():
+        try:
+            universe = json.loads(upath.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            pass
+
+    return {
+        "BTCUSDT": btc, "ETHUSDT": eth,
+        "FUNDING": funding, "OI": oi, "FUTURES_VOLUME": futures_volume,
+        "FNG": load("fear_greed"), "MARKET_CAP": mcap,
+        "ASSET_HISTORY": asset_history,
+        "ASSET_VOLUMES": pd.DataFrame(volumes) if volumes else pd.DataFrame(),
+        "UNIVERSE": universe,
+    }
+
+
+def calculate() -> Dict[str, Any]:
+    data = load_data()
+    factors = {
+        "trend": trend.compute(data),
+        "breadth": breadth.compute(data),
+        "spot_flow": spot_flow.compute(data),
+        "leverage": leverage.compute(data),
+        "valuation": valuation.compute(data),
+    }
+    fwi = compute_fwi(factors)
+    cm = compute_cm(fwi, factors["trend"])
+    fri = compute_fri(data, factors)
+    cycle = assess(fwi, cm)
+    return {
+        "data": data, "factors": factors, "fwi": fwi,
+        "cm": cm, "fri": fri, "cycle": cycle,
+    }
+
+
+if __name__ == "__main__":
+    result = calculate()
+    print(json.dumps({
+        "fwi": result["fwi"]["latest"], "status": result["fwi"]["status"],
+        "cm": result["cm"]["latest"], "fri": result["fri"]["latest"],
+        "stage": result["cycle"]["stage"],
+        "factor_scores": {k: v["series"].dropna().iloc[-1] if not v["series"].dropna().empty else None
+                          for k, v in result["factors"].items()},
+    }, ensure_ascii=False, indent=2, default=str))
