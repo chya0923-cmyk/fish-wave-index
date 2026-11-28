@@ -16,8 +16,9 @@
         "win_rate_pct": 58.29,
         "std_pct": 14.5088,
         "sharpe_per_window": 0.3448,
-        "max_drawdown_pct": -99.6477,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -20.36,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "validation": {
@@ -31,8 +32,9 @@
         "win_rate_pct": 42.51,
         "std_pct": 12.2676,
         "sharpe_per_window": -0.3388,
-        "max_drawdown_pct": -99.9999,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -32.89,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "oos": {
@@ -46,8 +48,9 @@
         "win_rate_pct": 53.37,
         "std_pct": 14.5895,
         "sharpe_per_window": -0.0589,
-        "max_drawdown_pct": -99.7773,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -29.9,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     }
   },
@@ -60,8 +63,9 @@
         "win_rate_pct": 27.41,
         "std_pct": 3.6098,
         "sharpe_per_window": 0.1034,
-        "max_drawdown_pct": -80.9625,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -13.32,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_buy_hold": {
         "count": 1029,
@@ -70,8 +74,9 @@
         "win_rate_pct": 50.92,
         "std_pct": 6.4207,
         "sharpe_per_window": 0.0679,
-        "max_drawdown_pct": -99.3503,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -25.68,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_200ma": {
         "count": 830,
@@ -80,8 +85,9 @@
         "win_rate_pct": 26.02,
         "std_pct": 4.1839,
         "sharpe_per_window": 0.0266,
-        "max_drawdown_pct": -89.3219,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -15.44,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_rsi45": {
         "count": 1015,
@@ -90,8 +96,9 @@
         "win_rate_pct": 15.86,
         "std_pct": 3.8,
         "sharpe_per_window": -0.0217,
-        "max_drawdown_pct": -98.0204,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -25.68,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "fear_greed45": {
         "count": 0,
@@ -106,8 +113,9 @@
         "win_rate_pct": 25.84,
         "std_pct": 8.0434,
         "sharpe_per_window": 0.1281,
-        "max_drawdown_pct": -99.7211,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -17.82,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_buy_hold": {
         "count": 1006,
@@ -116,8 +124,9 @@
         "win_rate_pct": 54.17,
         "std_pct": 14.5951,
         "sharpe_per_window": 0.1426,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -32.89,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_200ma": {
         "count": 807,
@@ -126,8 +135,9 @@
         "win_rate_pct": 25.9,
         "std_pct": 9.7493,
         "sharpe_per_window": 0.0565,
-        "max_drawdown_pct": -99.9949,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -29.9,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_rsi45": {
         "count": 992,
@@ -136,8 +146,9 @@
         "win_rate_pct": 17.04,
         "std_pct": 6.1327,
         "sharpe_per_window": 0.0188,
-        "max_drawdown_pct": -99.7676,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -27.54,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "fear_greed45": {
         "count": 0,
@@ -152,8 +163,9 @@
         "win_rate_pct": 21.46,
         "std_pct": 10.5959,
         "sharpe_per_window": 0.0143,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -27.32,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_buy_hold": {
         "count": 946,
@@ -162,8 +174,9 @@
         "win_rate_pct": 51.8,
         "std_pct": 24.5771,
         "sharpe_per_window": 0.2077,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -39.12,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_200ma": {
         "count": 747,
@@ -172,8 +185,9 @@
         "win_rate_pct": 22.62,
         "std_pct": 14.6209,
         "sharpe_per_window": 0.0226,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -28.77,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "btc_rsi45": {
         "count": 932,
@@ -182,8 +196,9 @@
         "win_rate_pct": 18.24,
         "std_pct": 13.747,
         "sharpe_per_window": 0.1211,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -39.12,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "fear_greed45": {
         "count": 0,
@@ -200,8 +215,9 @@
         "win_rate_pct": 59.52,
         "std_pct": 5.9223,
         "sharpe_per_window": 0.1081,
-        "max_drawdown_pct": -66.1164,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -25.68,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "30d": {
         "count": 84,
@@ -210,8 +226,9 @@
         "win_rate_pct": 75.0,
         "std_pct": 9.0955,
         "sharpe_per_window": 0.3789,
-        "max_drawdown_pct": -71.3547,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -27.54,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "90d": {
         "count": 84,
@@ -220,8 +237,9 @@
         "win_rate_pct": 66.67,
         "std_pct": 28.9491,
         "sharpe_per_window": 0.4729,
-        "max_drawdown_pct": -99.5423,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -27.46,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "ACCUMULATION": {
@@ -232,8 +250,9 @@
         "win_rate_pct": 48.24,
         "std_pct": 6.2657,
         "sharpe_per_window": -0.0305,
-        "max_drawdown_pct": -93.5967,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -18.07,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "30d": {
         "count": 385,
@@ -242,8 +261,9 @@
         "win_rate_pct": 57.66,
         "std_pct": 12.8505,
         "sharpe_per_window": 0.1077,
-        "max_drawdown_pct": -99.9986,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -28.25,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "90d": {
         "count": 385,
@@ -252,8 +272,9 @@
         "win_rate_pct": 60.0,
         "std_pct": 25.4243,
         "sharpe_per_window": 0.3275,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -39.12,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "RECOVERY": {
@@ -264,8 +285,9 @@
         "win_rate_pct": 50.3,
         "std_pct": 6.441,
         "sharpe_per_window": 0.0805,
-        "max_drawdown_pct": -85.2712,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -19.11,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "30d": {
         "count": 327,
@@ -274,8 +296,9 @@
         "win_rate_pct": 47.09,
         "std_pct": 18.0697,
         "sharpe_per_window": 0.0793,
-        "max_drawdown_pct": -99.9979,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -32.89,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "90d": {
         "count": 298,
@@ -284,8 +307,9 @@
         "win_rate_pct": 45.97,
         "std_pct": 23.9747,
         "sharpe_per_window": 0.0921,
-        "max_drawdown_pct": -100.0,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -26.55,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "EXPANSION": {
@@ -296,8 +320,9 @@
         "win_rate_pct": 47.24,
         "std_pct": 6.5353,
         "sharpe_per_window": 0.1087,
-        "max_drawdown_pct": -71.713,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -11.45,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "30d": {
         "count": 162,
@@ -306,8 +331,9 @@
         "win_rate_pct": 49.38,
         "std_pct": 14.0468,
         "sharpe_per_window": 0.2586,
-        "max_drawdown_pct": -92.8814,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -17.82,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "90d": {
         "count": 131,
@@ -316,8 +342,9 @@
         "win_rate_pct": 33.59,
         "std_pct": 20.7556,
         "sharpe_per_window": -0.0617,
-        "max_drawdown_pct": -99.9974,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -27.32,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     },
     "OVERHEAT": {
@@ -328,8 +355,9 @@
         "win_rate_pct": 75.0,
         "std_pct": 7.0823,
         "sharpe_per_window": 0.5324,
-        "max_drawdown_pct": -24.5157,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -13.32,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "30d": {
         "count": 48,
@@ -338,8 +366,9 @@
         "win_rate_pct": 54.17,
         "std_pct": 9.7305,
         "sharpe_per_window": 0.4584,
-        "max_drawdown_pct": -39.5008,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -8.15,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       },
       "90d": {
         "count": 48,
@@ -348,8 +377,9 @@
         "win_rate_pct": 45.83,
         "std_pct": 12.0759,
         "sharpe_per_window": -0.0307,
-        "max_drawdown_pct": -91.2017,
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power."
+        "worst_window_return_pct": -22.14,
+        "max_drawdown_pct": null,
+        "note": "Overlapping windows: stats are descriptive, NOT annualised. max_drawdown is N/A (overlap); worst_window shown instead."
       }
     }
   },

@@ -20,22 +20,36 @@ def max_drawdown(returns: List[Optional[float]]) -> Optional[float]:
     return float(dd.min() * 100)
 
 
-def performance(returns: List[Optional[float]]) -> Dict[str, Any]:
+def performance(returns: List[Optional[float]], overlapping: bool = True) -> Dict[str, Any]:
+    """Descriptive stats for horizon returns.
+
+    When windows overlap (the default), compounding them into an equity curve
+    is meaningless - the same price move appears in many windows. In that case
+    max_drawdown_pct is reported as None and the worst single window is shown
+    instead. This avoids fake ~-100% drawdowns from overlapping-window paths.
+    """
     r = _clean(returns)
     if len(r) == 0:
         return {"count": 0, "note": "insufficient data"}
     mean = float(r.mean())
     std = float(r.std(ddof=1)) if len(r) > 1 else 0.0
-    return {
+    result = {
         "count": len(r),
         "mean_return_pct": round(mean * 100, 4),
         "median_return_pct": round(float(np.median(r)) * 100, 4),
         "win_rate_pct": round(float((r > 0).mean() * 100), 2),
         "std_pct": round(std * 100, 4),
         "sharpe_per_window": round(mean / std, 4) if std > 0 else None,
-        "max_drawdown_pct": round(max_drawdown(list(r)) or 0, 4),
-        "note": "Windows overlap; figures are descriptive, NOT annualised or proof of predictive power.",
+        "worst_window_return_pct": round(float(r.min()) * 100, 4),
+        "max_drawdown_pct": None if overlapping else round(max_drawdown(list(r)) or 0, 4),
+        "note": (
+            "Overlapping windows: stats are descriptive, NOT annualised. "
+            "max_drawdown is N/A (overlap); worst_window shown instead."
+            if overlapping else
+            "Non-overlapping window stats; descriptive only."
+        ),
     }
+    return result
 
 
 def mfe_mae(prices: List[float], entry: int, hold: int) -> Dict[str, Optional[float]]:
