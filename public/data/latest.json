@@ -1,7 +1,7 @@
 {
   "model_version": "FWI-1.0.0",
   "as_of": "2026-11-28T00:00:00+00:00",
-  "generated_at": "2026-11-28T18:09:03Z",
+  "generated_at": "2026-11-28T18:37:25Z",
   "fwi": {
     "value": 21.04,
     "status": "WARMING UP",

@@ -78,9 +78,16 @@ def _history_rows(result: Dict[str, Any]) -> list[Dict[str, Any]]:
     for ts, f in fwi.items():
         price = None
         if not close.empty:
-            idx = close.index.asof(ts) if len(close) else None
-            if idx is not None and not pd.isna(close.loc[idx]):
-                price = float(close.loc[idx])
+            # pandas 2.x returns NaT from asof() when ts is outside the index;
+            # pandas 3.x may return None or the nearest label. Handle all cases.
+            try:
+                idx = close.index.asof(ts)
+                if idx is not None and not pd.isna(idx) and idx in close.index:
+                    val = close.loc[idx]
+                    if not pd.isna(val):
+                        price = float(val)
+            except (KeyError, TypeError, ValueError):
+                price = None
         row: Dict[str, Any] = {
             "date": _date_str(ts),
             "timestamp": ts.isoformat(),
@@ -93,13 +100,18 @@ def _history_rows(result: Dict[str, Any]) -> list[Dict[str, Any]]:
         for name, s in factor_series.items():
             row[name] = clean(s.asof(ts)) if s is not None and not s.empty else None
         # Forward returns are OUT-OF-SAMPLE outcomes for replay/backtest only.
-        if not close.empty and price:
-            future = close.loc[ts:].iloc[1:]
-            for d in (7, 30, 90):
-                if len(future) >= d:
-                    row[f"fwd_{d}d_pct"] = round((float(future.iloc[d - 1]) / price - 1) * 100, 2)
-                else:
-                    row[f"fwd_{d}d_pct"] = None
+        # Use positional slicing from the resolved bar to stay pandas-version safe.
+        if not close.empty and price and idx is not None and not pd.isna(idx):
+            try:
+                pos = close.index.get_loc(idx)
+                future = close.iloc[pos + 1:]
+                for d in (7, 30, 90):
+                    if len(future) >= d:
+                        row[f"fwd_{d}d_pct"] = round((float(future.iloc[d - 1]) / price - 1) * 100, 2)
+                    else:
+                        row[f"fwd_{d}d_pct"] = None
+            except (KeyError, TypeError, ValueError):
+                pass
         rows.append(row)
     return rows
 
