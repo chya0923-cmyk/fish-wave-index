@@ -5929,8 +5929,8 @@
     {
       "date": "2026-11-26",
       "timestamp": "2026-11-26T00:00:00+00:00",
-      "fwi": 24.47,
-      "cm": -81.8844,
+      "fwi": 24.3,
+      "cm": -82.0951,
       "fri": 57.4448,
       "stage": "ACCUMULATION",
       "btc_price": 60577.18,
@@ -5939,7 +5939,7 @@
       "breadth": 18.5096,
       "spot_flow": 62.2811,
       "leverage": 23.7833,
-      "valuation": 14.2831,
+      "valuation": 13.4624,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
@@ -5947,8 +5947,8 @@
     {
       "date": "2026-11-27",
       "timestamp": "2026-11-27T00:00:00+00:00",
-      "fwi": 26.16,
-      "cm": -75.798,
+      "fwi": 26.13,
+      "cm": -74.6564,
       "fri": 66.9609,
       "stage": "ACCUMULATION",
       "btc_price": 59923.1,
@@ -5957,7 +5957,7 @@
       "breadth": 20.1242,
       "spot_flow": 49.4284,
       "leverage": 53.7721,
-      "valuation": 12.5544,
+      "valuation": 12.4158,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
@@ -5965,8 +5965,8 @@
     {
       "date": "2026-11-28",
       "timestamp": "2026-11-28T00:00:00+00:00",
-      "fwi": 21.04,
-      "cm": -74.2166,
+      "fwi": 20.95,
+      "cm": -72.9682,
       "fri": 66.8283,
       "stage": "ACCUMULATION",
       "btc_price": 59433.85,
@@ -5975,7 +5975,7 @@
       "breadth": 19.3684,
       "spot_flow": 37.9653,
       "leverage": 37.0708,
-      "valuation": 11.7487,
+      "valuation": 11.3115,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null

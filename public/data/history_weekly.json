@@ -3602,9 +3602,9 @@
       "end": "2026-11-28",
       "bars": 6,
       "fwi_open": 30.92,
-      "fwi_close": 21.04,
-      "fwi_avg": 26.57,
-      "cm_avg": -80.36,
+      "fwi_close": 20.95,
+      "fwi_avg": 26.52,
+      "cm_avg": -80.0,
       "fri_avg": 64.18,
       "btc_close": 59433.85,
       "stage": "ACCUMULATION",
@@ -3613,7 +3613,7 @@
         "breadth": 19.29,
         "spot_flow": 56.62,
         "leverage": 46.57,
-        "valuation": 13.35
+        "valuation": 13.11
       },
       "formula_version": "FWI-1.0.0"
     }

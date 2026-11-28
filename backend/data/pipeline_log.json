@@ -1,6 +1,37 @@
 {
-  "started_at": "2026-11-28T18:04:15Z",
-  "finished_at": "2026-11-28T18:05:13Z",
-  "status": "failed",
-  "error": "Cannot construct a Series from a DataFrame. To select a single column, use df.iloc[:, 0]."
+  "started_at": "2026-11-28T19:34:43Z",
+  "finished_at": "2026-11-28T19:35:53Z",
+  "status": "success",
+  "fwi": 20.95,
+  "as_of": "2026-11-28T00:00:00+00:00",
+  "model_status": "WARMING UP",
+  "backtest_status": "OK",
+  "history_rows": 1201,
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "checked_files": [
+      "latest.json",
+      "history.json",
+      "market.json",
+      "factors.json",
+      "data_status.json",
+      "assets.json",
+      "backtest.json",
+      "attribution.json",
+      "mirror.json",
+      "heatmap.json",
+      "report.json",
+      "events.json",
+      "model_versions.json",
+      "methodology.json",
+      "history_segments/index.json"
+    ],
+    "history_rows": 1201,
+    "as_of": "2026-11-28T00:00:00+00:00",
+    "model_status": "WARMING UP",
+    "data_coverage": 0.91,
+    "quality_checks": "7/7"
+  }
 }

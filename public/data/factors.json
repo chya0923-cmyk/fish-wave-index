@@ -168,12 +168,17 @@
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 11.75,
-      "change_7d": -2.77,
-      "contribution": 2.35,
+      "score": 11.31,
+      "change_7d": -2.58,
+      "contribution": 2.262,
       "weight": 0.2,
-      "coverage": 0.75,
+      "coverage": 1.0,
       "sub_indicators": {
+        "V1": {
+          "raw_latest": 10.0,
+          "score_latest": 10.0,
+          "weight": 0.25
+        },
         "V3": {
           "raw_latest": -0.1718,
           "score_latest": 13.8478,

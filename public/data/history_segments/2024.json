@@ -19,7 +19,8 @@
       "valuation": 65.0,
       "fwd_7d_pct": 6.27,
       "fwd_30d_pct": -3.62,
-      "fwd_90d_pct": 61.34
+      "fwd_90d_pct": 61.34,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-02",
@@ -36,7 +37,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": 2.59,
       "fwd_30d_pct": -4.15,
-      "fwd_90d_pct": 54.96
+      "fwd_90d_pct": 54.96,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-03",
@@ -53,7 +55,8 @@
       "valuation": 70.0,
       "fwd_7d_pct": 8.89,
       "fwd_30d_pct": 0.83,
-      "fwd_90d_pct": 52.79
+      "fwd_90d_pct": 52.79,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-04",
@@ -70,7 +73,8 @@
       "valuation": 68.0,
       "fwd_7d_pct": 4.96,
       "fwd_30d_pct": -2.58,
-      "fwd_90d_pct": 49.4
+      "fwd_90d_pct": 49.4,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-05",
@@ -87,7 +91,8 @@
       "valuation": 72.0,
       "fwd_7d_pct": -3.09,
       "fwd_30d_pct": -3.54,
-      "fwd_90d_pct": 55.14
+      "fwd_90d_pct": 55.14,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-06",
@@ -104,7 +109,8 @@
       "valuation": 70.0,
       "fwd_7d_pct": -2.55,
       "fwd_30d_pct": -2.86,
-      "fwd_90d_pct": 54.25
+      "fwd_90d_pct": 54.25,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-07",
@@ -121,7 +127,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": -5.0,
       "fwd_30d_pct": -1.89,
-      "fwd_90d_pct": 56.83
+      "fwd_90d_pct": 56.83,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-08",
@@ -138,7 +145,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": -9.46,
       "fwd_30d_pct": -5.54,
-      "fwd_90d_pct": 47.73
+      "fwd_90d_pct": 47.73,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-09",
@@ -155,7 +163,8 @@
       "valuation": 76.0,
       "fwd_7d_pct": -6.45,
       "fwd_30d_pct": -1.78,
-      "fwd_90d_pct": 55.32
+      "fwd_90d_pct": 55.32,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-10",
@@ -172,7 +181,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": -8.31,
       "fwd_30d_pct": 1.03,
-      "fwd_90d_pct": 48.21
+      "fwd_90d_pct": 48.21,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-11",
@@ -189,7 +199,8 @@
       "valuation": 76.0,
       "fwd_7d_pct": -10.82,
       "fwd_30d_pct": 3.05,
-      "fwd_90d_pct": 52.42
+      "fwd_90d_pct": 52.42,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-12",
@@ -206,7 +217,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": -2.63,
       "fwd_30d_pct": 12.9,
-      "fwd_90d_pct": 63.63
+      "fwd_90d_pct": 63.63,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-13",
@@ -223,7 +235,8 @@
       "valuation": 64.0,
       "fwd_7d_pct": -2.69,
       "fwd_30d_pct": 16.5,
-      "fwd_90d_pct": 56.64
+      "fwd_90d_pct": 56.64,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-14",
@@ -240,7 +253,8 @@
       "valuation": 60.0,
       "fwd_7d_pct": -0.36,
       "fwd_30d_pct": 19.09,
-      "fwd_90d_pct": 53.18
+      "fwd_90d_pct": 53.18,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-15",
@@ -257,7 +271,8 @@
       "valuation": 52.0,
       "fwd_7d_pct": -6.92,
       "fwd_30d_pct": 21.84,
-      "fwd_90d_pct": 54.46
+      "fwd_90d_pct": 54.46,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-16",
@@ -274,7 +289,8 @@
       "valuation": 64.0,
       "fwd_7d_pct": -7.51,
       "fwd_30d_pct": 20.27,
-      "fwd_90d_pct": 47.02
+      "fwd_90d_pct": 47.02,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-17",
@@ -291,7 +307,8 @@
       "valuation": 60.0,
       "fwd_7d_pct": -6.29,
       "fwd_30d_pct": 21.85,
-      "fwd_90d_pct": 49.13
+      "fwd_90d_pct": 49.13,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-18",
@@ -308,7 +325,8 @@
       "valuation": 63.0,
       "fwd_7d_pct": -3.31,
       "fwd_30d_pct": 24.96,
-      "fwd_90d_pct": 48.27
+      "fwd_90d_pct": 48.27,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-19",
@@ -325,7 +343,8 @@
       "valuation": 51.0,
       "fwd_7d_pct": 0.39,
       "fwd_30d_pct": 25.15,
-      "fwd_90d_pct": 52.36
+      "fwd_90d_pct": 52.36,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-20",
@@ -342,7 +361,8 @@
       "valuation": 52.0,
       "fwd_7d_pct": 1.02,
       "fwd_30d_pct": 24.17,
-      "fwd_90d_pct": 53.06
+      "fwd_90d_pct": 53.06,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-21",
@@ -359,7 +379,8 @@
       "valuation": 56.0,
       "fwd_7d_pct": 1.08,
       "fwd_30d_pct": 25.68,
-      "fwd_90d_pct": 56.18
+      "fwd_90d_pct": 56.18,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-22",
@@ -376,7 +397,8 @@
       "valuation": 55.0,
       "fwd_7d_pct": 9.44,
       "fwd_30d_pct": 31.04,
-      "fwd_90d_pct": 64.13
+      "fwd_90d_pct": 64.13,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-23",
@@ -393,7 +415,8 @@
       "valuation": 50.0,
       "fwd_7d_pct": 7.63,
       "fwd_30d_pct": 28.55,
-      "fwd_90d_pct": 67.48
+      "fwd_90d_pct": 67.48,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-24",
@@ -410,7 +433,8 @@
       "valuation": 48.0,
       "fwd_7d_pct": 6.22,
       "fwd_30d_pct": 26.59,
-      "fwd_90d_pct": 65.68
+      "fwd_90d_pct": 65.68,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-25",
@@ -427,7 +451,8 @@
       "valuation": 52.0,
       "fwd_7d_pct": 7.81,
       "fwd_30d_pct": 29.05,
-      "fwd_90d_pct": 60.88
+      "fwd_90d_pct": 60.88,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-26",
@@ -444,7 +469,8 @@
       "valuation": 49.0,
       "fwd_7d_pct": 3.29,
       "fwd_30d_pct": 23.68,
-      "fwd_90d_pct": 54.22
+      "fwd_90d_pct": 54.22,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-27",
@@ -461,7 +487,8 @@
       "valuation": 55.0,
       "fwd_7d_pct": 2.11,
       "fwd_30d_pct": 29.33,
-      "fwd_90d_pct": 51.4
+      "fwd_90d_pct": 51.4,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2024-01-28",

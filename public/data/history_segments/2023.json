@@ -16,7 +16,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 52.0
+      "valuation": 52.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-17",
@@ -30,7 +31,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-18",
@@ -44,7 +46,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 37.0
+      "valuation": 37.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-19",
@@ -58,7 +61,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 39.0
+      "valuation": 39.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-20",
@@ -72,7 +76,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 37.0
+      "valuation": 37.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-21",
@@ -86,7 +91,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 38.0
+      "valuation": 38.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-22",
@@ -100,7 +106,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 37.0
+      "valuation": 37.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-23",
@@ -114,7 +121,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 37.0
+      "valuation": 37.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-24",
@@ -128,7 +136,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 41.0
+      "valuation": 41.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-25",
@@ -142,7 +151,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 39.0
+      "valuation": 39.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-26",
@@ -156,7 +166,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 38.0
+      "valuation": 38.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-27",
@@ -170,7 +181,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 38.0
+      "valuation": 38.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-28",
@@ -184,7 +196,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 39.0
+      "valuation": 39.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-29",
@@ -198,7 +211,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 39.0
+      "valuation": 39.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-30",
@@ -212,7 +226,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 49.0
+      "valuation": 49.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-08-31",
@@ -226,7 +241,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 52.0
+      "valuation": 52.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-01",
@@ -240,7 +256,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-02",
@@ -254,7 +271,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 39.0
+      "valuation": 39.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-03",
@@ -268,7 +286,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-04",
@@ -282,7 +301,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-05",
@@ -296,7 +316,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-06",
@@ -310,7 +331,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 42.0
+      "valuation": 42.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-07",
@@ -324,7 +346,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 41.0
+      "valuation": 41.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-08",
@@ -338,7 +361,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-09",
@@ -352,7 +376,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 41.0
+      "valuation": 41.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-10",
@@ -366,7 +391,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-11",
@@ -380,7 +406,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 40.0
+      "valuation": 40.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-12",
@@ -394,7 +421,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 30.0
+      "valuation": 30.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-13",
@@ -408,7 +436,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 41.0
+      "valuation": 41.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-14",
@@ -422,7 +451,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 45.0
+      "valuation": 45.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-15",
@@ -436,7 +466,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 45.0
+      "valuation": 45.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-16",
@@ -450,7 +481,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 43.0
+      "valuation": 43.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-17",
@@ -464,7 +496,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-18",
@@ -478,7 +511,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-19",
@@ -492,7 +526,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-20",
@@ -506,7 +541,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-21",
@@ -520,7 +556,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-22",
@@ -534,7 +571,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 43.0
+      "valuation": 43.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-23",
@@ -548,7 +586,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-24",
@@ -562,7 +601,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 44.0
+      "valuation": 44.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-25",
@@ -576,7 +616,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-26",
@@ -590,7 +631,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-27",
@@ -604,7 +646,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 44.0
+      "valuation": 44.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-28",
@@ -618,7 +661,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 46.0
+      "valuation": 46.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-29",
@@ -632,7 +676,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 48.0
+      "valuation": 48.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-09-30",
@@ -646,7 +691,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-01",
@@ -660,7 +706,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 48.0
+      "valuation": 48.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-02",
@@ -674,7 +721,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-03",
@@ -688,7 +736,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-04",
@@ -702,7 +751,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 49.0
+      "valuation": 49.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-05",
@@ -716,7 +766,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 48.0
+      "valuation": 48.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-06",
@@ -730,7 +781,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-07",
@@ -744,7 +796,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 49.0
+      "valuation": 49.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-08",
@@ -758,7 +811,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-09",
@@ -772,7 +826,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-10",
@@ -786,7 +841,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-11",
@@ -800,7 +856,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-12",
@@ -814,7 +871,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 45.0
+      "valuation": 45.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-13",
@@ -828,7 +886,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 44.0
+      "valuation": 44.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-14",
@@ -842,7 +901,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-15",
@@ -856,7 +916,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 45.0
+      "valuation": 45.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-16",
@@ -870,7 +931,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 47.0
+      "valuation": 47.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-17",
@@ -884,7 +946,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 52.0
+      "valuation": 52.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-18",
@@ -898,7 +961,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 50.0
+      "valuation": 50.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-19",
@@ -912,7 +976,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 52.0
+      "valuation": 52.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-20",
@@ -926,7 +991,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 53.0
+      "valuation": 53.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-21",
@@ -940,7 +1006,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 63.0
+      "valuation": 63.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-22",
@@ -954,7 +1021,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 53.0
+      "valuation": 53.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-23",
@@ -968,7 +1036,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 53.0
+      "valuation": 53.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-24",
@@ -982,7 +1051,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-25",
@@ -996,7 +1066,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 72.0
+      "valuation": 72.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-26",
@@ -1010,7 +1081,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 71.0
+      "valuation": 71.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-27",
@@ -1024,7 +1096,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 70.0
+      "valuation": 70.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-28",
@@ -1038,7 +1111,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 65.0
+      "valuation": 65.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-29",
@@ -1052,7 +1126,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 72.0
+      "valuation": 72.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-30",
@@ -1066,7 +1141,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 68.0
+      "valuation": 68.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-10-31",
@@ -1080,7 +1156,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-01",
@@ -1094,7 +1171,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-02",
@@ -1108,7 +1186,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 72.0
+      "valuation": 72.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-03",
@@ -1122,7 +1201,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 65.0
+      "valuation": 65.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-04",
@@ -1136,7 +1216,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 68.0
+      "valuation": 68.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-05",
@@ -1150,7 +1231,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 70.0
+      "valuation": 70.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-06",
@@ -1164,7 +1246,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 74.0
+      "valuation": 74.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-07",
@@ -1178,7 +1261,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 68.0
+      "valuation": 68.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-08",
@@ -1192,7 +1276,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-09",
@@ -1206,7 +1291,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 69.0
+      "valuation": 69.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-10",
@@ -1220,7 +1306,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 70.0
+      "valuation": 70.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-11",
@@ -1234,7 +1321,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 70.0
+      "valuation": 70.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-12",
@@ -1248,7 +1336,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 73.0
+      "valuation": 73.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-13",
@@ -1262,7 +1351,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 72.0
+      "valuation": 72.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-14",
@@ -1276,7 +1366,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 69.0
+      "valuation": 69.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-15",
@@ -1290,7 +1381,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 60.0
+      "valuation": 60.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-16",
@@ -1304,7 +1396,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 70.0
+      "valuation": 70.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-17",
@@ -1318,7 +1411,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 63.0
+      "valuation": 63.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-18",
@@ -1332,7 +1426,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 69.0
+      "valuation": 69.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-19",
@@ -1346,7 +1441,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-20",
@@ -1360,7 +1456,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 69.0
+      "valuation": 69.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-21",
@@ -1374,7 +1471,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 71.0
+      "valuation": 71.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-22",
@@ -1388,7 +1486,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 62.0
+      "valuation": 62.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-23",
@@ -1402,7 +1501,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-24",
@@ -1416,7 +1516,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-25",
@@ -1430,7 +1531,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 73.0
+      "valuation": 73.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-26",
@@ -1444,7 +1546,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 73.0
+      "valuation": 73.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-27",
@@ -1458,7 +1561,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 66.0
+      "valuation": 66.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-28",
@@ -1472,7 +1576,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 68.0
+      "valuation": 68.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-29",
@@ -1486,7 +1591,8 @@
       "breadth": null,
       "spot_flow": null,
       "leverage": null,
-      "valuation": 72.0
+      "valuation": 72.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-11-30",
@@ -1503,7 +1609,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": 14.71,
       "fwd_30d_pct": 11.71,
-      "fwd_90d_pct": 65.5
+      "fwd_90d_pct": 65.5,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-01",
@@ -1520,7 +1627,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": 14.19,
       "fwd_30d_pct": 9.31,
-      "fwd_90d_pct": 58.03
+      "fwd_90d_pct": 58.03,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-02",
@@ -1537,7 +1645,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": 10.81,
       "fwd_30d_pct": 11.99,
-      "fwd_90d_pct": 58.14
+      "fwd_90d_pct": 58.14,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-03",
@@ -1554,7 +1663,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": 9.55,
       "fwd_30d_pct": 12.45,
-      "fwd_90d_pct": 55.08
+      "fwd_90d_pct": 55.08,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-04",
@@ -1571,7 +1681,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": -1.76,
       "fwd_30d_pct": 2.03,
-      "fwd_90d_pct": 50.3
+      "fwd_90d_pct": 50.3,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-05",
@@ -1588,7 +1699,8 @@
       "valuation": 75.0,
       "fwd_7d_pct": -5.86,
       "fwd_30d_pct": 0.18,
-      "fwd_90d_pct": 54.85
+      "fwd_90d_pct": 54.85,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-06",
@@ -1605,7 +1717,8 @@
       "valuation": 72.0,
       "fwd_7d_pct": -2.04,
       "fwd_30d_pct": 0.87,
-      "fwd_90d_pct": 45.61
+      "fwd_90d_pct": 45.61,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-07",
@@ -1622,7 +1735,8 @@
       "valuation": 72.0,
       "fwd_7d_pct": -0.58,
       "fwd_30d_pct": 1.61,
-      "fwd_90d_pct": 52.69
+      "fwd_90d_pct": 52.69,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-08",
@@ -1639,7 +1753,8 @@
       "valuation": 72.0,
       "fwd_7d_pct": -5.05,
       "fwd_30d_pct": -0.55,
-      "fwd_90d_pct": 51.28
+      "fwd_90d_pct": 51.28,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-09",
@@ -1656,7 +1771,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": -3.28,
       "fwd_30d_pct": 7.41,
-      "fwd_90d_pct": 55.84
+      "fwd_90d_pct": 55.84,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-10",
@@ -1673,7 +1789,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": -5.51,
       "fwd_30d_pct": 5.3,
-      "fwd_90d_pct": 56.0
+      "fwd_90d_pct": 56.0,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-11",
@@ -1690,7 +1807,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": 3.4,
       "fwd_30d_pct": 13.09,
-      "fwd_90d_pct": 67.15
+      "fwd_90d_pct": 67.15,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-12",
@@ -1707,7 +1825,8 @@
       "valuation": 67.0,
       "fwd_7d_pct": 1.89,
       "fwd_30d_pct": 11.68,
-      "fwd_90d_pct": 73.71
+      "fwd_90d_pct": 73.71,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-13",
@@ -1724,7 +1843,8 @@
       "valuation": 65.0,
       "fwd_7d_pct": 1.87,
       "fwd_30d_pct": -0.2,
-      "fwd_90d_pct": 66.68
+      "fwd_90d_pct": 66.68,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-14",
@@ -1741,7 +1861,8 @@
       "valuation": 72.0,
       "fwd_7d_pct": 1.95,
       "fwd_30d_pct": -0.41,
-      "fwd_90d_pct": 69.85
+      "fwd_90d_pct": 69.85,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-15",
@@ -1758,7 +1879,8 @@
       "valuation": 70.0,
       "fwd_7d_pct": 4.84,
       "fwd_30d_pct": -0.5,
-      "fwd_90d_pct": 70.22
+      "fwd_90d_pct": 70.22,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-16",
@@ -1775,7 +1897,8 @@
       "valuation": 67.0,
       "fwd_7d_pct": 3.37,
       "fwd_30d_pct": 0.55,
-      "fwd_90d_pct": 64.39
+      "fwd_90d_pct": 64.39,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-17",
@@ -1792,7 +1915,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": 3.91,
       "fwd_30d_pct": 4.26,
-      "fwd_90d_pct": 57.83
+      "fwd_90d_pct": 57.83,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-18",
@@ -1809,7 +1933,8 @@
       "valuation": 65.0,
       "fwd_7d_pct": 2.15,
       "fwd_30d_pct": 0.28,
-      "fwd_90d_pct": 60.33
+      "fwd_90d_pct": 60.33,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-19",
@@ -1826,7 +1951,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": 0.55,
       "fwd_30d_pct": -2.24,
-      "fwd_90d_pct": 59.93
+      "fwd_90d_pct": 59.93,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-20",
@@ -1843,7 +1969,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": -0.55,
       "fwd_30d_pct": -4.6,
-      "fwd_90d_pct": 41.83
+      "fwd_90d_pct": 41.83,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-21",
@@ -1860,7 +1987,8 @@
       "valuation": 70.0,
       "fwd_7d_pct": -2.96,
       "fwd_30d_pct": -4.94,
-      "fwd_90d_pct": 54.67
+      "fwd_90d_pct": 54.67,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-22",
@@ -1877,7 +2005,8 @@
       "valuation": 74.0,
       "fwd_7d_pct": -4.33,
       "fwd_30d_pct": -5.43,
-      "fwd_90d_pct": 48.97
+      "fwd_90d_pct": 48.97,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-23",
@@ -1894,7 +2023,8 @@
       "valuation": 70.0,
       "fwd_7d_pct": -3.57,
       "fwd_30d_pct": -9.46,
-      "fwd_90d_pct": 45.98
+      "fwd_90d_pct": 45.98,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-24",
@@ -1911,7 +2041,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": -1.65,
       "fwd_30d_pct": -7.2,
-      "fwd_90d_pct": 48.84
+      "fwd_90d_pct": 48.84,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-25",
@@ -1928,7 +2059,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": 1.38,
       "fwd_30d_pct": -8.01,
-      "fwd_90d_pct": 54.24
+      "fwd_90d_pct": 54.24,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-26",
@@ -1945,7 +2077,8 @@
       "valuation": 71.0,
       "fwd_7d_pct": 5.74,
       "fwd_30d_pct": -5.99,
-      "fwd_90d_pct": 64.39
+      "fwd_90d_pct": 64.39,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-27",
@@ -1962,7 +2095,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": -1.34,
       "fwd_30d_pct": -3.7,
-      "fwd_90d_pct": 61.16
+      "fwd_90d_pct": 61.16,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-28",
@@ -1979,7 +2113,8 @@
       "valuation": 73.0,
       "fwd_7d_pct": 3.73,
       "fwd_30d_pct": -1.04,
-      "fwd_90d_pct": 63.21
+      "fwd_90d_pct": 63.21,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-29",
@@ -1996,7 +2131,8 @@
       "valuation": 65.0,
       "fwd_7d_pct": 4.94,
       "fwd_30d_pct": -0.09,
-      "fwd_90d_pct": 68.26
+      "fwd_90d_pct": 68.26,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-30",
@@ -2013,7 +2149,8 @@
       "valuation": 68.0,
       "fwd_7d_pct": 4.34,
       "fwd_30d_pct": 2.76,
-      "fwd_90d_pct": 65.76
+      "fwd_90d_pct": 65.76,
+      "formula_version": "FWI-1.0.0"
     },
     {
       "date": "2023-12-31",
@@ -2030,7 +2167,8 @@
       "valuation": 67.0,
       "fwd_7d_pct": 3.89,
       "fwd_30d_pct": 1.56,
-      "fwd_90d_pct": 64.56
+      "fwd_90d_pct": 64.56,
+      "formula_version": "FWI-1.0.0"
     }
   ]
 }

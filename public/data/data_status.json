@@ -1,7 +1,7 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-11-28T19:23:05Z",
+  "generated_at": "2026-11-28T19:35:52Z",
   "as_of": "2026-11-28T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "WARMING UP",
@@ -14,45 +14,45 @@
   ],
   "valid_factor_count": 5,
   "coverage_ratio": 1.0,
-  "raw_indicator_count": 19,
+  "raw_indicator_count": 20,
   "sources": [
     {
       "source": "Binance",
-      "status": "ok",
-      "last_success": "2026-11-28T18:04:31Z",
-      "last_error": null,
-      "request_count": 26,
+      "status": "error",
+      "last_success": null,
+      "last_error": "HTTPError: 451 Client Error:  for url: https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+      "request_count": 0,
       "notes": ""
     },
     {
       "source": "Bybit",
-      "status": "ok",
-      "last_success": "2026-11-28T18:04:32Z",
-      "last_error": null,
-      "request_count": 2,
+      "status": "error",
+      "last_success": null,
+      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=D&limit=30",
+      "request_count": 0,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-11-28T18:04:34Z",
+      "last_success": "2026-11-28T19:35:48Z",
       "last_error": null,
-      "request_count": 3,
+      "request_count": 5,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-11-28T18:04:37Z",
+      "last_success": "2026-11-28T19:35:49Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
     },
     {
       "source": "Alternative.me",
-      "status": "error",
-      "last_success": "2026-11-28T18:05:11Z",
-      "last_error": "year 1795824000 is out of range: 1795824000",
+      "status": "ok",
+      "last_success": "2026-11-28T19:35:49Z",
+      "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
@@ -63,7 +63,7 @@
     "model_status": "WARMING UP",
     "model_status_reason": "滚动历史窗口或因子子指标尚未完成 3 年预热",
     "data_coverage": {
-      "ratio": 0.86,
+      "ratio": 0.91,
       "level": "PARTIAL",
       "per_factor": {
         "trend": {
@@ -98,8 +98,8 @@
           "status": "DEGRADED"
         },
         "valuation": {
-          "coverage": 0.75,
-          "score": 11.75,
+          "coverage": 1.0,
+          "score": 11.31,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -183,10 +183,11 @@
     "checks_total": 7,
     "stale_data_days": 0,
     "errored_sources": [
-      "Alternative.me"
+      "Binance",
+      "Bybit"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-11-28T19:23:05Z",
+    "generated_at": "2026-11-28T19:35:52Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",

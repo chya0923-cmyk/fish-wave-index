@@ -8,10 +8,10 @@
       "days": 1,
       "from": "2026-11-27",
       "to": "2026-11-28",
-      "fwi_prev": 26.16,
-      "fwi_now": 21.04,
-      "published_delta": -5.12,
-      "computed_delta": -5.124,
+      "fwi_prev": 26.13,
+      "fwi_now": 20.95,
+      "published_delta": -5.18,
+      "computed_delta": -5.184,
       "residual": 0.004,
       "factors": [
         {
@@ -73,22 +73,22 @@
         {
           "key": "valuation",
           "name": "情绪估值",
-          "score_prev": 12.55,
-          "score_now": 11.75,
+          "score_prev": 12.42,
+          "score_now": 11.31,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
-          "contribution_prev": 2.511,
-          "contribution_now": 2.35,
-          "score_effect": -0.161,
+          "contribution_prev": 2.483,
+          "contribution_now": 2.262,
+          "score_effect": -0.221,
           "weight_effect": 0.0,
-          "total": -0.161,
+          "total": -0.221,
           "available": true
         }
       ],
       "waterfall": [
         {
           "name": "起始 2026-11-27",
-          "value": 26.16,
+          "value": 26.13,
           "type": "base"
         },
         {
@@ -113,12 +113,12 @@
         },
         {
           "name": "情绪估值",
-          "value": -0.161,
+          "value": -0.221,
           "type": "delta"
         },
         {
           "name": "结束 2026-11-28",
-          "value": 21.04,
+          "value": 20.95,
           "type": "total"
         }
       ]
@@ -128,10 +128,10 @@
       "from": "2026-11-21",
       "to": "2026-11-28",
       "fwi_prev": 20.36,
-      "fwi_now": 21.04,
-      "published_delta": 0.68,
-      "computed_delta": 0.68,
-      "residual": -0.0,
+      "fwi_now": 20.95,
+      "published_delta": 0.59,
+      "computed_delta": 0.592,
+      "residual": -0.002,
       "factors": [
         {
           "key": "trend",
@@ -193,14 +193,14 @@
           "key": "valuation",
           "name": "情绪估值",
           "score_prev": 13.89,
-          "score_now": 11.75,
+          "score_now": 11.31,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 2.778,
-          "contribution_now": 2.35,
-          "score_effect": -0.428,
+          "contribution_now": 2.262,
+          "score_effect": -0.516,
           "weight_effect": 0.0,
-          "total": -0.428,
+          "total": -0.516,
           "available": true
         }
       ],
@@ -232,12 +232,12 @@
         },
         {
           "name": "情绪估值",
-          "value": -0.428,
+          "value": -0.516,
           "type": "delta"
         },
         {
           "name": "结束 2026-11-28",
-          "value": 21.04,
+          "value": 20.95,
           "type": "total"
         }
       ]
@@ -247,10 +247,10 @@
       "from": "2026-10-31",
       "to": "2026-11-28",
       "fwi_prev": 41.63,
-      "fwi_now": 21.04,
-      "published_delta": -20.59,
-      "computed_delta": -20.596,
-      "residual": 0.006,
+      "fwi_now": 20.95,
+      "published_delta": -20.68,
+      "computed_delta": -20.683,
+      "residual": 0.003,
       "factors": [
         {
           "key": "trend",
@@ -312,14 +312,14 @@
           "key": "valuation",
           "name": "情绪估值",
           "score_prev": 31.51,
-          "score_now": 11.75,
+          "score_now": 11.31,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 6.302,
-          "contribution_now": 2.35,
-          "score_effect": -3.953,
+          "contribution_now": 2.262,
+          "score_effect": -4.04,
           "weight_effect": 0.0,
-          "total": -3.953,
+          "total": -4.04,
           "available": true
         }
       ],
@@ -351,12 +351,12 @@
         },
         {
           "name": "情绪估值",
-          "value": -3.953,
+          "value": -4.04,
           "type": "delta"
         },
         {
           "name": "结束 2026-11-28",
-          "value": 21.04,
+          "value": 20.95,
           "type": "total"
         }
       ]
@@ -1418,30 +1418,30 @@
     },
     {
       "date": "2026-11-26",
-      "fwi": 24.47,
+      "fwi": 24.3,
       "trend": 0.14,
       "breadth": -0.138,
       "spot_flow": -0.778,
       "leverage": -4.026,
-      "valuation": -0.009
+      "valuation": -0.173
     },
     {
       "date": "2026-11-27",
-      "fwi": 26.16,
+      "fwi": 26.13,
       "trend": -0.213,
       "breadth": 0.323,
       "spot_flow": -2.571,
       "leverage": 4.498,
-      "valuation": -0.346
+      "valuation": -0.209
     },
     {
       "date": "2026-11-28",
-      "fwi": 21.04,
+      "fwi": 20.95,
       "trend": -0.014,
       "breadth": -0.151,
       "spot_flow": -2.293,
       "leverage": -2.505,
-      "valuation": -0.161
+      "valuation": -0.221
     }
   ],
   "headline": {
