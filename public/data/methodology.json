@@ -1,0 +1,149 @@
+{
+  "model_version": "FWI-2.0.0",
+  "formula_version": "FWI-1.0.0",
+  "brand": {
+    "name": "FISH WAVE INDEX / 鱼波周期指数 / FWI",
+    "slogan_cn": "人生发财靠康波，币圈发财靠鱼波。",
+    "slogan_en": "READ THE CYCLE. NOT JUST THE PRICE."
+  },
+  "purpose": "独立的加密货币市场周期研究系统：识别市场所处状态，不预测价格。",
+  "fwi_formula": "FWI = 0.25·T + 0.20·B + 0.20·S + 0.15·L + 0.20·V",
+  "cm_formula": "CM = tanh(0.60·Z(28日 FWI 变化) + 0.40·Z(28日 趋势变化)) × 100，范围 −100…+100",
+  "fri_formula": "FRI = 0.40·L + 0.25·R + 0.20·D + 0.15·Q（L 杠杆拥挤 / R 波动异常 / D 回撤压力 / Q 流动性代理）",
+  "factor_weights": {
+    "trend": 0.25,
+    "breadth": 0.2,
+    "spot_flow": 0.2,
+    "leverage": 0.15,
+    "valuation": 0.2
+  },
+  "sub_weights": {
+    "trend": {
+      "T1": 0.35,
+      "T2": 0.25,
+      "T3": 0.15,
+      "T4": 0.25
+    },
+    "breadth": {
+      "B1": 0.35,
+      "B2": 0.3,
+      "B3": 0.2,
+      "B4": 0.15
+    },
+    "spot_flow": {
+      "S1": 0.35,
+      "S2": 0.2,
+      "S3": 0.2,
+      "S4": 0.25
+    },
+    "leverage": {
+      "L1": 0.3,
+      "L2": 0.3,
+      "L3": 0.2,
+      "L4": 0.2
+    },
+    "valuation": {
+      "V1": 0.25,
+      "V2": 0.25,
+      "V3": 0.25,
+      "V4": 0.25
+    }
+  },
+  "stages": [
+    {
+      "range": [
+        0,
+        20
+      ],
+      "cn": "冰封期",
+      "en": "FROZEN"
+    },
+    {
+      "range": [
+        20,
+        40
+      ],
+      "cn": "蓄势期",
+      "en": "ACCUMULATION"
+    },
+    {
+      "range": [
+        40,
+        60
+      ],
+      "cn": "修复期",
+      "en": "RECOVERY"
+    },
+    {
+      "range": [
+        60,
+        80
+      ],
+      "cn": "扩张期",
+      "en": "EXPANSION"
+    },
+    {
+      "range": [
+        80,
+        100
+      ],
+      "cn": "过热期",
+      "en": "OVERHEAT"
+    }
+  ],
+  "normalisation": "过去 3 年（1095 天）滚动历史百分位，缩尾 1%/99%，仅使用 t 时点及之前的数据，无未来数据泄漏。",
+  "missing_data": "子指标缺失不填 0：按有效权重重新归一化，降低 coverage；因子不足时显示非完整模型。",
+  "publish_conditions": [
+    "至少 4 个因子有效",
+    "有效因子权重覆盖率 ≥ 80%",
+    "BTC 核心行情有效",
+    "时间戳一致性检查通过"
+  ],
+  "status_dimensions": {
+    "MODEL_STATUS": "NORMAL / WARMING UP / DATA INSUFFICIENT / API ERROR / STALE DATA",
+    "DATA_COVERAGE": "Σ(因子权重 × 子指标覆盖率)，FULL / PARTIAL / LOW",
+    "HISTORY_STATUS": "滚动历史窗口是否完成 3 年预热"
+  },
+  "data_sources": [
+    "Binance 现货与合约公开 REST",
+    "Bybit v5 公开行情（交叉验证）",
+    "OKX v5 公开行情（交叉验证 / 地域封锁回退）",
+    "CoinPaprika 免费接口（总市值 / TOP-N）",
+    "Alternative.me 恐惧贪婪指数"
+  ],
+  "backtest": "时间顺序训练/验证/样本外切分 + 5 折 walk-forward；重叠窗口仅作描述性统计。",
+  "limitations": [
+    "免费接口不提供 TOTAL3、MVRV/NUPL、ETF 净流量，使用明确标注的公开代理指标。",
+    "Binance OI 历史仅约 30 天；CoinPaprika 免费历史约 90 天，指数历史覆盖起点如实显示。",
+    "TOP-N 采用当前成分回溯，存在幸存者偏差。",
+    "CVD 为单一交易所主动买卖量代理，不代表全市场真实资金流。",
+    "周期阶段只描述状态，不构成买卖信号；不宣称能预测牛熊顶底。"
+  ],
+  "version_history": [
+    {
+      "version": "FWI-1.0.0",
+      "released": "2026-11-28",
+      "type": "formula",
+      "summary": "初始五因子模型：FWI=0.25T+0.20B+0.20S+0.15L+0.20V；CM；FRI；3年滚动历史百分位标准化。",
+      "formula_changed": true,
+      "history_restated": false
+    },
+    {
+      "version": "FWI-2.0.0",
+      "released": "2026-11-29",
+      "type": "platform",
+      "summary": "新增研究层：周期镜像、因子归因、温度地图、每日报告、历史事件、Walk-forward 回测、三态数据质量体系、半圆仪表盘与 7 页终端。核心 FWI/CM/FRI 公式与权重未改动，历史读数不重算、不覆盖。",
+      "formula_changed": false,
+      "history_restated": false,
+      "changes": [
+        "P0 修复：总覆盖率改为按因子权重加权的真实覆盖率（Σ w_i × coverage_i）",
+        "新增 MODEL_STATUS / DATA_COVERAGE / HISTORY_STATUS 三态分离",
+        "新增 STALE DATA / API ERROR 检测与标准化未来数据泄漏自检",
+        "history.json 采用合并保护，旧日期读数不再被覆盖；新增年度分片",
+        "新增 FISH WAVE CYCLE MIRROR / ATTRIBUTION / HEATMAP / DAILY REPORT",
+        "新增历史事件标记（日期经公开资料核实，覆盖外事件标注无读数）",
+        "新增 Walk-forward 分区间回测，保留 1.0 全部回测字段"
+      ]
+    }
+  ]
+}

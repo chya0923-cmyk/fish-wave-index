@@ -1,5 +1,10 @@
 # 数据源清单 / API Sources
 
+> **FWI 2.0 补充（2026-11-29）**：新增 `data_status.json` 三态体系（`MODEL_STATUS` / `DATA_COVERAGE` / `HISTORY_STATUS`），
+> 每个数据源记录抓取时间、数据时间、状态与完整度。CI 环境 Binance 返回 451（地域封锁），行情自动回退到 OKX 并在
+> `latest.json → market.btc.source` 标注，不与 Binance 数据静默混合；Bybit 在 CI 返回 403（本地可用）。
+> CoinPaprika 免费历史上限约 90 天、Binance OI 历史约 30 天，均已在页面标注覆盖限制，未伪造补齐。
+
 全部为免费公开接口，**无 API Key，无付费调用**。每个适配器独立运行，单个失败不影响其他数据源。
 
 | 数据源 | 官方文档 | 用途 | 是否需要 Key | 实际限制 |

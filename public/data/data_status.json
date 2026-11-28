@@ -1,6 +1,7 @@
 {
-  "model_version": "FWI-1.0.0",
-  "generated_at": "2026-11-28T18:37:25Z",
+  "model_version": "FWI-2.0.0",
+  "formula_version": "FWI-1.0.0",
+  "generated_at": "2026-11-28T19:23:05Z",
   "as_of": "2026-11-28T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "WARMING UP",
@@ -56,7 +57,145 @@
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
-  "history_start": "2024-01-28",
+  "history_start": "2023-08-16",
   "history_end": "2026-11-28",
-  "note": "Actual data timestamp is shown, not the scheduled trigger time."
+  "quality": {
+    "model_status": "WARMING UP",
+    "model_status_reason": "滚动历史窗口或因子子指标尚未完成 3 年预热",
+    "data_coverage": {
+      "ratio": 0.86,
+      "level": "PARTIAL",
+      "per_factor": {
+        "trend": {
+          "coverage": 1.0,
+          "score": 6.64,
+          "weight": 0.25,
+          "missing_sub_indicators": [],
+          "status": "OK"
+        },
+        "breadth": {
+          "coverage": 1.0,
+          "score": 19.37,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "OK"
+        },
+        "spot_flow": {
+          "coverage": 1.0,
+          "score": 37.97,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "OK"
+        },
+        "leverage": {
+          "coverage": 0.4,
+          "score": 37.07,
+          "weight": 0.15,
+          "missing_sub_indicators": [
+            "L1",
+            "L2"
+          ],
+          "status": "DEGRADED"
+        },
+        "valuation": {
+          "coverage": 0.75,
+          "score": 11.75,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "OK"
+        }
+      },
+      "definition": "Σ(因子权重 × 该因子子指标覆盖率)，非仅统计有效因子个数",
+      "non_complete_model": true,
+      "effective_normalised_weights": {
+        "trend": 0.25,
+        "breadth": 0.2,
+        "spot_flow": 0.2,
+        "leverage": 0.15,
+        "valuation": 0.2
+      }
+    },
+    "history_status": {
+      "status": "NORMAL",
+      "history_days": 1201,
+      "required_days": 1095,
+      "coverage_start": "2023-08-16",
+      "coverage_end": "2026-11-28",
+      "note": "历史窗口已满足 3 年滚动百分位要求"
+    },
+    "checks": [
+      {
+        "name": "lookahead_bias",
+        "status": "PASS",
+        "detail": "修改 t=80 之后的数据后，t<80 的滚动百分位完全不变",
+        "samples_tested": 80
+      },
+      {
+        "name": "timestamp_alignment",
+        "status": "PASS",
+        "detail": "各因子最新读数相对 FWI 基准日 2026-11-28 的滞后天数",
+        "lags_days": {
+          "trend": 0,
+          "breadth": 0,
+          "spot_flow": 0,
+          "leverage": 0,
+          "valuation": 0
+        },
+        "max_lag_days": 0
+      },
+      {
+        "name": "duplicate_dates",
+        "status": "PASS",
+        "detail": "1201 条历史记录，去重后 1201 个日期"
+      },
+      {
+        "name": "sorted_history",
+        "status": "PASS",
+        "detail": "历史记录按时间升序排列"
+      },
+      {
+        "name": "exchange_source_labelling",
+        "status": "PASS",
+        "detail": "Bybit / OKX 仅作交叉验证并标注来源；行情回退单独标注，未静默混合进主数据集"
+      },
+      {
+        "name": "missing_sub_indicator_handling",
+        "status": "PASS",
+        "detail": "子指标缺失时不填 0，按有效权重重新归一化并降低 coverage",
+        "missing_by_factor": {
+          "trend": [],
+          "breadth": [],
+          "spot_flow": [],
+          "leverage": [
+            "L1",
+            "L2"
+          ],
+          "valuation": []
+        }
+      },
+      {
+        "name": "history_preservation",
+        "status": "PASS",
+        "detail": "历史快照采用合并保护：已存在日期的 FWI/因子读数不被新运行结果覆盖"
+      }
+    ],
+    "checks_passed": 7,
+    "checks_total": 7,
+    "stale_data_days": 0,
+    "errored_sources": [
+      "Alternative.me"
+    ],
+    "core_quote_available": true,
+    "generated_at": "2026-11-28T19:23:05Z",
+    "status_vocabulary": [
+      "NORMAL",
+      "WARMING UP",
+      "DATA INSUFFICIENT",
+      "API ERROR",
+      "STALE DATA"
+    ],
+    "formula_version": "FWI-1.0.0",
+    "note": "三态相互独立：覆盖率充足并不代表模型已预热，模型 NORMAL 也不代表无 API 告警。"
+  },
+  "note": "显示实际数据时间，而非定时触发时间。"
 }

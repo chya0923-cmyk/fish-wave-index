@@ -1,5 +1,6 @@
 {
-  "model_version": "FWI-1.0.0",
+  "model_version": "FWI-2.0.0",
+  "formula_version": "FWI-1.0.0",
   "as_of": "2026-11-28T00:00:00+00:00",
   "weights": {
     "trend": 0.25,

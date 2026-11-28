@@ -1,5 +1,11 @@
 # 部署 / Deployment
 
+> **FWI 2.0 补充（2026-11-29）**：`update-data.yml` 执行 collect → calculate → generate_json
+> （含**历史合并保护**：已发布读数永不覆盖、仅刷新最后 3 根；按年分片；真实日/周/月快照）
+> → validate → backtest_v2 → selftest → 自动提交。`deploy.yml` 构建前端并把 `public/data/`
+> 全部 JSON 复制进产物。Pages 源为 **GitHub Actions**（非分支根部署）。
+> 升级前已建立 `backup/v1.0` 分支与 `v1.0` 标签，可随时回滚。
+
 ## GitHub Pages（推荐，免费）
 
 1. 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。

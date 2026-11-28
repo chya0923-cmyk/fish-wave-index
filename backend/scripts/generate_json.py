@@ -1,5 +1,7 @@
 """Generate all public JSON artifacts consumed by the React frontend.
 
+FWI 2.0: keeps every 1.0 field, adds the research layer, and PROTECTS history
+(already-published daily readings are merged, never overwritten).
 No random numbers, no hardcoded scores. Every value comes from computed series.
 """
 from __future__ import annotations
@@ -9,7 +11,7 @@ import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import numpy as np
 import pandas as pd
@@ -18,9 +20,17 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 ROOT = BACKEND_ROOT.parent
 sys.path.insert(0, str(BACKEND_ROOT))
 
-from config import DATA_DIR, FACTOR_WEIGHTS, MODEL_VERSION, PUBLIC_DATA_DIR, utc_now_iso  # noqa: E402
+from config import (  # noqa: E402
+    BRAND_SLOGAN_CN, BRAND_SLOGAN_EN, CYCLE_STAGES, DATA_DIR, FACTOR_CN,
+    FACTOR_WEIGHTS, FORMULA_VERSION, MODEL_VERSION, MODEL_VERSION_HISTORY,
+    PUBLIC_DATA_DIR, SUB_WEIGHTS, utc_now_iso,
+)
 from indicators.normalization import last  # noqa: E402
 from engine.cycle_state import classify  # noqa: E402
+from analytics import (  # noqa: E402
+    compute_quality, compute_attribution, compute_mirror,
+    compute_heatmap, compute_events, compute_daily_report,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("fwi.json")
@@ -64,7 +74,7 @@ def _date_str(ts: pd.Timestamp) -> str:
     return ts.strftime("%Y-%m-%d")
 
 
-def _history_rows(result: Dict[str, Any]) -> list[Dict[str, Any]]:
+def _history_rows(result: Dict[str, Any]) -> List[Dict[str, Any]]:
     fwi = result["fwi"]["series"].dropna()
     if fwi.empty:
         return []
@@ -74,12 +84,11 @@ def _history_rows(result: Dict[str, Any]) -> list[Dict[str, Any]]:
     btc = result["data"].get("BTCUSDT", pd.DataFrame())
     close = btc["close"].sort_index() if "close" in btc.columns else pd.Series(dtype=float)
 
-    rows: list[Dict[str, Any]] = []
+    rows: List[Dict[str, Any]] = []
     for ts, f in fwi.items():
         price = None
+        idx = None
         if not close.empty:
-            # pandas 2.x returns NaT from asof() when ts is outside the index;
-            # pandas 3.x may return None or the nearest label. Handle all cases.
             try:
                 idx = close.index.asof(ts)
                 if idx is not None and not pd.isna(idx) and idx in close.index:
@@ -96,24 +105,102 @@ def _history_rows(result: Dict[str, Any]) -> list[Dict[str, Any]]:
             "fri": clean(fri.asof(ts)) if not fri.empty else None,
             "stage": classify(float(f))["en"],
             "btc_price": round(price, 2) if price else None,
+            "formula_version": FORMULA_VERSION,
         }
         for name, s in factor_series.items():
             row[name] = clean(s.asof(ts)) if s is not None and not s.empty else None
-        # Forward returns are OUT-OF-SAMPLE outcomes for replay/backtest only.
-        # Use positional slicing from the resolved bar to stay pandas-version safe.
         if not close.empty and price and idx is not None and not pd.isna(idx):
             try:
                 pos = close.index.get_loc(idx)
                 future = close.iloc[pos + 1:]
                 for d in (7, 30, 90):
-                    if len(future) >= d:
-                        row[f"fwd_{d}d_pct"] = round((float(future.iloc[d - 1]) / price - 1) * 100, 2)
-                    else:
-                        row[f"fwd_{d}d_pct"] = None
+                    row[f"fwd_{d}d_pct"] = (round((float(future.iloc[d - 1]) / price - 1) * 100, 2)
+                                            if len(future) >= d else None)
             except (KeyError, TypeError, ValueError):
                 pass
         rows.append(row)
     return rows
+
+
+def _merge_history(new_rows: List[Dict[str, Any]], existing: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Never overwrite an already-published daily reading.
+
+    Only the last 3 bars may be refreshed (late-arriving data correction).
+    Forward outcomes are filled only when previously null. Old rows that are
+    no longer produced are retained so history can never shrink.
+    """
+    if not existing:
+        return new_rows
+    refresh = {r["date"] for r in new_rows[-3:]}
+    old = {r["date"]: r for r in existing}
+    merged: List[Dict[str, Any]] = []
+    for r in new_rows:
+        d = r["date"]
+        if d in old and d not in refresh:
+            keep = dict(old[d])
+            keep.setdefault("formula_version", FORMULA_VERSION)
+            for k in ("fwd_7d_pct", "fwd_30d_pct", "fwd_90d_pct"):
+                if keep.get(k) is None and r.get(k) is not None:
+                    keep[k] = r[k]
+            merged.append(keep)
+        else:
+            merged.append(r)
+    new_dates = {r["date"] for r in new_rows}
+    merged.extend(r for d, r in old.items() if d not in new_dates)
+    merged.sort(key=lambda x: x["date"])
+    return merged
+
+
+def _write_segments(rows: List[Dict[str, Any]]) -> None:
+    by_year: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        by_year.setdefault(r["date"][:4], []).append(r)
+    index = []
+    for year, part in sorted(by_year.items()):
+        write_json(PUBLIC_DATA_DIR / "history_segments" / f"{year}.json", {
+            "year": year, "count": len(part), "formula_version": FORMULA_VERSION,
+            "note": "分段历史，按年只更新变化年份，不全量覆盖。", "rows": part,
+        })
+        index.append({"year": year, "file": f"history_segments/{year}.json", "count": len(part)})
+    write_json(PUBLIC_DATA_DIR / "history_segments" / "index.json", {
+        "segments": index, "total_rows": len(rows),
+        "note": "前端可按需分段加载；history.json 保留完整合并视图。",
+    })
+
+
+def _aggregate_history(rows: List[Dict[str, Any]], period: str) -> List[Dict[str, Any]]:
+    """Real weekly / monthly aggregates from published daily readings."""
+    from datetime import date as _date
+
+    def key(d: str) -> str:
+        dt = _date.fromisoformat(d)
+        if period == "weekly":
+            y, w, _ = dt.isocalendar()
+            return f"{y}-W{w:02d}"
+        return d[:7]
+
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        groups.setdefault(key(r["date"]), []).append(r)
+
+    def avg(part: List[Dict[str, Any]], field: str) -> Any:
+        vals = [p[field] for p in part if p.get(field) is not None]
+        return round(sum(vals) / len(vals), 2) if vals else None
+
+    out = []
+    for k, part in sorted(groups.items()):
+        out.append({
+            "period": k, "start": part[0]["date"], "end": part[-1]["date"],
+            "bars": len(part),
+            "fwi_open": part[0]["fwi"], "fwi_close": part[-1]["fwi"],
+            "fwi_avg": avg(part, "fwi"),
+            "cm_avg": avg(part, "cm"), "fri_avg": avg(part, "fri"),
+            "btc_close": part[-1].get("btc_price"),
+            "stage": part[-1].get("stage"),
+            "factors": {fk: avg(part, fk) for fk in FACTOR_WEIGHTS},
+            "formula_version": FORMULA_VERSION,
+        })
+    return out
 
 
 def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
@@ -136,8 +223,7 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
         s = f["series"].dropna()
         prev7 = _series_delta(s, 7)
         factor_out[name] = {
-            "name": {"trend": "趋势结构", "breadth": "市场广度", "spot_flow": "现货资金",
-                     "leverage": "杠杆风险", "valuation": "情绪估值"}[name],
+            "name": FACTOR_CN[name],
             "score": round(float(s.iloc[-1]), 2) if len(s) else None,
             "change_7d": round(prev7, 2) if prev7 is not None else None,
             "contribution": fwi["contributions"].get(name),
@@ -156,10 +242,25 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
             "status": "OK" if len(s) else "DATA INSUFFICIENT",
         }
 
-    latest = {
+    # ---- history with preservation -------------------------------------
+    hist_path = PUBLIC_DATA_DIR / "history.json"
+    existing_rows: List[Dict[str, Any]] = []
+    if hist_path.exists():
+        try:
+            existing_rows = json.loads(hist_path.read_text(encoding="utf-8")).get("rows", [])
+        except Exception:  # noqa: BLE001
+            existing_rows = []
+    rows = _merge_history(_history_rows(result), existing_rows)
+
+    # ---- P0 quality layer -----------------------------------------------
+    quality = compute_quality(result, rows, market_raw, generated_at)
+
+    latest: Dict[str, Any] = {
         "model_version": MODEL_VERSION,
+        "formula_version": FORMULA_VERSION,
         "as_of": as_of,
         "generated_at": generated_at,
+        "brand": {"slogan_cn": BRAND_SLOGAN_CN, "slogan_en": BRAND_SLOGAN_EN},
         "fwi": {
             "value": fwi["latest"],
             "status": fwi["status"],
@@ -172,24 +273,49 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
             "warning": cycle["warning"],
         },
         "cm": {"value": cm["latest"], "status": cm["status"]},
-        "fri": {"value": fri["latest"], "status": fri["status"], "weights": fri["weights"]},
+        "fri": {"value": fri["latest"], "status": fri["status"], "weights": fri["weights"],
+                "notes": fri.get("notes", {})},
         "factors": factor_out,
         "market": {
             "btc": market_raw.get("btc", {}),
             "eth": market_raw.get("eth", {}),
             "global": market_raw.get("global", {}),
         },
+        "status": {
+            "model_status": quality["model_status"],
+            "model_status_reason": quality["model_status_reason"],
+            "data_coverage": quality["data_coverage"],
+            "history_status": quality["history_status"],
+            "checks_passed": quality["checks_passed"],
+            "checks_total": quality["checks_total"],
+            "stale_data_days": quality["stale_data_days"],
+            "errored_sources": quality["errored_sources"],
+        },
     }
     write_json(PUBLIC_DATA_DIR / "latest.json", latest)
 
-    rows = _history_rows(result)
     write_json(PUBLIC_DATA_DIR / "history.json", {
         "model_version": MODEL_VERSION,
+        "formula_version": FORMULA_VERSION,
+        "current_platform_version": MODEL_VERSION,
         "count": len(rows),
         "as_of": as_of,
-        "note": "fwd_* fields are out-of-sample outcomes for replay/backtest, not available at that date.",
+        "history_preserved": True,
+        "note": ("fwd_* 为该日期之后的真实结果（回放/回测用），当日不可得。"
+                 "已发布的历史读数采用合并保护，不被后续运行覆盖；核心公式自 1.0.0 未变。"),
         "rows": rows,
     })
+    _write_segments(rows)
+
+    weekly_rows = _aggregate_history(rows, "weekly")
+    monthly_rows = _aggregate_history(rows, "monthly")
+    for pname, prows in (("weekly", weekly_rows), ("monthly", monthly_rows)):
+        write_json(PUBLIC_DATA_DIR / f"history_{pname}.json", {
+            "model_version": MODEL_VERSION, "formula_version": FORMULA_VERSION,
+            "period": pname, "count": len(prows),
+            "note": "由已发布日线读数聚合的真实周线/月线，非独立重算，也不覆盖历史日线。",
+            "rows": prows,
+        })
 
     write_json(PUBLIC_DATA_DIR / "market.json", {
         "model_version": MODEL_VERSION,
@@ -202,6 +328,7 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
 
     write_json(PUBLIC_DATA_DIR / "factors.json", {
         "model_version": MODEL_VERSION,
+        "formula_version": FORMULA_VERSION,
         "as_of": as_of,
         "weights": FACTOR_WEIGHTS,
         "factors": factor_out,
@@ -211,6 +338,7 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
     all_series_count = sum(len(f["raw"]) for f in factors.values())
     write_json(PUBLIC_DATA_DIR / "data_status.json", {
         "model_version": MODEL_VERSION,
+        "formula_version": FORMULA_VERSION,
         "generated_at": generated_at,
         "as_of": as_of,
         "computation_status": "OK" if fwi["publishable"] else "DATA INSUFFICIENT",
@@ -222,9 +350,11 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
         "sources": statuses,
         "history_start": rows[0]["date"] if rows else None,
         "history_end": rows[-1]["date"] if rows else None,
-        "note": "Actual data timestamp is shown, not the scheduled trigger time.",
+        "quality": quality,
+        "note": "显示实际数据时间，而非定时触发时间。",
     })
 
+    # ---- assets + heatmap ------------------------------------------------
     universe = data.get("UNIVERSE", [])
     asset_rows = []
     for a in universe:
@@ -251,7 +381,61 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
         "assets": asset_rows,
     })
 
-    # Snapshots (idempotent for the current day/week/month)
+    # ---- 2.0 research layer ---------------------------------------------
+    attribution = compute_attribution(rows)
+    mirror = compute_mirror(rows)
+    heatmap = compute_heatmap(result, asset_rows)
+    events = compute_events(rows)
+    report = compute_daily_report(latest, attribution, quality, rows)
+
+    write_json(PUBLIC_DATA_DIR / "attribution.json", attribution)
+    write_json(PUBLIC_DATA_DIR / "mirror.json", mirror)
+    write_json(PUBLIC_DATA_DIR / "heatmap.json", heatmap)
+    write_json(PUBLIC_DATA_DIR / "events.json", events)
+    write_json(PUBLIC_DATA_DIR / "report.json", report)
+
+    write_json(PUBLIC_DATA_DIR / "model_versions.json", {
+        "current_model_version": MODEL_VERSION,
+        "current_formula_version": FORMULA_VERSION,
+        "history": MODEL_VERSION_HISTORY,
+        "policy": "公式未变则不重算历史；任何公式变更必须新增版本记录并说明是否重述历史。",
+    })
+    write_json(PUBLIC_DATA_DIR / "methodology.json", {
+        "model_version": MODEL_VERSION,
+        "formula_version": FORMULA_VERSION,
+        "brand": {"name": "FISH WAVE INDEX / 鱼波周期指数 / FWI",
+                  "slogan_cn": BRAND_SLOGAN_CN, "slogan_en": BRAND_SLOGAN_EN},
+        "purpose": "独立的加密货币市场周期研究系统：识别市场所处状态，不预测价格。",
+        "fwi_formula": "FWI = 0.25·T + 0.20·B + 0.20·S + 0.15·L + 0.20·V",
+        "cm_formula": "CM = tanh(0.60·Z(28日 FWI 变化) + 0.40·Z(28日 趋势变化)) × 100，范围 −100…+100",
+        "fri_formula": "FRI = 0.40·L + 0.25·R + 0.20·D + 0.15·Q（L 杠杆拥挤 / R 波动异常 / D 回撤压力 / Q 流动性代理）",
+        "factor_weights": FACTOR_WEIGHTS,
+        "sub_weights": SUB_WEIGHTS,
+        "stages": [{"range": [lo, hi], "cn": cn, "en": en} for lo, hi, cn, en in CYCLE_STAGES],
+        "normalisation": "过去 3 年（1095 天）滚动历史百分位，缩尾 1%/99%，仅使用 t 时点及之前的数据，无未来数据泄漏。",
+        "missing_data": "子指标缺失不填 0：按有效权重重新归一化，降低 coverage；因子不足时显示非完整模型。",
+        "publish_conditions": ["至少 4 个因子有效", "有效因子权重覆盖率 ≥ 80%",
+                               "BTC 核心行情有效", "时间戳一致性检查通过"],
+        "status_dimensions": {
+            "MODEL_STATUS": "NORMAL / WARMING UP / DATA INSUFFICIENT / API ERROR / STALE DATA",
+            "DATA_COVERAGE": "Σ(因子权重 × 子指标覆盖率)，FULL / PARTIAL / LOW",
+            "HISTORY_STATUS": "滚动历史窗口是否完成 3 年预热",
+        },
+        "data_sources": ["Binance 现货与合约公开 REST", "Bybit v5 公开行情（交叉验证）",
+                         "OKX v5 公开行情（交叉验证 / 地域封锁回退）",
+                         "CoinPaprika 免费接口（总市值 / TOP-N）", "Alternative.me 恐惧贪婪指数"],
+        "backtest": "时间顺序训练/验证/样本外切分 + 5 折 walk-forward；重叠窗口仅作描述性统计。",
+        "limitations": [
+            "免费接口不提供 TOTAL3、MVRV/NUPL、ETF 净流量，使用明确标注的公开代理指标。",
+            "Binance OI 历史仅约 30 天；CoinPaprika 免费历史约 90 天，指数历史覆盖起点如实显示。",
+            "TOP-N 采用当前成分回溯，存在幸存者偏差。",
+            "CVD 为单一交易所主动买卖量代理，不代表全市场真实资金流。",
+            "周期阶段只描述状态，不构成买卖信号；不宣称能预测牛熊顶底。",
+        ],
+        "version_history": MODEL_VERSION_HISTORY,
+    })
+
+    # ---- snapshots (idempotent: only current day/week/month is written) ---
     if as_of_ts is not None:
         for key, folder, label in (
             ("daily", "daily", as_of_ts.strftime("%Y-%m-%d")),
@@ -261,6 +445,10 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
             snap = dict(latest)
             snap["snapshot_type"] = key
             snap["snapshot_id"] = label
+            if key == "weekly":
+                snap["aggregate"] = next((r for r in weekly_rows if r["period"] == label), None)
+            elif key == "monthly":
+                snap["aggregate"] = next((r for r in monthly_rows if r["period"] == label), None)
             write_json(PUBLIC_DATA_DIR / "snapshots" / folder / f"{label}.json", snap)
 
     return latest

@@ -10,9 +10,26 @@ body {
   background: #0B0F14;
   color: #E2E8F0;
   font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  overflow-x: hidden;
 }
+::selection { background: rgba(22, 160, 133, 0.35); color: #fff; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #0B0F14; }
 ::-webkit-scrollbar-thumb { background: #1E2937; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #2A3A4D; }
 input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }
+pre { font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+/* Mobile: real layout change, not just a scaled desktop page. */
+@media (max-width: 640px) {
+  body { font-size: 13px; }
+  main { padding-left: 10px; padding-right: 10px; }
+  .font-mono.text-7xl, .text-7xl { font-size: 3.2rem; }
+  table { font-size: 11px; }
+  pre { font-size: 12px; line-height: 1.7; }
+  nav { scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  main { padding-left: 16px; padding-right: 16px; }
+}

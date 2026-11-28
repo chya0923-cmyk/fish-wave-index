@@ -1,4 +1,8 @@
-"""Full pipeline: collect -> calculate -> generate -> validate, with last-good backup."""
+"""Full 2.0 pipeline: collect -> calculate -> generate -> backtest -> validate.
+
+Last-good backup is restored on ANY failure, so a broken API run never
+overwrites valid published data.
+"""
 from __future__ import annotations
 
 import json
@@ -20,7 +24,7 @@ def backup() -> None:
     BACKUP.mkdir(parents=True, exist_ok=True)
     for p in PUBLIC_DATA_DIR.glob("*.json"):
         shutil.copy2(p, BACKUP / p.name)
-    logger.info("Backed up %d JSON files", len(list(BACKUP.glob('*.json'))))
+    logger.info("Backed up %d top-level JSON files", len(list(BACKUP.glob('*.json'))))
 
 
 def restore() -> None:
@@ -39,10 +43,12 @@ def main() -> int:
         from calculate_index import calculate
         from generate_json import generate_all
         from validate_data import validate
+        from backtest.backtest_v2 import run as run_backtest_v2
 
         collect()
         result = calculate()
         latest = generate_all(result)
+        bt = run_backtest_v2()
         report = validate()
         if not report["valid"]:
             raise RuntimeError(f"validation failed: {report['errors']}")
@@ -52,9 +58,13 @@ def main() -> int:
         log = {
             "started_at": started, "finished_at": utc_now_iso(), "status": "success",
             "fwi": latest["fwi"]["value"], "as_of": latest["as_of"],
+            "model_status": latest["status"]["model_status"],
+            "backtest_status": bt.get("status"),
+            "history_rows": report.get("history_rows"),
             "validation": report,
         }
-        logger.info("Pipeline success: FWI=%s as_of=%s", log["fwi"], log["as_of"])
+        logger.info("Pipeline success: FWI=%s status=%s as_of=%s",
+                    log["fwi"], log["model_status"], log["as_of"])
     except Exception as exc:  # noqa: BLE001
         logger.exception("Pipeline failed")
         restore()

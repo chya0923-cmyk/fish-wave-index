@@ -72,6 +72,8 @@ export default function Flow() {
         <span className="font-mono text-amber-400">口径声明</span> · 主动买卖量为 Binance 单一交易所 taker 成交代理，
         <strong className="text-slate-300"> 不是全市场真实 CVD</strong>。OI 免费历史仅覆盖最近约 30 天（1h 聚合），
         L1 百分位基于可得样本，不伪造 3 年 OI 历史。资金费率上升不代表利空，仅代表杠杆拥挤度上升。
+        <span className="text-slate-300"> FWI 2.0 提示：</span>各因子对 FWI 变化的精确数学归因见
+        <a href="#/cycle" className="text-up hover:underline"> 周期分析 · 变化归因</a>。
       </div>
     </div>
   )

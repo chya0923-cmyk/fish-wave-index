@@ -1,0 +1,1464 @@
+{
+  "status": "OK",
+  "model_version": "FWI-2.0.0",
+  "formula_version": "FWI-1.0.0",
+  "method": "ΔFWI = Σ [w_eff(t)·s(t) − w_eff(t−1)·s(t−1)]；拆分为分数效应 + 权重效应",
+  "windows": {
+    "1d": {
+      "days": 1,
+      "from": "2026-11-27",
+      "to": "2026-11-28",
+      "fwi_prev": 26.16,
+      "fwi_now": 21.04,
+      "published_delta": -5.12,
+      "computed_delta": -5.124,
+      "residual": 0.004,
+      "factors": [
+        {
+          "key": "trend",
+          "name": "趋势结构",
+          "score_prev": 6.69,
+          "score_now": 6.64,
+          "eff_weight_prev": 0.25,
+          "eff_weight_now": 0.25,
+          "contribution_prev": 1.674,
+          "contribution_now": 1.66,
+          "score_effect": -0.014,
+          "weight_effect": 0.0,
+          "total": -0.014,
+          "available": true
+        },
+        {
+          "key": "breadth",
+          "name": "市场广度",
+          "score_prev": 20.12,
+          "score_now": 19.37,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 4.025,
+          "contribution_now": 3.874,
+          "score_effect": -0.151,
+          "weight_effect": 0.0,
+          "total": -0.151,
+          "available": true
+        },
+        {
+          "key": "spot_flow",
+          "name": "现货资金",
+          "score_prev": 49.43,
+          "score_now": 37.97,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 9.886,
+          "contribution_now": 7.593,
+          "score_effect": -2.293,
+          "weight_effect": 0.0,
+          "total": -2.293,
+          "available": true
+        },
+        {
+          "key": "leverage",
+          "name": "杠杆风险",
+          "score_prev": 53.77,
+          "score_now": 37.07,
+          "eff_weight_prev": 0.15,
+          "eff_weight_now": 0.15,
+          "contribution_prev": 8.066,
+          "contribution_now": 5.561,
+          "score_effect": -2.505,
+          "weight_effect": 0.0,
+          "total": -2.505,
+          "available": true
+        },
+        {
+          "key": "valuation",
+          "name": "情绪估值",
+          "score_prev": 12.55,
+          "score_now": 11.75,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 2.511,
+          "contribution_now": 2.35,
+          "score_effect": -0.161,
+          "weight_effect": 0.0,
+          "total": -0.161,
+          "available": true
+        }
+      ],
+      "waterfall": [
+        {
+          "name": "起始 2026-11-27",
+          "value": 26.16,
+          "type": "base"
+        },
+        {
+          "name": "趋势结构",
+          "value": -0.014,
+          "type": "delta"
+        },
+        {
+          "name": "市场广度",
+          "value": -0.151,
+          "type": "delta"
+        },
+        {
+          "name": "现货资金",
+          "value": -2.293,
+          "type": "delta"
+        },
+        {
+          "name": "杠杆风险",
+          "value": -2.505,
+          "type": "delta"
+        },
+        {
+          "name": "情绪估值",
+          "value": -0.161,
+          "type": "delta"
+        },
+        {
+          "name": "结束 2026-11-28",
+          "value": 21.04,
+          "type": "total"
+        }
+      ]
+    },
+    "7d": {
+      "days": 7,
+      "from": "2026-11-21",
+      "to": "2026-11-28",
+      "fwi_prev": 20.36,
+      "fwi_now": 21.04,
+      "published_delta": 0.68,
+      "computed_delta": 0.68,
+      "residual": -0.0,
+      "factors": [
+        {
+          "key": "trend",
+          "name": "趋势结构",
+          "score_prev": 5.98,
+          "score_now": 6.64,
+          "eff_weight_prev": 0.25,
+          "eff_weight_now": 0.25,
+          "contribution_prev": 1.496,
+          "contribution_now": 1.66,
+          "score_effect": 0.164,
+          "weight_effect": 0.0,
+          "total": 0.164,
+          "available": true
+        },
+        {
+          "key": "breadth",
+          "name": "市场广度",
+          "score_prev": 19.06,
+          "score_now": 19.37,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 3.812,
+          "contribution_now": 3.874,
+          "score_effect": 0.062,
+          "weight_effect": 0.0,
+          "total": 0.062,
+          "available": true
+        },
+        {
+          "key": "spot_flow",
+          "name": "现货资金",
+          "score_prev": 47.24,
+          "score_now": 37.97,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 9.448,
+          "contribution_now": 7.593,
+          "score_effect": -1.855,
+          "weight_effect": 0.0,
+          "total": -1.855,
+          "available": true
+        },
+        {
+          "key": "leverage",
+          "name": "杠杆风险",
+          "score_prev": 18.82,
+          "score_now": 37.07,
+          "eff_weight_prev": 0.15,
+          "eff_weight_now": 0.15,
+          "contribution_prev": 2.823,
+          "contribution_now": 5.561,
+          "score_effect": 2.737,
+          "weight_effect": 0.0,
+          "total": 2.737,
+          "available": true
+        },
+        {
+          "key": "valuation",
+          "name": "情绪估值",
+          "score_prev": 13.89,
+          "score_now": 11.75,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 2.778,
+          "contribution_now": 2.35,
+          "score_effect": -0.428,
+          "weight_effect": 0.0,
+          "total": -0.428,
+          "available": true
+        }
+      ],
+      "waterfall": [
+        {
+          "name": "起始 2026-11-21",
+          "value": 20.36,
+          "type": "base"
+        },
+        {
+          "name": "趋势结构",
+          "value": 0.164,
+          "type": "delta"
+        },
+        {
+          "name": "市场广度",
+          "value": 0.062,
+          "type": "delta"
+        },
+        {
+          "name": "现货资金",
+          "value": -1.855,
+          "type": "delta"
+        },
+        {
+          "name": "杠杆风险",
+          "value": 2.737,
+          "type": "delta"
+        },
+        {
+          "name": "情绪估值",
+          "value": -0.428,
+          "type": "delta"
+        },
+        {
+          "name": "结束 2026-11-28",
+          "value": 21.04,
+          "type": "total"
+        }
+      ]
+    },
+    "28d": {
+      "days": 28,
+      "from": "2026-10-31",
+      "to": "2026-11-28",
+      "fwi_prev": 41.63,
+      "fwi_now": 21.04,
+      "published_delta": -20.59,
+      "computed_delta": -20.596,
+      "residual": 0.006,
+      "factors": [
+        {
+          "key": "trend",
+          "name": "趋势结构",
+          "score_prev": 46.75,
+          "score_now": 6.64,
+          "eff_weight_prev": 0.25,
+          "eff_weight_now": 0.25,
+          "contribution_prev": 11.688,
+          "contribution_now": 1.66,
+          "score_effect": -10.028,
+          "weight_effect": 0.0,
+          "total": -10.028,
+          "available": true
+        },
+        {
+          "key": "breadth",
+          "name": "市场广度",
+          "score_prev": 43.93,
+          "score_now": 19.37,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 8.787,
+          "contribution_now": 3.874,
+          "score_effect": -4.913,
+          "weight_effect": 0.0,
+          "total": -4.913,
+          "available": true
+        },
+        {
+          "key": "spot_flow",
+          "name": "现货资金",
+          "score_prev": 39.45,
+          "score_now": 37.97,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 7.89,
+          "contribution_now": 7.593,
+          "score_effect": -0.297,
+          "weight_effect": 0.0,
+          "total": -0.297,
+          "available": true
+        },
+        {
+          "key": "leverage",
+          "name": "杠杆风险",
+          "score_prev": 46.44,
+          "score_now": 37.07,
+          "eff_weight_prev": 0.15,
+          "eff_weight_now": 0.15,
+          "contribution_prev": 6.966,
+          "contribution_now": 5.561,
+          "score_effect": -1.405,
+          "weight_effect": 0.0,
+          "total": -1.405,
+          "available": true
+        },
+        {
+          "key": "valuation",
+          "name": "情绪估值",
+          "score_prev": 31.51,
+          "score_now": 11.75,
+          "eff_weight_prev": 0.2,
+          "eff_weight_now": 0.2,
+          "contribution_prev": 6.302,
+          "contribution_now": 2.35,
+          "score_effect": -3.953,
+          "weight_effect": 0.0,
+          "total": -3.953,
+          "available": true
+        }
+      ],
+      "waterfall": [
+        {
+          "name": "起始 2026-10-31",
+          "value": 41.63,
+          "type": "base"
+        },
+        {
+          "name": "趋势结构",
+          "value": -10.028,
+          "type": "delta"
+        },
+        {
+          "name": "市场广度",
+          "value": -4.913,
+          "type": "delta"
+        },
+        {
+          "name": "现货资金",
+          "value": -0.297,
+          "type": "delta"
+        },
+        {
+          "name": "杠杆风险",
+          "value": -1.405,
+          "type": "delta"
+        },
+        {
+          "name": "情绪估值",
+          "value": -3.953,
+          "type": "delta"
+        },
+        {
+          "name": "结束 2026-11-28",
+          "value": 21.04,
+          "type": "total"
+        }
+      ]
+    }
+  },
+  "series": [
+    {
+      "date": "2026-08-01",
+      "fwi": 30.54,
+      "trend": -0.334,
+      "breadth": -2.418,
+      "spot_flow": -0.701,
+      "leverage": -0.468,
+      "valuation": 0.6
+    },
+    {
+      "date": "2026-08-02",
+      "fwi": 44.99,
+      "trend": 0.68,
+      "breadth": 3.114,
+      "spot_flow": 6.438,
+      "leverage": 3.909,
+      "valuation": 0.309
+    },
+    {
+      "date": "2026-08-03",
+      "fwi": 42.05,
+      "trend": -0.881,
+      "breadth": -0.59,
+      "spot_flow": -1.199,
+      "leverage": -0.257,
+      "valuation": -0.01
+    },
+    {
+      "date": "2026-08-04",
+      "fwi": 42.76,
+      "trend": 0.473,
+      "breadth": -0.574,
+      "spot_flow": 2.155,
+      "leverage": -1.475,
+      "valuation": 0.132
+    },
+    {
+      "date": "2026-08-05",
+      "fwi": 47.74,
+      "trend": 0.952,
+      "breadth": 1.168,
+      "spot_flow": 0.819,
+      "leverage": 1.736,
+      "valuation": 0.299
+    },
+    {
+      "date": "2026-08-06",
+      "fwi": 37.85,
+      "trend": -0.064,
+      "breadth": -0.815,
+      "spot_flow": -8.152,
+      "leverage": -0.706,
+      "valuation": -0.145
+    },
+    {
+      "date": "2026-08-07",
+      "fwi": 40.26,
+      "trend": 0.949,
+      "breadth": 0.193,
+      "spot_flow": 1.198,
+      "leverage": -0.253,
+      "valuation": 0.316
+    },
+    {
+      "date": "2026-08-08",
+      "fwi": 34.86,
+      "trend": -0.264,
+      "breadth": 1.452,
+      "spot_flow": -0.786,
+      "leverage": -5.967,
+      "valuation": 0.162
+    },
+    {
+      "date": "2026-08-09",
+      "fwi": 33.51,
+      "trend": -0.476,
+      "breadth": -0.441,
+      "spot_flow": -2.687,
+      "leverage": 2.179,
+      "valuation": 0.081
+    },
+    {
+      "date": "2026-08-10",
+      "fwi": 43.39,
+      "trend": -0.802,
+      "breadth": 0.8,
+      "spot_flow": 6.597,
+      "leverage": 3.604,
+      "valuation": -0.322
+    },
+    {
+      "date": "2026-08-11",
+      "fwi": 39.5,
+      "trend": -0.281,
+      "breadth": -0.441,
+      "spot_flow": -0.418,
+      "leverage": -2.619,
+      "valuation": -0.129
+    },
+    {
+      "date": "2026-08-12",
+      "fwi": 44.22,
+      "trend": 0.403,
+      "breadth": 0.508,
+      "spot_flow": 2.589,
+      "leverage": 1.456,
+      "valuation": -0.233
+    },
+    {
+      "date": "2026-08-13",
+      "fwi": 48.43,
+      "trend": 0.267,
+      "breadth": 0.5,
+      "spot_flow": 0.284,
+      "leverage": 3.079,
+      "valuation": 0.073
+    },
+    {
+      "date": "2026-08-14",
+      "fwi": 43.64,
+      "trend": -0.106,
+      "breadth": -0.909,
+      "spot_flow": -0.108,
+      "leverage": -3.847,
+      "valuation": 0.182
+    },
+    {
+      "date": "2026-08-15",
+      "fwi": 36.99,
+      "trend": 0.037,
+      "breadth": 0.259,
+      "spot_flow": -3.878,
+      "leverage": -3.473,
+      "valuation": 0.407
+    },
+    {
+      "date": "2026-08-16",
+      "fwi": 40.96,
+      "trend": 0.125,
+      "breadth": -0.317,
+      "spot_flow": 0.785,
+      "leverage": 3.36,
+      "valuation": 0.012
+    },
+    {
+      "date": "2026-08-17",
+      "fwi": 49.63,
+      "trend": 1.808,
+      "breadth": 1.467,
+      "spot_flow": 3.663,
+      "leverage": 1.461,
+      "valuation": 0.277
+    },
+    {
+      "date": "2026-08-18",
+      "fwi": 42.88,
+      "trend": -0.024,
+      "breadth": -1.45,
+      "spot_flow": -4.671,
+      "leverage": -1.399,
+      "valuation": 0.787
+    },
+    {
+      "date": "2026-08-19",
+      "fwi": 65.55,
+      "trend": 4.67,
+      "breadth": 3.516,
+      "spot_flow": 10.48,
+      "leverage": 2.539,
+      "valuation": 1.466
+    },
+    {
+      "date": "2026-08-20",
+      "fwi": 66.16,
+      "trend": 2.579,
+      "breadth": 1.642,
+      "spot_flow": -1.791,
+      "leverage": -3.404,
+      "valuation": 1.586
+    },
+    {
+      "date": "2026-08-21",
+      "fwi": 77.24,
+      "trend": 2.99,
+      "breadth": 1.787,
+      "spot_flow": 1.521,
+      "leverage": 2.903,
+      "valuation": 1.881
+    },
+    {
+      "date": "2026-08-22",
+      "fwi": 69.65,
+      "trend": -0.91,
+      "breadth": -0.017,
+      "spot_flow": -2.374,
+      "leverage": -3.813,
+      "valuation": -0.479
+    },
+    {
+      "date": "2026-08-23",
+      "fwi": 75.1,
+      "trend": 0.366,
+      "breadth": 0.284,
+      "spot_flow": 2.269,
+      "leverage": 2.626,
+      "valuation": -0.092
+    },
+    {
+      "date": "2026-08-24",
+      "fwi": 72.59,
+      "trend": 0.514,
+      "breadth": -0.307,
+      "spot_flow": -2.757,
+      "leverage": -0.737,
+      "valuation": 0.781
+    },
+    {
+      "date": "2026-08-25",
+      "fwi": 71.24,
+      "trend": -0.489,
+      "breadth": -1.017,
+      "spot_flow": -1.935,
+      "leverage": 2.09,
+      "valuation": -0.004
+    },
+    {
+      "date": "2026-08-26",
+      "fwi": 72.15,
+      "trend": 0.621,
+      "breadth": 0.879,
+      "spot_flow": 0.057,
+      "leverage": -0.118,
+      "valuation": -0.525
+    },
+    {
+      "date": "2026-08-27",
+      "fwi": 70.14,
+      "trend": 0.415,
+      "breadth": -0.013,
+      "spot_flow": -4.518,
+      "leverage": 1.441,
+      "valuation": 0.658
+    },
+    {
+      "date": "2026-08-28",
+      "fwi": 68.8,
+      "trend": -1.574,
+      "breadth": -0.042,
+      "spot_flow": -0.044,
+      "leverage": 0.809,
+      "valuation": -0.49
+    },
+    {
+      "date": "2026-08-29",
+      "fwi": 64.3,
+      "trend": 0.014,
+      "breadth": 0.013,
+      "spot_flow": 1.309,
+      "leverage": -5.699,
+      "valuation": -0.138
+    },
+    {
+      "date": "2026-08-30",
+      "fwi": 63.36,
+      "trend": 0.052,
+      "breadth": -1.104,
+      "spot_flow": -4.009,
+      "leverage": 4.278,
+      "valuation": -0.149
+    },
+    {
+      "date": "2026-08-31",
+      "fwi": 69.05,
+      "trend": 0.702,
+      "breadth": -0.142,
+      "spot_flow": 7.529,
+      "leverage": -2.236,
+      "valuation": -0.163
+    },
+    {
+      "date": "2026-09-01",
+      "fwi": 68.37,
+      "trend": -0.58,
+      "breadth": -0.939,
+      "spot_flow": -2.598,
+      "leverage": 3.403,
+      "valuation": 0.034
+    },
+    {
+      "date": "2026-09-02",
+      "fwi": 69.71,
+      "trend": -0.336,
+      "breadth": 0.345,
+      "spot_flow": 1.396,
+      "leverage": 0.418,
+      "valuation": -0.485
+    },
+    {
+      "date": "2026-09-03",
+      "fwi": 79.64,
+      "trend": 2.047,
+      "breadth": 0.987,
+      "spot_flow": 5.206,
+      "leverage": 0.607,
+      "valuation": 1.08
+    },
+    {
+      "date": "2026-09-04",
+      "fwi": 69.22,
+      "trend": -0.718,
+      "breadth": 0.437,
+      "spot_flow": -6.603,
+      "leverage": -3.82,
+      "valuation": 0.287
+    },
+    {
+      "date": "2026-09-05",
+      "fwi": 63.35,
+      "trend": -0.05,
+      "breadth": 0.809,
+      "spot_flow": -3.337,
+      "leverage": -3.26,
+      "valuation": -0.028
+    },
+    {
+      "date": "2026-09-06",
+      "fwi": 64.37,
+      "trend": 0.052,
+      "breadth": 0.416,
+      "spot_flow": -0.798,
+      "leverage": 1.177,
+      "valuation": 0.175
+    },
+    {
+      "date": "2026-09-07",
+      "fwi": 64.68,
+      "trend": -0.74,
+      "breadth": -0.101,
+      "spot_flow": 1.329,
+      "leverage": 0.386,
+      "valuation": -0.571
+    },
+    {
+      "date": "2026-09-08",
+      "fwi": 61.77,
+      "trend": -0.597,
+      "breadth": 0.094,
+      "spot_flow": -1.082,
+      "leverage": -0.948,
+      "valuation": -0.375
+    },
+    {
+      "date": "2026-09-09",
+      "fwi": 64.47,
+      "trend": -0.585,
+      "breadth": -0.215,
+      "spot_flow": -0.073,
+      "leverage": 3.838,
+      "valuation": -0.267
+    },
+    {
+      "date": "2026-09-10",
+      "fwi": 57.92,
+      "trend": -1.664,
+      "breadth": -1.391,
+      "spot_flow": 0.015,
+      "leverage": -3.219,
+      "valuation": -0.292
+    },
+    {
+      "date": "2026-09-11",
+      "fwi": 66.26,
+      "trend": 0.795,
+      "breadth": 0.385,
+      "spot_flow": 6.867,
+      "leverage": 1.004,
+      "valuation": -0.71
+    },
+    {
+      "date": "2026-09-12",
+      "fwi": 58.6,
+      "trend": -0.056,
+      "breadth": 0.263,
+      "spot_flow": -4.635,
+      "leverage": -3.705,
+      "valuation": 0.472
+    },
+    {
+      "date": "2026-09-13",
+      "fwi": 58.74,
+      "trend": -0.634,
+      "breadth": -0.496,
+      "spot_flow": -1.911,
+      "leverage": 3.422,
+      "valuation": -0.24
+    },
+    {
+      "date": "2026-09-14",
+      "fwi": 70.0,
+      "trend": 0.999,
+      "breadth": 0.515,
+      "spot_flow": 7.324,
+      "leverage": 2.408,
+      "valuation": 0.015
+    },
+    {
+      "date": "2026-09-15",
+      "fwi": 61.7,
+      "trend": -1.779,
+      "breadth": -1.282,
+      "spot_flow": -5.419,
+      "leverage": 0.06,
+      "valuation": 0.123
+    },
+    {
+      "date": "2026-09-16",
+      "fwi": 62.98,
+      "trend": 0.179,
+      "breadth": 0.878,
+      "spot_flow": 1.712,
+      "leverage": -0.342,
+      "valuation": -1.145
+    },
+    {
+      "date": "2026-09-17",
+      "fwi": 66.11,
+      "trend": 0.244,
+      "breadth": 1.414,
+      "spot_flow": 2.005,
+      "leverage": -0.567,
+      "valuation": 0.026
+    },
+    {
+      "date": "2026-09-18",
+      "fwi": 72.67,
+      "trend": 2.649,
+      "breadth": 0.837,
+      "spot_flow": 4.879,
+      "leverage": -3.43,
+      "valuation": 1.627
+    },
+    {
+      "date": "2026-09-19",
+      "fwi": 63.63,
+      "trend": 0.142,
+      "breadth": -0.405,
+      "spot_flow": -9.728,
+      "leverage": -0.158,
+      "valuation": 1.111
+    },
+    {
+      "date": "2026-09-20",
+      "fwi": 67.63,
+      "trend": -0.857,
+      "breadth": -0.829,
+      "spot_flow": 3.145,
+      "leverage": 2.561,
+      "valuation": -0.023
+    },
+    {
+      "date": "2026-09-21",
+      "fwi": 76.16,
+      "trend": 2.846,
+      "breadth": -0.037,
+      "spot_flow": 6.011,
+      "leverage": -1.109,
+      "valuation": 0.818
+    },
+    {
+      "date": "2026-09-22",
+      "fwi": 68.65,
+      "trend": -0.092,
+      "breadth": 0.415,
+      "spot_flow": -7.741,
+      "leverage": -0.664,
+      "valuation": 0.574
+    },
+    {
+      "date": "2026-09-23",
+      "fwi": 68.62,
+      "trend": -1.053,
+      "breadth": 0.011,
+      "spot_flow": -0.13,
+      "leverage": 1.989,
+      "valuation": -0.849
+    },
+    {
+      "date": "2026-09-24",
+      "fwi": 67.55,
+      "trend": -0.04,
+      "breadth": -0.429,
+      "spot_flow": 0.211,
+      "leverage": -0.718,
+      "valuation": -0.092
+    },
+    {
+      "date": "2026-09-25",
+      "fwi": 65.57,
+      "trend": -0.211,
+      "breadth": 0.631,
+      "spot_flow": -0.997,
+      "leverage": -1.562,
+      "valuation": 0.159
+    },
+    {
+      "date": "2026-09-26",
+      "fwi": 59.23,
+      "trend": 0.007,
+      "breadth": -0.917,
+      "spot_flow": -3.94,
+      "leverage": -1.712,
+      "valuation": 0.229
+    },
+    {
+      "date": "2026-09-27",
+      "fwi": 62.17,
+      "trend": 0.086,
+      "breadth": -0.291,
+      "spot_flow": 2.856,
+      "leverage": 0.557,
+      "valuation": -0.273
+    },
+    {
+      "date": "2026-09-28",
+      "fwi": 61.69,
+      "trend": -0.404,
+      "breadth": -0.41,
+      "spot_flow": -0.493,
+      "leverage": 0.855,
+      "valuation": -0.032
+    },
+    {
+      "date": "2026-09-29",
+      "fwi": 64.49,
+      "trend": -0.009,
+      "breadth": 0.007,
+      "spot_flow": 1.094,
+      "leverage": 1.833,
+      "valuation": -0.117
+    },
+    {
+      "date": "2026-09-30",
+      "fwi": 68.4,
+      "trend": -0.182,
+      "breadth": 0.58,
+      "spot_flow": 2.814,
+      "leverage": 0.816,
+      "valuation": -0.119
+    },
+    {
+      "date": "2026-10-01",
+      "fwi": 68.52,
+      "trend": 0.614,
+      "breadth": -0.41,
+      "spot_flow": 0.776,
+      "leverage": -1.089,
+      "valuation": 0.233
+    },
+    {
+      "date": "2026-10-02",
+      "fwi": 62.09,
+      "trend": -0.39,
+      "breadth": 0.104,
+      "spot_flow": -5.3,
+      "leverage": -0.574,
+      "valuation": -0.269
+    },
+    {
+      "date": "2026-10-03",
+      "fwi": 61.06,
+      "trend": -0.241,
+      "breadth": -0.029,
+      "spot_flow": 2.036,
+      "leverage": -2.448,
+      "valuation": -0.356
+    },
+    {
+      "date": "2026-10-04",
+      "fwi": 63.91,
+      "trend": 1.043,
+      "breadth": 0.263,
+      "spot_flow": -0.484,
+      "leverage": 1.816,
+      "valuation": 0.212
+    },
+    {
+      "date": "2026-10-05",
+      "fwi": 64.28,
+      "trend": -0.273,
+      "breadth": 0.902,
+      "spot_flow": -0.315,
+      "leverage": -0.093,
+      "valuation": 0.151
+    },
+    {
+      "date": "2026-10-06",
+      "fwi": 59.1,
+      "trend": -0.366,
+      "breadth": -1.145,
+      "spot_flow": -2.094,
+      "leverage": -1.656,
+      "valuation": 0.08
+    },
+    {
+      "date": "2026-10-07",
+      "fwi": 58.53,
+      "trend": -1.555,
+      "breadth": -0.703,
+      "spot_flow": 2.873,
+      "leverage": -0.667,
+      "valuation": -0.514
+    },
+    {
+      "date": "2026-10-08",
+      "fwi": 58.84,
+      "trend": -1.889,
+      "breadth": -2.805,
+      "spot_flow": 1.687,
+      "leverage": 4.307,
+      "valuation": -0.996
+    },
+    {
+      "date": "2026-10-09",
+      "fwi": 59.02,
+      "trend": 0.214,
+      "breadth": 0.682,
+      "spot_flow": 1.151,
+      "leverage": -1.856,
+      "valuation": -0.005
+    },
+    {
+      "date": "2026-10-10",
+      "fwi": 56.4,
+      "trend": -0.172,
+      "breadth": 1.875,
+      "spot_flow": -1.235,
+      "leverage": -3.865,
+      "valuation": 0.772
+    },
+    {
+      "date": "2026-10-11",
+      "fwi": 59.72,
+      "trend": 0.214,
+      "breadth": 0.444,
+      "spot_flow": 1.033,
+      "leverage": 1.524,
+      "valuation": 0.104
+    },
+    {
+      "date": "2026-10-12",
+      "fwi": 57.09,
+      "trend": -2.033,
+      "breadth": -3.237,
+      "spot_flow": -1.346,
+      "leverage": 4.223,
+      "valuation": -0.232
+    },
+    {
+      "date": "2026-10-13",
+      "fwi": 60.85,
+      "trend": 1.236,
+      "breadth": 1.673,
+      "spot_flow": 1.464,
+      "leverage": -0.159,
+      "valuation": -0.46
+    },
+    {
+      "date": "2026-10-14",
+      "fwi": 48.19,
+      "trend": -1.339,
+      "breadth": -2.677,
+      "spot_flow": -6.184,
+      "leverage": -2.372,
+      "valuation": -0.081
+    },
+    {
+      "date": "2026-10-15",
+      "fwi": 52.73,
+      "trend": 0.698,
+      "breadth": 1.811,
+      "spot_flow": 2.354,
+      "leverage": -0.03,
+      "valuation": -0.301
+    },
+    {
+      "date": "2026-10-16",
+      "fwi": 56.43,
+      "trend": -0.885,
+      "breadth": -1.025,
+      "spot_flow": 4.955,
+      "leverage": 0.085,
+      "valuation": 0.576
+    },
+    {
+      "date": "2026-10-17",
+      "fwi": 46.35,
+      "trend": 0.065,
+      "breadth": -2.43,
+      "spot_flow": -4.984,
+      "leverage": -2.276,
+      "valuation": -0.459
+    },
+    {
+      "date": "2026-10-18",
+      "fwi": 49.25,
+      "trend": 0.113,
+      "breadth": -1.155,
+      "spot_flow": -0.898,
+      "leverage": 4.695,
+      "valuation": 0.146
+    },
+    {
+      "date": "2026-10-19",
+      "fwi": 55.67,
+      "trend": -0.216,
+      "breadth": 0.604,
+      "spot_flow": 5.068,
+      "leverage": 0.62,
+      "valuation": 0.343
+    },
+    {
+      "date": "2026-10-20",
+      "fwi": 58.43,
+      "trend": 0.793,
+      "breadth": 0.669,
+      "spot_flow": 1.665,
+      "leverage": -0.518,
+      "valuation": 0.149
+    },
+    {
+      "date": "2026-10-21",
+      "fwi": 55.14,
+      "trend": 0.446,
+      "breadth": 0.979,
+      "spot_flow": -2.504,
+      "leverage": -3.117,
+      "valuation": 0.911
+    },
+    {
+      "date": "2026-10-22",
+      "fwi": 44.99,
+      "trend": -2.223,
+      "breadth": -2.694,
+      "spot_flow": -5.475,
+      "leverage": 0.809,
+      "valuation": -0.57
+    },
+    {
+      "date": "2026-10-23",
+      "fwi": 49.44,
+      "trend": -0.655,
+      "breadth": 0.212,
+      "spot_flow": 6.162,
+      "leverage": 0.477,
+      "valuation": -1.747
+    },
+    {
+      "date": "2026-10-24",
+      "fwi": 43.26,
+      "trend": -0.431,
+      "breadth": -0.367,
+      "spot_flow": -7.555,
+      "leverage": 2.338,
+      "valuation": -0.161
+    },
+    {
+      "date": "2026-10-25",
+      "fwi": 45.36,
+      "trend": -0.401,
+      "breadth": -0.532,
+      "spot_flow": 0.736,
+      "leverage": 2.505,
+      "valuation": -0.206
+    },
+    {
+      "date": "2026-10-26",
+      "fwi": 51.14,
+      "trend": -0.1,
+      "breadth": 0.105,
+      "spot_flow": 8.448,
+      "leverage": -2.34,
+      "valuation": -0.339
+    },
+    {
+      "date": "2026-10-27",
+      "fwi": 51.12,
+      "trend": 1.059,
+      "breadth": 0.839,
+      "spot_flow": 0.073,
+      "leverage": -2.434,
+      "valuation": 0.45
+    },
+    {
+      "date": "2026-10-28",
+      "fwi": 56.15,
+      "trend": 0.747,
+      "breadth": 0.043,
+      "spot_flow": 0.309,
+      "leverage": 3.361,
+      "valuation": 0.562
+    },
+    {
+      "date": "2026-10-29",
+      "fwi": 50.27,
+      "trend": -2.548,
+      "breadth": -1.358,
+      "spot_flow": -2.103,
+      "leverage": 2.25,
+      "valuation": -2.114
+    },
+    {
+      "date": "2026-10-30",
+      "fwi": 47.0,
+      "trend": -0.185,
+      "breadth": 0.379,
+      "spot_flow": 1.096,
+      "leverage": -3.059,
+      "valuation": -1.5
+    },
+    {
+      "date": "2026-10-31",
+      "fwi": 41.63,
+      "trend": -0.227,
+      "breadth": 1.113,
+      "spot_flow": -5.362,
+      "leverage": -1.201,
+      "valuation": 0.306
+    },
+    {
+      "date": "2026-11-01",
+      "fwi": 44.75,
+      "trend": 0.858,
+      "breadth": -0.999,
+      "spot_flow": 2.369,
+      "leverage": 0.145,
+      "valuation": 0.741
+    },
+    {
+      "date": "2026-11-02",
+      "fwi": 42.38,
+      "trend": -1.261,
+      "breadth": -2.473,
+      "spot_flow": 1.645,
+      "leverage": 0.695,
+      "valuation": -0.967
+    },
+    {
+      "date": "2026-11-03",
+      "fwi": 42.77,
+      "trend": 0.236,
+      "breadth": 1.066,
+      "spot_flow": -1.759,
+      "leverage": 0.676,
+      "valuation": 0.168
+    },
+    {
+      "date": "2026-11-04",
+      "fwi": 60.05,
+      "trend": 3.034,
+      "breadth": 1.958,
+      "spot_flow": 6.681,
+      "leverage": 3.043,
+      "valuation": 2.562
+    },
+    {
+      "date": "2026-11-05",
+      "fwi": 42.34,
+      "trend": -3.677,
+      "breadth": -2.333,
+      "spot_flow": -9.247,
+      "leverage": -0.183,
+      "valuation": -2.269
+    },
+    {
+      "date": "2026-11-06",
+      "fwi": 45.69,
+      "trend": 0.006,
+      "breadth": 0.097,
+      "spot_flow": 7.293,
+      "leverage": -3.035,
+      "valuation": -1.011
+    },
+    {
+      "date": "2026-11-07",
+      "fwi": 34.51,
+      "trend": -0.309,
+      "breadth": 0.757,
+      "spot_flow": -8.69,
+      "leverage": -2.769,
+      "valuation": -0.169
+    },
+    {
+      "date": "2026-11-08",
+      "fwi": 36.8,
+      "trend": -0.937,
+      "breadth": -1.355,
+      "spot_flow": 0.047,
+      "leverage": 4.639,
+      "valuation": -0.102
+    },
+    {
+      "date": "2026-11-09",
+      "fwi": 43.3,
+      "trend": 0.289,
+      "breadth": -0.571,
+      "spot_flow": 6.088,
+      "leverage": 0.601,
+      "valuation": 0.086
+    },
+    {
+      "date": "2026-11-10",
+      "fwi": 40.48,
+      "trend": -1.516,
+      "breadth": -0.144,
+      "spot_flow": -0.376,
+      "leverage": -0.55,
+      "valuation": -0.226
+    },
+    {
+      "date": "2026-11-11",
+      "fwi": 38.83,
+      "trend": 0.45,
+      "breadth": 0.172,
+      "spot_flow": 1.175,
+      "leverage": -3.556,
+      "valuation": 0.108
+    },
+    {
+      "date": "2026-11-12",
+      "fwi": 35.56,
+      "trend": -1.593,
+      "breadth": -0.614,
+      "spot_flow": -3.612,
+      "leverage": 3.136,
+      "valuation": -0.595
+    },
+    {
+      "date": "2026-11-13",
+      "fwi": 33.11,
+      "trend": -2.02,
+      "breadth": -0.381,
+      "spot_flow": 1.333,
+      "leverage": -0.435,
+      "valuation": -0.94
+    },
+    {
+      "date": "2026-11-14",
+      "fwi": 26.9,
+      "trend": -2.273,
+      "breadth": -0.997,
+      "spot_flow": -1.486,
+      "leverage": -0.528,
+      "valuation": -0.925
+    },
+    {
+      "date": "2026-11-15",
+      "fwi": 24.8,
+      "trend": 0.566,
+      "breadth": 0.287,
+      "spot_flow": -1.118,
+      "leverage": -1.906,
+      "valuation": 0.065
+    },
+    {
+      "date": "2026-11-16",
+      "fwi": 29.39,
+      "trend": -0.2,
+      "breadth": 0.808,
+      "spot_flow": 4.104,
+      "leverage": -0.104,
+      "valuation": -0.014
+    },
+    {
+      "date": "2026-11-17",
+      "fwi": 28.96,
+      "trend": -0.208,
+      "breadth": 0.393,
+      "spot_flow": 0.829,
+      "leverage": -1.793,
+      "valuation": 0.353
+    },
+    {
+      "date": "2026-11-18",
+      "fwi": 28.35,
+      "trend": -0.868,
+      "breadth": 0.026,
+      "spot_flow": -3.519,
+      "leverage": 4.203,
+      "valuation": -0.458
+    },
+    {
+      "date": "2026-11-19",
+      "fwi": 27.26,
+      "trend": -0.397,
+      "breadth": 0.09,
+      "spot_flow": -1.368,
+      "leverage": 0.75,
+      "valuation": -0.163
+    },
+    {
+      "date": "2026-11-20",
+      "fwi": 25.07,
+      "trend": -0.866,
+      "breadth": -0.752,
+      "spot_flow": 1.084,
+      "leverage": -1.496,
+      "valuation": -0.155
+    },
+    {
+      "date": "2026-11-21",
+      "fwi": 20.36,
+      "trend": 0.493,
+      "breadth": -0.011,
+      "spot_flow": 0.088,
+      "leverage": -5.675,
+      "valuation": 0.387
+    },
+    {
+      "date": "2026-11-22",
+      "fwi": 26.12,
+      "trend": 0.367,
+      "breadth": -0.062,
+      "spot_flow": 0.979,
+      "leverage": 4.205,
+      "valuation": 0.271
+    },
+    {
+      "date": "2026-11-23",
+      "fwi": 30.92,
+      "trend": 0.013,
+      "breadth": 0.092,
+      "spot_flow": 3.274,
+      "leverage": 1.539,
+      "valuation": -0.112
+    },
+    {
+      "date": "2026-11-24",
+      "fwi": 27.56,
+      "trend": -0.304,
+      "breadth": 0.02,
+      "spot_flow": -2.631,
+      "leverage": -0.006,
+      "valuation": -0.441
+    },
+    {
+      "date": "2026-11-25",
+      "fwi": 29.28,
+      "trend": 0.174,
+      "breadth": -0.023,
+      "spot_flow": 2.164,
+      "leverage": -0.967,
+      "valuation": 0.37
+    },
+    {
+      "date": "2026-11-26",
+      "fwi": 24.47,
+      "trend": 0.14,
+      "breadth": -0.138,
+      "spot_flow": -0.778,
+      "leverage": -4.026,
+      "valuation": -0.009
+    },
+    {
+      "date": "2026-11-27",
+      "fwi": 26.16,
+      "trend": -0.213,
+      "breadth": 0.323,
+      "spot_flow": -2.571,
+      "leverage": 4.498,
+      "valuation": -0.346
+    },
+    {
+      "date": "2026-11-28",
+      "fwi": 21.04,
+      "trend": -0.014,
+      "breadth": -0.151,
+      "spot_flow": -2.293,
+      "leverage": -2.505,
+      "valuation": -0.161
+    }
+  ],
+  "headline": {
+    "strongest": {
+      "name": "趋势结构",
+      "value": -0.014
+    },
+    "weakest": {
+      "name": "杠杆风险",
+      "value": -2.505
+    },
+    "residual": 0.004
+  },
+  "notes": [
+    "贡献 = 有效权重 × 因子分数，来自 Python 计算的真实序列，不是主观描述。",
+    "因子缺失时按有效权重重新归一化，权重效应单独列出，不把缺失数据填 0 冒充分数。",
+    "权重与公式版本自 FWI-1.0.0 起未变化，因此跨版本归因口径一致。",
+    "residual 仅来自 FWI 已发布值四舍五入到 2 位小数。"
+  ]
+}

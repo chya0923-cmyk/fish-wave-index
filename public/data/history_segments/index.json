@@ -1,0 +1,26 @@
+{
+  "segments": [
+    {
+      "year": "2023",
+      "file": "history_segments/2023.json",
+      "count": 138
+    },
+    {
+      "year": "2024",
+      "file": "history_segments/2024.json",
+      "count": 366
+    },
+    {
+      "year": "2025",
+      "file": "history_segments/2025.json",
+      "count": 365
+    },
+    {
+      "year": "2026",
+      "file": "history_segments/2026.json",
+      "count": 332
+    }
+  ],
+  "total_rows": 1201,
+  "note": "前端可按需分段加载；history.json 保留完整合并视图。"
+}

@@ -1,10 +1,19 @@
-"""FISH WAVE INDEX 1.0 - configuration and shared constants."""
+"""FISH WAVE INDEX 2.0 - configuration and shared constants.
+
+FWI 2.0 keeps the 1.0 core formula unchanged (so every historical reading
+stays comparable) and adds an analytics / research layer on top.
+"""
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-MODEL_VERSION = "FWI-1.0.0"
+# Platform version (2.0 adds research layer). The scoring FORMULA is unchanged.
+MODEL_VERSION = "FWI-2.0.0"
+# Formula version is deliberately kept at 1.0.0: FWI/CM/FRI maths is identical,
+# therefore historical values are NOT recomputed or restated.
+FORMULA_VERSION = "FWI-1.0.0"
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "raw"
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
@@ -21,13 +30,18 @@ EXCLUDE_SYMBOLS = {
     "UP", "DOWN", "BULL", "BEAR", "FARM",
 }
 
-# Factor weights (must sum to 1.0)
+# Factor weights (must sum to 1.0) - UNCHANGED since 1.0.0
 FACTOR_WEIGHTS = {
     "trend": 0.25,
     "breadth": 0.20,
     "spot_flow": 0.20,
     "leverage": 0.15,
     "valuation": 0.20,
+}
+
+FACTOR_CN = {
+    "trend": "趋势结构", "breadth": "市场广度", "spot_flow": "现货资金",
+    "leverage": "杠杆风险", "valuation": "情绪估值",
 }
 
 # Sub-factor weights
@@ -43,6 +57,8 @@ SUB_WEIGHTS = {
 LOOKBACK_DAYS = 1095
 MIN_SAMPLES = 60
 MIN_COVERAGE = 0.70
+PUBLISH_MIN_WEIGHT_COVERAGE = 0.80
+STALE_DATA_DAYS = 3
 
 CYCLE_STAGES = [
     (0, 20, "冰封期", "FROZEN"),
@@ -51,6 +67,13 @@ CYCLE_STAGES = [
     (60, 80, "扩张期", "EXPANSION"),
     (80, 100, "过热期", "OVERHEAT"),
 ]
+
+# Explicit status vocabulary (2.0 P0 requirement)
+STATUS_NORMAL = "NORMAL"
+STATUS_WARMING = "WARMING UP"
+STATUS_INSUFFICIENT = "DATA INSUFFICIENT"
+STATUS_API_ERROR = "API ERROR"
+STATUS_STALE = "STALE DATA"
 
 REQUEST_TIMEOUT = 20
 MAX_RETRIES = 3
@@ -62,6 +85,42 @@ SOURCE_BYBIT = "Bybit"
 SOURCE_OKX = "OKX"
 SOURCE_COINPAPRIKA = "CoinPaprika"
 SOURCE_FNG = "Alternative.me"
+
+BRAND_SLOGAN_CN = "人生发财靠康波，币圈发财靠鱼波。"
+BRAND_SLOGAN_EN = "READ THE CYCLE. NOT JUST THE PRICE."
+
+# Version history - every formula change must be recorded here.
+MODEL_VERSION_HISTORY = [
+    {
+        "version": "FWI-1.0.0",
+        "released": "2026-11-28",
+        "type": "formula",
+        "summary": "初始五因子模型：FWI=0.25T+0.20B+0.20S+0.15L+0.20V；CM；FRI；3年滚动历史百分位标准化。",
+        "formula_changed": True,
+        "history_restated": False,
+    },
+    {
+        "version": "FWI-2.0.0",
+        "released": "2026-11-29",
+        "type": "platform",
+        "summary": (
+            "新增研究层：周期镜像、因子归因、温度地图、每日报告、历史事件、"
+            "Walk-forward 回测、三态数据质量体系、半圆仪表盘与 7 页终端。"
+            "核心 FWI/CM/FRI 公式与权重未改动，历史读数不重算、不覆盖。"
+        ),
+        "formula_changed": False,
+        "history_restated": False,
+        "changes": [
+            "P0 修复：总覆盖率改为按因子权重加权的真实覆盖率（Σ w_i × coverage_i）",
+            "新增 MODEL_STATUS / DATA_COVERAGE / HISTORY_STATUS 三态分离",
+            "新增 STALE DATA / API ERROR 检测与标准化未来数据泄漏自检",
+            "history.json 采用合并保护，旧日期读数不再被覆盖；新增年度分片",
+            "新增 FISH WAVE CYCLE MIRROR / ATTRIBUTION / HEATMAP / DAILY REPORT",
+            "新增历史事件标记（日期经公开资料核实，覆盖外事件标注无读数）",
+            "新增 Walk-forward 分区间回测，保留 1.0 全部回测字段",
+        ],
+    },
+]
 
 
 def utc_now_iso() -> str:

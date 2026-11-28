@@ -1,5 +1,11 @@
 # 回测 / Backtest
 
+> **FWI 2.0 补充（2026-11-29）**：新增 `backtest_v2.py`，输出 `backtest.json`（含 `by_fwi_bucket`、
+> `by_fri_bucket`、`cm_turn`、`walk_forward`（5 折）、`oos` 样本外、`sample_overlap`）。
+> 修正了「把重叠 30 日窗口串联复利从而产生 -100% 假回撤」的问题：重叠窗口只做描述性统计，
+> 样本非独立时 `max_drawdown_pct` 返回 `null`，并给出近似独立样本数与最差单窗口收益。
+> 结论保持诚实：样本内 FWI 分阶段策略未跑赢 BTC 买入持有，不宣称任何预测准确率。
+
 ## 原则
 
 - 信号仅使用 t 时刻可得信息，杜绝未来数据泄漏。

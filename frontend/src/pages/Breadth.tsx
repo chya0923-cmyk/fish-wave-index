@@ -71,6 +71,8 @@ export default function Breadth() {
       <div className="rounded border border-line bg-panel/50 p-4 text-[11px] leading-relaxed text-muted">
         广度 EMA50/SMA200 使用 Binance 现货 1D K 线计算（3 年历史）。TOP-N 名单来自 CoinPaprika 当前排名，
         按当前成分回溯会存在幸存者偏差。TOTAL3 不可免费获取，B4 使用 TOP-N 等权收益相对 BTC 的强弱作为代理。
+        <span className="text-slate-300"> FWI 2.0 提示：</span>资产级温度、EMA50/SMA200 偏离与 BTC / 山寨对比见
+        <a href="#/cycle" className="text-up hover:underline"> 周期分析 · 温度地图</a>；历史成分无法免费回溯，本站不伪造历史名单。
       </div>
     </div>
   )
