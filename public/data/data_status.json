@@ -1,7 +1,7 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-12-04T07:07:21Z",
+  "generated_at": "2026-12-04T07:11:50Z",
   "as_of": "2026-12-04T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "OK",
@@ -19,23 +19,23 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-04T07:06:44Z",
+      "last_success": "2026-12-04T07:11:19Z",
       "last_error": null,
-      "request_count": 26,
+      "request_count": 12,
       "notes": ""
     },
     {
       "source": "Bybit",
-      "status": "ok",
-      "last_success": "2026-12-04T07:06:56Z",
-      "last_error": null,
-      "request_count": 2,
+      "status": "error",
+      "last_success": null,
+      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=D&limit=30",
+      "request_count": 0,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-04T07:06:58Z",
+      "last_success": "2026-12-04T07:11:32Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -43,15 +43,15 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-04T07:06:59Z",
+      "last_success": "2026-12-04T07:11:33Z",
       "last_error": null,
-      "request_count": 20,
+      "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
     },
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-04T07:07:01Z",
+      "last_success": "2026-12-04T07:11:35Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -59,7 +59,7 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-04T07:07:17Z",
+      "last_success": "2026-12-04T07:11:47Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
@@ -76,7 +76,7 @@
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 2.66,
+          "score": 2.72,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -90,14 +90,14 @@
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 43.57,
+          "score": 43.72,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 51.35,
+          "score": 52.87,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -178,9 +178,11 @@
     "checks_passed": 7,
     "checks_total": 7,
     "stale_data_days": 0,
-    "errored_sources": [],
+    "errored_sources": [
+      "Bybit"
+    ],
     "core_quote_available": true,
-    "generated_at": "2026-12-04T07:07:21Z",
+    "generated_at": "2026-12-04T07:11:50Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",

@@ -2,23 +2,23 @@
   {
     "source": "Binance",
     "status": "ok",
-    "last_success": "2026-12-04T07:06:44Z",
+    "last_success": "2026-12-04T07:11:19Z",
     "last_error": null,
-    "request_count": 26,
+    "request_count": 12,
     "notes": ""
   },
   {
     "source": "Bybit",
-    "status": "ok",
-    "last_success": "2026-12-04T07:06:56Z",
-    "last_error": null,
-    "request_count": 2,
+    "status": "error",
+    "last_success": null,
+    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=D&limit=30",
+    "request_count": 0,
     "notes": "Auxiliary cross-check source; not mixed into primary indicators."
   },
   {
     "source": "OKX",
     "status": "ok",
-    "last_success": "2026-12-04T07:06:58Z",
+    "last_success": "2026-12-04T07:11:32Z",
     "last_error": null,
     "request_count": 3,
     "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -26,15 +26,15 @@
   {
     "source": "Gate.io",
     "status": "ok",
-    "last_success": "2026-12-04T07:06:59Z",
+    "last_success": "2026-12-04T07:11:33Z",
     "last_error": null,
-    "request_count": 20,
+    "request_count": 22,
     "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
   },
   {
     "source": "CoinPaprika",
     "status": "ok",
-    "last_success": "2026-12-04T07:07:01Z",
+    "last_success": "2026-12-04T07:11:35Z",
     "last_error": null,
     "request_count": 4,
     "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -42,7 +42,7 @@
   {
     "source": "Alternative.me",
     "status": "ok",
-    "last_success": "2026-12-04T07:07:17Z",
+    "last_success": "2026-12-04T07:11:47Z",
     "last_error": null,
     "request_count": 1,
     "notes": "Daily sentiment index; historical endpoint free but rate-limited."
