@@ -1,0 +1,111 @@
+name: FWI Healthcheck (self-heal)
+
+# GitHub's scheduled workflows are delayed or dropped under load — that is how
+# this site sat on stale data for five days without anyone noticing. This job
+# is independent of the data pipeline: it probes the PUBLISHED site, and when
+# the snapshot is older than DISPATCH_AFTER_HOURS it re-dispatches the update
+# workflow, then opens an issue if the data stays stale.
+on:
+  schedule:
+    - cron: '*/25 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: fwi-healthcheck
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://chya0923-cmyk.github.io/fish-wave-index
+  # Re-dispatch the pipeline once published data is older than this.
+  DISPATCH_AFTER_HOURS: '2.5'
+  # Open an incident issue once published data is older than this.
+  ALERT_AFTER_HOURS: '5'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe published data age
+        id: probe
+        run: |
+          set -uo pipefail
+          url="${SITE_URL}/data/latest.json?ts=$(date +%s)"
+          code=$(curl -sS -m 30 -o "$RUNNER_TEMP/latest.json" -w '%{http_code}' "$url" || echo 000)
+          echo "published latest.json -> HTTP ${code}"
+          echo "http=${code}" >> "$GITHUB_OUTPUT"
+          if [ "${code}" != "200" ]; then
+            echo "::warning title=Site unreachable::latest.json returned HTTP ${code}"
+            echo "age=999" >> "$GITHUB_OUTPUT"
+            echo "generated_at=unknown" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import datetime as dt
+          import json
+          import os
+
+          path = os.path.join(os.environ['RUNNER_TEMP'], 'latest.json')
+          d = json.load(open(path, encoding='utf-8'))
+          gen = dt.datetime.fromisoformat(d['generated_at'].replace('Z', '+00:00'))
+          age = (dt.datetime.now(dt.timezone.utc) - gen).total_seconds() / 3600
+          print(f"age={age:.2f}")
+          print(f"generated_at={d['generated_at']}")
+          print(f"fwi={d['fwi']['value']}")
+          PY
+
+      - name: Re-dispatch the pipeline when stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGE: ${{ steps.probe.outputs.age }}
+        run: |
+          set -uo pipefail
+          echo "data age: ${AGE}h (dispatch threshold ${DISPATCH_AFTER_HOURS}h)"
+          stale=$(python -c "import os;print(1 if float(os.environ['AGE'] or 999) > float(os.environ['DISPATCH_AFTER_HOURS']) else 0)")
+          if [ "${stale}" = "0" ]; then
+            echo "fresh enough, nothing to do"
+            exit 0
+          fi
+          active=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow=update-data.yml --limit 10 \
+                    --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting")] | length')
+          if [ "${active:-0}" -gt 0 ]; then
+            echo "update already has ${active} active run(s); not dispatching again"
+            exit 0
+          fi
+          gh workflow run update-data.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "dispatched update-data.yml"
+
+      - name: Open or close the staleness issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGE: ${{ steps.probe.outputs.age }}
+          GEN: ${{ steps.probe.outputs.generated_at }}
+          HTTP: ${{ steps.probe.outputs.http }}
+        run: |
+          set -uo pipefail
+          crit=$(python -c "import os;print(1 if float(os.environ['AGE'] or 999) > float(os.environ['ALERT_AFTER_HOURS']) else 0)")
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                 --search 'in:title FWI 线上数据过期' --json number --jq '.[0].number // empty')
+          if [ "${crit}" = "1" ]; then
+            body=$(printf '**线上数据已过期**\n\n- 检测时间 (UTC): %s\n- generated_at: %s\n- 数据年龄: %sh（阈值 %sh）\n- latest.json HTTP: %s\n\n已自动尝试重新触发 Update FWI Data。若持续过期，检查 Actions 日志与采集源可用性。\n' \
+              "$(date -u +%FT%TZ)" "${GEN}" "${AGE}" "${ALERT_AFTER_HOURS}" "${HTTP}")
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+              echo "commented on issue #$num"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "FWI 线上数据过期（自动更新未生效）" --body "$body"
+            fi
+          else
+            if [ -n "$num" ]; then
+              gh issue close "$num" --repo "$GITHUB_REPOSITORY" \
+                --comment "已恢复：generated_at=${GEN}，数据年龄 ${AGE}h"
+              echo "closed issue #$num"
+            else
+              echo "data fresh, no open issue"
+            fi
+          fi

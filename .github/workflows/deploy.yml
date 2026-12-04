@@ -51,3 +51,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+      # A deploy is only a deploy if the published bundle actually answers.
+      # CDN propagation lags a few seconds, so retry before failing.
+      - name: Smoke test the live site
+        run: |
+          set -uo pipefail
+          base="https://chya0923-cmyk.github.io/fish-wave-index"
+          code=000
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "$base/" || echo 000)
+            echo "attempt ${i}: page HTTP ${code}"
+            [ "${code}" = "200" ] && break
+            sleep 15
+          done
+          if [ "${code}" != "200" ]; then
+            echo "::error title=Smoke test failed::page returned HTTP ${code}"
+            exit 1
+          fi
+          curl -sS -m 30 "$base/data/latest.json?ts=$(date +%s)" -o "$RUNNER_TEMP/latest.json"
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import os
+
+          path = os.path.join(os.environ['RUNNER_TEMP'], 'latest.json')
+          d = json.load(open(path, encoding='utf-8'))
+          gen = dt.datetime.fromisoformat(d['generated_at'].replace('Z', '+00:00'))
+          age = (dt.datetime.now(dt.timezone.utc) - gen).total_seconds() / 3600
+          print(f"smoke ok: FWI={d['fwi']['value']} as_of={d.get('as_of')} generated_at={d['generated_at']} age={age:.1f}h")
+          if age > 6:
+              print("::warning title=Stale published data::live snapshot is older than 6h")
+          PY

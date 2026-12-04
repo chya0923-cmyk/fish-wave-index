@@ -2,9 +2,14 @@ name: Update FWI Data
 
 on:
   schedule:
-    # Hourly (UTC). GitHub may delay scheduled runs; the displayed update
-    # time is the ACTUAL collection time, never the trigger time.
-    - cron: '0 * * * *'
+    # Hourly (UTC). The displayed update time is the ACTUAL collection time,
+    # never the trigger time. GitHub may delay or drop scheduled runs under
+    # load, so the healthcheck workflow re-dispatches this one when published
+    # data goes stale — freshness never depends on a single cron firing.
+    - cron: '7 * * * *'
+    # Second slot per hour: the pipeline is idempotent (last-good protected)
+    # and only commits real changes, so a duplicate run costs nothing.
+    - cron: '37 * * * *'
     # Formal daily snapshot at 00:30 UTC.
     - cron: '30 0 * * *'
     # Weekly snapshot every Monday 01:00 UTC.
@@ -17,10 +22,15 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: fwi-pages
   cancel-in-progress: false
+
+env:
+  # Refuse to publish when the freshly built snapshot is older than this.
+  MAX_DATA_AGE_HOURS: '3'
 
 jobs:
   update:
@@ -45,26 +55,50 @@ jobs:
       # One guarded pipeline: collect -> calculate -> generate 2.0 analytics
       # -> walk-forward backtest -> validate. Backtest is INSIDE the pipeline
       # so a failure triggers the last-good restore for every artifact.
-      - name: Collect + calculate + generate JSON (last-good protected)
-        run: python backend/scripts/run_pipeline.py
+      # Upstream venues (Binance 451, Gate.io timeouts) fail intermittently,
+      # so one failed attempt must not cost the whole hour.
+      - name: Collect + calculate + generate JSON (up to 3 attempts)
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3; do
+            echo "::group::pipeline attempt ${attempt}/3"
+            if python backend/scripts/run_pipeline.py; then
+              echo "::endgroup::"
+              echo "pipeline succeeded on attempt ${attempt}"
+              exit 0
+            fi
+            echo "::endgroup::"
+            if [ "${attempt}" -lt 3 ]; then
+              echo "attempt ${attempt} failed; retrying in 90s"
+              sleep 90
+            fi
+          done
+          echo "::error title=Pipeline failed::collect/calculate/generate failed on all 3 attempts"
+          exit 1
 
       - name: Self-test (formula / ranges / attribution / missing-data / API failure / history)
         run: python backend/scripts/selftest.py
 
-      - name: Report data freshness
+      # A green pipeline can still publish yesterday's numbers when every
+      # venue is blocked and last-good was restored. Fail loudly instead of
+      # shipping stale data behind a successful build.
+      - name: Freshness gate (never publish stale data)
         run: |
           python - <<'PY'
-          import json, datetime as dt
+          import datetime as dt
+          import json
+          import os
+          import sys
+
           d = json.load(open('public/data/latest.json', encoding='utf-8'))
-          as_of = d.get('as_of'); gen = d.get('generated_at')
-          print(f"FWI={d['fwi']['value']} stage={d['fwi']['stage']['cn']} as_of={as_of} generated_at={gen}")
-          try:
-              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(gen.replace('Z', '+00:00'))).total_seconds() / 3600
-              print(f"data age: {age:.1f}h")
-              if age > 6:
-                  print("::warning title=Stale data::Latest data is older than 6h. Check API statuses.")
-          except Exception as exc:
-              print(f"freshness check skipped: {exc}")
+          gen = dt.datetime.fromisoformat(d['generated_at'].replace('Z', '+00:00'))
+          age = (dt.datetime.now(dt.timezone.utc) - gen).total_seconds() / 3600
+          limit = float(os.environ.get('MAX_DATA_AGE_HOURS', '3'))
+          print(f"FWI={d['fwi']['value']} stage={d['fwi']['stage']['cn']} as_of={d.get('as_of')}")
+          print(f"generated_at={d['generated_at']} age={age:.1f}h (limit {limit}h)")
+          if age > limit:
+              print(f"::error title=Stale data::latest.json is {age:.1f}h old (> {limit}h); publish refused.")
+              sys.exit(1)
           PY
 
       - name: Commit updated data (keep last valid on failure)
@@ -78,6 +112,7 @@ jobs:
           git add backend/data/pipeline_log.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "data: FWI 2.0 auto-update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash origin main || true
             git push
           else
             echo "No data changes to commit."
@@ -107,3 +142,48 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+      # ---------------- incident bookkeeping ----------------
+      - name: Open or refresh the incident issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -uo pipefail
+          age_line=$(python - 2>/dev/null <<'PY'
+          import datetime as dt
+          import json
+          try:
+              d = json.load(open('public/data/latest.json', encoding='utf-8'))
+              gen = dt.datetime.fromisoformat(d['generated_at'].replace('Z', '+00:00'))
+              age = (dt.datetime.now(dt.timezone.utc) - gen).total_seconds() / 3600
+              print(f"generated_at={d['generated_at']} age={age:.1f}h fwi={d['fwi']['value']}")
+          except Exception:
+              print("latest.json 不可读")
+          PY
+          )
+          body=$(printf '**自动更新失败**\n\n- 时间 (UTC): %s\n- 触发方式: %s\n- 运行记录: %s\n- 线上数据: %s\n\n手动重跑: Actions -> Update FWI Data -> Run workflow\n' \
+            "$(date -u +%FT%TZ)" "$EVENT" "$RUN_URL" "$age_line")
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                  --search 'in:title FWI 数据流水线失败' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+            echo "commented on issue #$num"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "FWI 数据流水线失败（自动更新中断）" --body "$body"
+          fi
+
+      - name: Close the incident issue once data is fresh again
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                 --search 'in:title FWI 数据流水线失败' --json number --jq '.[0].number // empty')
+          [ -z "$num" ] && exit 0
+          info=$(python -c "import json;d=json.load(open('public/data/latest.json',encoding='utf-8'));print(f\"FWI={d['fwi']['value']} generated_at={d['generated_at']}\")")
+          gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "已恢复：$info"
+          echo "closed issue #$num"
