@@ -1,0 +1,18 @@
+# Render blueprint for the FWI live service (alternative to Fly.io).
+# Push to GitHub, then Render -> New -> Blueprint -> pick this repo.
+# Note: the free plan sleeps after idle, which defeats a 5-minute refresh loop;
+# use a paid instance type for always-on behaviour.
+services:
+  - type: web
+    name: fwi-live
+    runtime: docker
+    dockerfilePath: ./live_service/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: REFRESH_SECONDS
+        value: "300"

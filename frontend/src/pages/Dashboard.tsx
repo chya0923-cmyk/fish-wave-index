@@ -4,6 +4,7 @@ import {
   useLatest, useHistory, useHistoryWeekly, useHistoryMonthly, useEvents, useAssets,
 } from '../hooks/useData'
 import LivePriceCard from '../components/LivePriceCard'
+import LiveBadge from '../components/LiveBadge'
 import { useLivePrice } from '../hooks/useLivePrice'
 import Gauge, { stageColor } from '../components/Gauge'
 import FwiChart from '../charts/FwiChart'
@@ -167,7 +168,10 @@ export default function Dashboard() {
       <section className="animate-rise" style={{ animationDelay: '60ms' }}>
         <div className="mb-2.5 flex items-baseline justify-between px-1">
           <h2 className="text-[13px] font-medium text-slate-200">市场概览</h2>
-          <span className="text-[10px] text-dim">BTC / ETH 实时 · 其余为最新收盘</span>
+          <span className="flex items-center gap-2 text-[10px] text-dim">
+            <LiveBadge compact />
+            <span>BTC / ETH 逐笔 · 指数 5 分钟重算</span>
+          </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           <LivePriceCard symbol="BTC" live={livePrices.BTC}

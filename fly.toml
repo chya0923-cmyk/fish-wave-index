@@ -1,0 +1,44 @@
+# Fly.io deployment for the FWI live service.
+#   fly launch --no-deploy --copy-config --name fwi-live --region hkg
+#   fly deploy
+# Keep exactly one machine running: the refresh loop is per-process, two
+# machines would compute the same snapshot twice and fight over the CSVs.
+app = "fwi-live"
+primary_region = "hkg"
+
+[build]
+  dockerfile = "live_service/Dockerfile"
+
+[env]
+  PORT = "8080"
+  REFRESH_SECONDS = "300"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 200
+    soft_limit = 100
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "20s"
+  method = "GET"
+  path = "/v1/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# Optional: persist the append-only CSV history so a restart does not have to
+# re-download years of candles. Without a volume the image's tracked history
+# is used as the seed and recent rows are refetched.
+# [mounts]
+#   source = "fwi_data"
+#   destination = "/app/data"

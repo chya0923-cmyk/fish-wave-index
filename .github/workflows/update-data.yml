@@ -126,6 +126,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Build frontend
+        env:
+          # Optional live service (see live_service/). Empty = static snapshot only.
+          VITE_LIVE_API: ${{ vars.LIVE_API }}
         run: |
           cd frontend
           npm ci
