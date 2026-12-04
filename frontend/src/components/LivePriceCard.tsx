@@ -5,10 +5,11 @@ import { fmtNum } from '../utils/format'
 type Flash = 'up' | 'down' | null
 
 function fmtPrice(v: number): string {
-  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  const digits = v >= 1000 ? 0 : 2
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 }
 
-/** A market stat card whose BTC/ETH price ticks live from free public APIs. */
+/** Compact BTC/ETH quote card, ticks live from free public APIs. */
 export default function LivePriceCard({ symbol, live, fallback }: {
   symbol: 'BTC' | 'ETH'
   live: LiveQuote | null
@@ -20,7 +21,6 @@ export default function LivePriceCard({ symbol, live, fallback }: {
 
   const price = live?.price ?? fallback.price
   const change = live?.change24h ?? fallback.change24h
-  const source = live?.source ?? fallback.source ?? '—'
 
   useEffect(() => {
     if (live?.price == null) return
@@ -38,21 +38,23 @@ export default function LivePriceCard({ symbol, live, fallback }: {
   const changeCls = change === null ? 'text-muted' : change >= 0 ? 'text-up' : 'text-risk'
 
   return (
-    <div className="relative rounded border border-line bg-base/40 px-4 py-3">
+    <div className="rounded-xl border border-line/60 bg-elev/30 px-3.5 py-3">
       <div className="flex items-center justify-between">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-muted">{symbol}</div>
+        <span className="text-[11px] font-medium tracking-wide text-muted">{symbol}</span>
         {live && (
-          <span className="flex items-center gap-1 font-mono text-[9px] tracking-wider text-up">
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-up" />LIVE
+          <span className="flex items-center gap-1 text-[9px] text-up/80" title="实时价格">
+            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-up" />
           </span>
         )}
       </div>
-      <div className={`mt-1 font-mono text-xl font-semibold tabular-nums transition-colors duration-150 ${flashCls}`}>
+      <div className={`num mt-1.5 text-[18px] font-medium transition-colors duration-150 sm:text-[19px] ${flashCls}`}>
         {price === null ? '—' : fmtPrice(price)}
       </div>
-      <div className="mt-0.5 text-[10px] text-muted">
-        <span className={changeCls}>{change === null ? '—' : `${change > 0 ? '+' : ''}${fmtNum(change, 2)}%`}</span>
-        <span> · {source}</span>
+      <div className="mt-0.5 flex items-baseline gap-1.5 text-[11px]">
+        <span className={`num ${changeCls}`}>
+          {change === null ? '—' : `${change > 0 ? '+' : ''}${fmtNum(change, 2)}%`}
+        </span>
+        <span className="text-[10px] text-dim">24H</span>
       </div>
     </div>
   )
