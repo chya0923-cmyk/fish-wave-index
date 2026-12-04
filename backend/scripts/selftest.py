@@ -65,8 +65,12 @@ def main() -> int:
           f"model={st['model_status']} hist={st['history_status']}")
     cov = st["data_coverage"]["ratio"]
     check("coverage is a real weighted ratio in (0,1]", 0 < cov <= 1.0, f"coverage={cov}")
-    check("coverage computed, not faked as perfect", cov < 1.0,
-          f"coverage={cov} (v1 falsely reported 1.0)")
+    # Instead of asserting "never 1.0" (which only held while data was incomplete),
+    # verify the ratio is actually derived from per-factor coverage x weights.
+    derived = sum(f["weight"] * f["coverage"] for f in latest["factors"].values()
+                  if f.get("weight") is not None and f.get("coverage") is not None)
+    check("coverage derived from factor coverage, not hard-coded",
+          abs(derived - cov) < 0.005, f"reported={cov:.4f} derived={derived:.4f}")
 
     # 4. Attribution: sum(factor totals) + residual == published delta
     for win_key, win in attribution["windows"].items():
@@ -155,8 +159,8 @@ def main() -> int:
         isolated = False
     check("collector failure is contained (no uncaught exception)", isolated)
     check("failed collector is marked error, no fake data",
-          broken.status.get("status") == "error" or broken.status.get("status") in ("error", "degraded"),
-          f"status={broken.status}")
+          broken.status.get("status") in ("error", "unavailable", "degraded"),
+          f"status={broken.status.get('status')}")
 
     # 11. JSON contract validation
     from scripts.validate_data import validate

@@ -2,9 +2,9 @@ name: Update FWI Data
 
 on:
   schedule:
-    # Every 6 hours (UTC). GitHub may delay scheduled runs; the displayed
-    # data time is the ACTUAL collection time, never the trigger time.
-    - cron: '0 */6 * * *'
+    # Hourly (UTC). GitHub may delay scheduled runs; the displayed update
+    # time is the ACTUAL collection time, never the trigger time.
+    - cron: '0 * * * *'
     # Formal daily snapshot at 00:30 UTC.
     - cron: '30 0 * * *'
     # Weekly snapshot every Monday 01:00 UTC.
@@ -25,6 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -49,6 +50,22 @@ jobs:
 
       - name: Self-test (formula / ranges / attribution / missing-data / API failure / history)
         run: python backend/scripts/selftest.py
+
+      - name: Report data freshness
+        run: |
+          python - <<'PY'
+          import json, datetime as dt
+          d = json.load(open('public/data/latest.json', encoding='utf-8'))
+          as_of = d.get('as_of'); gen = d.get('generated_at')
+          print(f"FWI={d['fwi']['value']} stage={d['fwi']['stage']['cn']} as_of={as_of} generated_at={gen}")
+          try:
+              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(gen.replace('Z', '+00:00'))).total_seconds() / 3600
+              print(f"data age: {age:.1f}h")
+              if age > 6:
+                  print("::warning title=Stale data::Latest data is older than 6h. Check API statuses.")
+          except Exception as exc:
+              print(f"freshness check skipped: {exc}")
+          PY
 
       - name: Commit updated data (keep last valid on failure)
         run: |

@@ -1,10 +1,10 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-11-28T19:35:52Z",
-  "as_of": "2026-11-28T00:00:00+00:00",
+  "generated_at": "2026-12-04T05:29:58Z",
+  "as_of": "2026-12-04T00:00:00+00:00",
   "computation_status": "OK",
-  "fwi_status": "WARMING UP",
+  "fwi_status": "OK",
   "valid_factors": [
     "trend",
     "breadth",
@@ -18,109 +18,108 @@
   "sources": [
     {
       "source": "Binance",
-      "status": "error",
-      "last_success": null,
-      "last_error": "HTTPError: 451 Client Error:  for url: https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
-      "request_count": 0,
+      "status": "ok",
+      "last_success": "2026-12-04T05:26:10Z",
+      "last_error": null,
+      "request_count": 12,
       "notes": ""
     },
     {
       "source": "Bybit",
       "status": "error",
       "last_success": null,
-      "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=D&limit=30",
+      "last_error": "ReadTimeout: HTTPSConnectionPool(host='api.bybit.com', port=443): Read timed out. (read timeout=12)",
       "request_count": 0,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "OKX",
-      "status": "ok",
-      "last_success": "2026-11-28T19:35:48Z",
-      "last_error": null,
-      "request_count": 5,
+      "status": "error",
+      "last_success": null,
+      "last_error": "ReadTimeout: HTTPSConnectionPool(host='www.okx.com', port=443): Read timed out. (read timeout=12)",
+      "request_count": 0,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
-      "source": "CoinPaprika",
+      "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-11-28T19:35:49Z",
+      "last_success": "2026-12-04T05:28:27Z",
       "last_error": null,
-      "request_count": 4,
+      "request_count": 22,
+      "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
+    },
+    {
+      "source": "CoinPaprika",
+      "status": "error",
+      "last_success": null,
+      "last_error": "ReadTimeout: HTTPSConnectionPool(host='api.coinpaprika.com', port=443): Read timed out. (read timeout=12)",
+      "request_count": 0,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
     },
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-11-28T19:35:49Z",
+      "last_success": "2026-12-04T05:29:57Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
   "history_start": "2023-08-16",
-  "history_end": "2026-11-28",
+  "history_end": "2026-12-04",
   "quality": {
-    "model_status": "WARMING UP",
-    "model_status_reason": "滚动历史窗口或因子子指标尚未完成 3 年预热",
+    "model_status": "NORMAL",
+    "model_status_reason": "全部发布条件通过",
     "data_coverage": {
-      "ratio": 0.91,
-      "level": "PARTIAL",
+      "ratio": 1.0,
+      "level": "FULL",
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 6.64,
+          "score": 3.13,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 19.37,
+          "score": 27.29,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 37.97,
+          "score": 44.12,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
-          "coverage": 0.4,
-          "score": 37.07,
+          "coverage": 1.0,
+          "score": 53.36,
           "weight": 0.15,
-          "missing_sub_indicators": [
-            "L1",
-            "L2"
-          ],
-          "status": "DEGRADED"
+          "missing_sub_indicators": [],
+          "status": "OK"
         },
         "valuation": {
           "coverage": 1.0,
-          "score": 11.31,
+          "score": 3.21,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         }
       },
       "definition": "Σ(因子权重 × 该因子子指标覆盖率)，非仅统计有效因子个数",
-      "non_complete_model": true,
-      "effective_normalised_weights": {
-        "trend": 0.25,
-        "breadth": 0.2,
-        "spot_flow": 0.2,
-        "leverage": 0.15,
-        "valuation": 0.2
-      }
+      "non_complete_model": false,
+      "effective_normalised_weights": null
     },
     "history_status": {
       "status": "NORMAL",
-      "history_days": 1201,
+      "history_days": 1207,
       "required_days": 1095,
       "coverage_start": "2023-08-16",
-      "coverage_end": "2026-11-28",
+      "coverage_end": "2026-12-04",
       "note": "历史窗口已满足 3 年滚动百分位要求"
     },
     "checks": [
@@ -133,7 +132,7 @@
       {
         "name": "timestamp_alignment",
         "status": "PASS",
-        "detail": "各因子最新读数相对 FWI 基准日 2026-11-28 的滞后天数",
+        "detail": "各因子最新读数相对 FWI 基准日 2026-12-04 的滞后天数",
         "lags_days": {
           "trend": 0,
           "breadth": 0,
@@ -146,7 +145,7 @@
       {
         "name": "duplicate_dates",
         "status": "PASS",
-        "detail": "1201 条历史记录，去重后 1201 个日期"
+        "detail": "1207 条历史记录，去重后 1207 个日期"
       },
       {
         "name": "sorted_history",
@@ -166,10 +165,7 @@
           "trend": [],
           "breadth": [],
           "spot_flow": [],
-          "leverage": [
-            "L1",
-            "L2"
-          ],
+          "leverage": [],
           "valuation": []
         }
       },
@@ -183,11 +179,12 @@
     "checks_total": 7,
     "stale_data_days": 0,
     "errored_sources": [
-      "Binance",
-      "Bybit"
+      "Bybit",
+      "OKX",
+      "CoinPaprika"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-11-28T19:35:52Z",
+    "generated_at": "2026-12-04T05:29:58Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",

@@ -5,7 +5,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import pandas as pd
 
@@ -33,11 +33,29 @@ def load(name: str) -> pd.DataFrame:
         return pd.DataFrame()
 
 
+def load_freshest(names: List[str]) -> pd.DataFrame:
+    """Pick the series with the most recent timestamp across labelled sources."""
+    best = pd.DataFrame()
+    best_ts = None
+    for name in names:
+        df = load(name)
+        if df.empty:
+            continue
+        ts = df.index.max()
+        if best.empty or (best_ts is not None and ts > best_ts):
+            best, best_ts = df, ts
+    return best
+
+
 def load_data() -> Dict[str, Any]:
     btc, eth = load("binance_spot_BTCUSDT_1d"), load("binance_spot_ETHUSDT_1d")
-    fb, fe = load("binance_funding_BTCUSDT"), load("binance_funding_ETHUSDT")
-    ob, oe = load("binance_oi_BTCUSDT"), load("binance_oi_ETHUSDT")
-    fut_b, fut_e = load("binance_futures_BTCUSDT_1d"), load("binance_futures_ETHUSDT_1d")
+    # Prefer whichever labelled source is fresher: Binance futures or Gate.io fallback.
+    fb = load_freshest(["binance_funding_BTCUSDT", "gateio_funding_BTCUSDT"])
+    fe = load_freshest(["binance_funding_ETHUSDT", "gateio_funding_ETHUSDT"])
+    ob = load_freshest(["binance_oi_BTCUSDT", "gateio_oi_BTCUSDT"])
+    oe = load_freshest(["binance_oi_ETHUSDT", "gateio_oi_ETHUSDT"])
+    fut_b = load_freshest(["binance_futures_BTCUSDT_1d", "gateio_futures_BTCUSDT_1d"])
+    fut_e = load_freshest(["binance_futures_ETHUSDT_1d", "gateio_futures_ETHUSDT_1d"])
 
     funding = pd.concat([fb.assign(symbol="BTC"), fe.assign(symbol="ETH")]) if not fb.empty or not fe.empty else pd.DataFrame()
     if not funding.empty and "funding_rate" in funding.columns:
@@ -85,10 +103,14 @@ def load_data() -> Dict[str, Any]:
         mcap = asset_history["BTC"][["market_cap"]]
 
     universe = []
-    upath = DATA_DIR / "coinpaprika_universe.json"
-    if upath.exists():
+    for upath in (DATA_DIR / "universe.json", DATA_DIR / "coinpaprika_universe.json"):
+        if not upath.exists():
+            continue
         try:
-            universe = json.loads(upath.read_text(encoding="utf-8"))
+            data = json.loads(upath.read_text(encoding="utf-8"))
+            if isinstance(data, list) and data:
+                universe = data
+                break
         except Exception:  # noqa: BLE001
             pass
 

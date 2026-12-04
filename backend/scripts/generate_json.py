@@ -361,16 +361,25 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
         sym = a["symbol"]
         hist = data["ASSET_HISTORY"].get(sym, pd.DataFrame())
         above50 = above200 = None
+        price = a.get("price")
+        change_30d = a.get("change_30d")
+        volume_24h = a.get("volume_24h")
         if not hist.empty and "close" in hist.columns:
             c = hist["close"].dropna()
             if len(c) > 50:
                 above50 = bool(c.iloc[-1] > c.ewm(span=50, adjust=False).mean().iloc[-1])
             if len(c) > 150:
                 above200 = bool(c.iloc[-1] > c.rolling(200, min_periods=150).mean().iloc[-1])
+            if len(c):
+                price = float(c.iloc[-1])  # real latest close, never a frozen metadata price
+            if change_30d is None and len(c) > 30:
+                change_30d = round((float(c.iloc[-1]) / float(c.iloc[-31]) - 1) * 100, 2)
+            if not volume_24h and "quote_volume" in hist.columns:
+                volume_24h = float(hist["quote_volume"].dropna().iloc[-1])
         asset_rows.append({
             "symbol": sym, "name": a.get("name"), "rank": a.get("rank"),
-            "price": a.get("price"), "market_cap": a.get("market_cap"),
-            "volume_24h": a.get("volume_24h"), "change_30d": a.get("change_30d"),
+            "price": price, "market_cap": a.get("market_cap"),
+            "volume_24h": volume_24h, "change_30d": change_30d,
             "above_ema50": above50, "above_sma200": above200,
             "history_bars": len(hist),
         })

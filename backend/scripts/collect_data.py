@@ -1,6 +1,8 @@
 """Collect all free public market data, merge incrementally into local CSV history.
 
 Every adapter is independent - one failing source never stops the others.
+Primary spot data: Binance (api.binance.com -> data-api.binance.vision mirror).
+Futures fallback: Gate.io public USDT perpetuals when Binance futures is blocked.
 """
 from __future__ import annotations
 
@@ -8,15 +10,21 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from config import CORE_SYMBOLS, DATA_DIR, MODEL_VERSION, SOURCE_BINANCE, SOURCE_COINPAPRIKA, SOURCE_FNG, utc_now_iso  # noqa: E402
-from collectors import BinanceCollector, BybitCollector, OKXCollector, CoinPaprikaCollector, FearGreedCollector  # noqa: E402
+from config import (  # noqa: E402
+    CORE_SYMBOLS, DATA_DIR, MODEL_VERSION, SOURCE_BINANCE, SOURCE_COINPAPRIKA,
+    SOURCE_FNG, TOP_N, utc_now_iso,
+)
+from collectors import (  # noqa: E402
+    BinanceCollector, BybitCollector, OKXCollector, CoinPaprikaCollector,
+    FearGreedCollector, GateCollector,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("fwi.collect")
@@ -34,11 +42,14 @@ def save_frame(df: pd.DataFrame, name: str) -> bool:
     if path.exists():
         try:
             old = pd.read_csv(path, index_col="timestamp", parse_dates=True)
+            old.index = pd.to_datetime(old.index, utc=True)
+            df.index = pd.to_datetime(df.index, utc=True)
             df = pd.concat([old, df])
         except Exception as exc:  # noqa: BLE001
             logger.warning("Could not merge %s: %s", path.name, exc)
+    else:
+        df.index = pd.to_datetime(df.index, utc=True)
     df = df[~df.index.duplicated(keep="last")].sort_index()
-    # basic anomaly filter: non-positive prices
     for col in ("close", "price", "oi_value", "oi"):
         if col in df.columns:
             before = len(df)
@@ -47,6 +58,20 @@ def save_frame(df: pd.DataFrame, name: str) -> bool:
                 logger.warning("Dropped %d invalid rows from %s", before - len(df), name)
     df.to_csv(path)
     return True
+
+
+def _load_universe() -> List[Dict[str, Any]]:
+    for name in ("universe.json", "coinpaprika_universe.json"):
+        path = DATA_DIR / name
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, list) and data:
+                return data
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Could not read %s: %s", name, exc)
+    return []
 
 
 def collect() -> Dict[str, Any]:
@@ -58,11 +83,13 @@ def collect() -> Dict[str, Any]:
         "collected_at": utc_now_iso(), "model_version": MODEL_VERSION,
     }
 
-    # Initialise OKX early: it is the quote fallback when Binance is geo-blocked (451).
     okx = OKXCollector()
+    gate = GateCollector()
+    gate_used = False
 
-    # --- Binance (primary) ---
+    # --- Binance spot + futures (primary) ---
     binance = BinanceCollector()
+    frames: Dict[str, pd.DataFrame] = {}
     try:
         frames = binance.collect_all(CORE_SYMBOLS)
         for name, df in frames.items():
@@ -91,61 +118,109 @@ def collect() -> Dict[str, Any]:
         logger.exception("Binance collection failed")
         binance.status["status"] = "error"
         binance.status["last_error"] = str(exc)[:300]
-
-    # Quote fallback: if Binance ticker is unavailable (e.g. geo-block 451 in
-    # certain Actions regions), use OKX public quotes. The source is labelled.
-    for key, okx_inst in (("btc", "BTC-USDT"), ("eth", "ETH-USDT")):
-        if not market[key]:
-            quote = okx.get_quote_24h(okx_inst)
-            if quote:
-                market[key] = quote
-                logger.info("Used OKX fallback quote for %s", key)
     statuses.append(dict(binance.status))
 
-    # --- Bybit / OKX (auxiliary, never merged) ---
-    for collector, fn in ((BybitCollector(), "verify_btc"), (okx, "verify_btc")):
+    # --- Gate.io fallback for missing futures series (funding / OI / futures volume) ---
+    for sym in CORE_SYMBOLS:
+        base = sym.replace("USDT", "")
+        contract = f"{base}_USDT"
+        # Funding / OI are always refreshed from Gate.io: it is the only free
+        # source that reaches back far enough (Binance serves ~30 days of both,
+        # which is below the 60-sample minimum the percentile needs).
+        df = gate.get_funding(contract, 1000)
+        if not df.empty:
+            save_frame(df, f"gateio_funding_{sym}")
+            gate_used = True
+            logger.info("Gate.io funding refreshed for %s (%d rows)", sym, len(df))
+        # Daily granularity: the 3-year rolling percentile needs ~1000 samples
+        # (hourly contract stats only reach back ~6 weeks).
+        df = gate.get_open_interest_hist(contract, "1d", 1000)
+        if not df.empty:
+            save_frame(df, f"gateio_oi_{sym}")
+            gate_used = True
+            logger.info("Gate.io OI refreshed for %s (%d rows)", sym, len(df))
+        if f"futures_{sym}_1d" not in frames:
+            df = gate.get_futures_klines(contract, "1d", 1000)
+            if not df.empty:
+                save_frame(df, f"gateio_futures_{sym}_1d")
+                gate_used = True
+                logger.info("Gate.io futures-volume fallback used for %s", sym)
+
+    # Quote fallback chain: Binance -> OKX -> Gate.io (all labelled).
+    if not market["btc"]:
+        quote = okx.get_quote_24h("BTC-USDT") or gate.get_quote_24h("BTC_USDT")
+        if quote:
+            market["btc"] = quote
+            logger.info("Used fallback BTC quote from %s", quote.get("source"))
+    if not market["eth"]:
+        quote = okx.get_quote_24h("ETH-USDT") or gate.get_quote_24h("ETH_USDT")
+        if quote:
+            market["eth"] = quote
+            logger.info("Used fallback ETH quote from %s", quote.get("source"))
+
+    # --- Cross-check (never merged into primary indicators) ---
+    for collector, fn in ((BybitCollector(), "verify_btc"), (okx, "verify_btc"), (gate, "verify_btc")):
         try:
-            info = getattr(collector, fn)()
-            market["cross_check"].append(info)
+            market["cross_check"].append(getattr(collector, fn)())
         except Exception as exc:  # noqa: BLE001
             logger.warning("%s cross-check failed: %s", collector.name, exc)
         statuses.append(dict(collector.status))
 
-    # --- CoinPaprika ---
+    # --- CoinPaprika: global market cap + TOP-N metadata (may be geo-blocked) ---
     paprika = CoinPaprikaCollector()
+    universe: List[Dict[str, Any]] = []
+    universe_source = "existing"
     try:
         result = paprika.collect_all()
         if result["global"]:
             market["global"] = dict(result["global"])
             market["global"]["source"] = SOURCE_COINPAPRIKA
-        (DATA_DIR / "coinpaprika_universe.json").write_text(
-            json.dumps(result["universe"], ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        if result["universe"]:
+            universe = result["universe"][:TOP_N]
+            universe_source = SOURCE_COINPAPRIKA
+            (DATA_DIR / "coinpaprika_universe.json").write_text(
+                json.dumps(universe, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
         for sym, df in result["history"].items():
             save_frame(df, f"coinpaprika_asset_{sym}")
-        # Fetch 3-year Binance daily K-lines for TOP-N constituents. This is the
-        # actual source for breadth EMA50/SMA200 (CoinPaprika history is capped).
-        # If Binance is geo-blocked in this runner region, skip rather than
-        # wasting retries on every asset - existing CSV history is retained.
-        if binance.status.get("status") == "ok":
-            for asset in result["universe"]:
-                sym = asset["symbol"]
-                pair = f"{sym}USDT"
-                if sym in ("BTC", "ETH"):
-                    continue
-                try:
-                    alt = binance.get_klines(pair, "1d", 3)
-                    if not alt.empty:
-                        save_frame(alt, f"binance_asset_{sym}")
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("No Binance pair for %s: %s", sym, str(exc)[:100])
-        else:
-            logger.warning("Binance unavailable - retaining existing TOP-N K-line history")
     except Exception as exc:  # noqa: BLE001
         logger.exception("CoinPaprika collection failed")
         paprika.status["status"] = "error"
         paprika.status["last_error"] = str(exc)[:300]
     statuses.append(dict(paprika.status))
+
+    # Universe fallback: reuse the last saved list, otherwise build a real
+    # TOP-N USDT list from Binance 24h quote volume (no fabricated names).
+    if not universe:
+        universe = _load_universe()
+    if not universe:
+        universe = binance.get_top_universe(TOP_N)
+        universe_source = SOURCE_BINANCE if universe else "none"
+    if universe:
+        for i, a in enumerate(universe[:TOP_N], start=1):
+            a.setdefault("rank", i)
+            a.setdefault("source", universe_source)
+        universe = universe[:TOP_N]
+        (DATA_DIR / "universe.json").write_text(
+            json.dumps(universe, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        market["universe_source"] = universe_source
+
+    # Always refresh TOP-N daily K-lines, even if CoinPaprika failed. This is
+    # what keeps market breadth current instead of frozen at the last run.
+    refreshed = 0
+    for asset in universe:
+        sym = (asset.get("symbol") or "").upper()
+        if not sym or sym in ("BTC", "ETH"):
+            continue
+        try:
+            alt = binance.get_klines(f"{sym}USDT", "1d", 3)
+            if not alt.empty:
+                save_frame(alt, f"binance_asset_{sym}")
+                refreshed += 1
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No Binance pair for %s: %s", sym, str(exc)[:100])
+    logger.info("Refreshed %d/%d TOP-N asset K-line series", refreshed, max(0, len(universe) - 2))
 
     # --- Fear & Greed ---
     fng_collector = FearGreedCollector()

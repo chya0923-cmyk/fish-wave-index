@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28T00:00:00+00:00",
+  "as_of": "2026-12-04T00:00:00+00:00",
   "universe": "TOP-20 current constituents, stablecoins/wrapped/leveraged excluded",
   "survivorship_bias": true,
   "assets": [
@@ -7,109 +7,109 @@
       "symbol": "BTC",
       "name": "Bitcoin",
       "rank": 1,
-      "price": 59277.958,
+      "price": 51724.57,
       "market_cap": 1192586205614.0,
       "volume_24h": 10252335850.1622,
       "change_30d": -22.39,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
       "rank": 2,
-      "price": 1644.0232,
+      "price": 1574.4,
       "market_cap": 200997588308.0,
       "volume_24h": 4898724996.696,
       "change_30d": -26.12,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "BNB",
       "name": "BNB",
       "rank": 4,
-      "price": 550.8122,
+      "price": 507.67,
       "market_cap": 72437197867.0,
       "volume_24h": 271260299.6693,
       "change_30d": -20.78,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "XRP",
       "name": "XRP",
       "rank": 6,
-      "price": 0.9369,
+      "price": 0.8448,
       "market_cap": 59510673708.0,
       "volume_24h": 737900058.9064,
       "change_30d": -24.32,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "SOL",
       "name": "Solana",
       "rank": 7,
-      "price": 70.4154,
+      "price": 67.28,
       "market_cap": 41716201062.0,
       "volume_24h": 968974354.1297,
       "change_30d": -25.19,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "TRX",
       "name": "TRON",
       "rank": 8,
-      "price": 0.2997,
+      "price": 0.2802,
       "market_cap": 28492110758.0,
       "volume_24h": 186899569.6193,
       "change_30d": -9.58,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "HYPE",
       "name": "Hyperliquid",
       "rank": 10,
-      "price": 62.3582,
+      "price": 62.42,
       "market_cap": 14819162988.0,
       "volume_24h": 142509362.1606,
       "change_30d": -30.43,
       "above_ema50": false,
       "above_sma200": null,
-      "history_bars": 66
+      "history_bars": 72
     },
     {
       "symbol": "ZEC",
       "name": "Zcash",
       "rank": 11,
-      "price": 718.5163,
+      "price": 900.8,
       "market_cap": 11732127574.0,
       "volume_24h": 411465633.7613,
       "change_30d": -40.95,
       "above_ema50": false,
-      "above_sma200": false,
-      "history_bars": 1095
+      "above_sma200": true,
+      "history_bars": 1101
     },
     {
       "symbol": "DOGE",
       "name": "Dogecoin",
       "rank": 12,
-      "price": 0.0563,
+      "price": 0.0557,
       "market_cap": 9653194867.0,
       "volume_24h": 194022979.4147,
       "change_30d": -24.57,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "LEO",
@@ -127,7 +127,7 @@
       "symbol": "XMR",
       "name": "Monero",
       "rank": 14,
-      "price": 425.3696,
+      "price": 118.7,
       "market_cap": 8012704417.0,
       "volume_24h": 66221193.6594,
       "change_30d": -25.88,
@@ -151,13 +151,13 @@
       "symbol": "LINK",
       "name": "Chainlink",
       "rank": 18,
-      "price": 9.0264,
+      "price": 8.526,
       "market_cap": 6921882557.0,
       "volume_24h": 123335469.0697,
       "change_30d": -18.65,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "CBBTC",
@@ -175,61 +175,61 @@
       "symbol": "USDS",
       "name": "Usds",
       "rank": 21,
-      "price": 1.0003,
+      "price": 1.0016,
       "market_cap": 6267560933.0,
       "volume_24h": 205658553.5212,
       "change_30d": 0.03,
-      "above_ema50": false,
+      "above_ema50": true,
       "above_sma200": true,
-      "history_bars": 234
+      "history_bars": 240
     },
     {
       "symbol": "ADA",
       "name": "Cardano",
       "rank": 22,
-      "price": 0.1444,
+      "price": 0.1393,
       "market_cap": 5633990409.0,
       "volume_24h": 88990412.9291,
       "change_30d": -24.25,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "XLM",
       "name": "Stellar",
       "rank": 24,
-      "price": 0.123,
+      "price": 0.1141,
       "market_cap": 4363949399.0,
       "volume_24h": 59118001.8524,
       "change_30d": -26.68,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "BCH",
       "name": "Bitcoin Cash",
       "rank": 25,
-      "price": 208.6324,
+      "price": 202.4,
       "market_cap": 4189983155.0,
       "volume_24h": 54341160.9136,
       "change_30d": -27.14,
       "above_ema50": false,
       "above_sma200": false,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "NEAR",
       "name": "Near Protocol",
       "rank": 27,
-      "price": 2.9304,
+      "price": 3.289,
       "market_cap": 3847559284.0,
       "volume_24h": 154425243.9687,
       "change_30d": -31.15,
       "above_ema50": false,
       "above_sma200": true,
-      "history_bars": 1095
+      "history_bars": 1101
     },
     {
       "symbol": "WEETH",

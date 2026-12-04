@@ -50,11 +50,11 @@ def compute(data: dict) -> dict:
         "series": combined,
         "coverage": coverage,
         "weights": SUB_WEIGHTS["leverage"],
-        "sources": ["Binance"],
+        "sources": ["Binance", "Gate.io"],
         "proxy_notes": {
-            "L1": "Binance USDT-M BTC+ETH aggregate open interest value.",
-            "L2": "OI-weighted 7d mean funding rate.",
-            "L3": "Binance futures/spot quote volume ratio (BTC+ETH).",
+            "L1": "BTC+ETH aggregate open interest value (Binance USDT-M; Gate.io USDT perpetual fallback when Binance futures is geo-blocked).",
+            "L2": "OI-weighted 7d mean funding rate (freshest labelled source).",
+            "L3": "Futures/spot quote-volume ratio (BTC+ETH), futures leg may be Gate.io fallback.",
             "L4": "14d mean absolute funding rate - crowding from both long and short side.",
         },
     }

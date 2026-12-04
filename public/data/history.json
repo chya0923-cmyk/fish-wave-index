@@ -2,8 +2,8 @@
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
   "current_platform_version": "FWI-2.0.0",
-  "count": 1201,
-  "as_of": "2026-11-28T00:00:00+00:00",
+  "count": 1207,
+  "as_of": "2026-12-04T00:00:00+00:00",
   "history_preserved": true,
   "note": "fwd_* 为该日期之后的真实结果（回放/回测用），当日不可得。已发布的历史读数采用合并保护，不被后续运行覆盖；核心公式自 1.0.0 未变。",
   "rows": [
@@ -19702,7 +19702,7 @@
       "valuation": 52.5441,
       "fwd_7d_pct": 0.68,
       "fwd_30d_pct": 6.42,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -23.63,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -19720,7 +19720,7 @@
       "valuation": 52.7123,
       "fwd_7d_pct": 1.31,
       "fwd_30d_pct": 9.61,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -23.02,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -19738,7 +19738,7 @@
       "valuation": 50.2863,
       "fwd_7d_pct": 1.25,
       "fwd_30d_pct": 9.28,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -22.81,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -19756,7 +19756,7 @@
       "valuation": 55.6842,
       "fwd_7d_pct": -5.79,
       "fwd_30d_pct": 4.29,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -27.48,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -19774,7 +19774,7 @@
       "valuation": 57.1184,
       "fwd_7d_pct": -3.06,
       "fwd_30d_pct": 8.62,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -34.98,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -19792,7 +19792,7 @@
       "valuation": 56.9766,
       "fwd_7d_pct": -3.2,
       "fwd_30d_pct": 7.43,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -35.21,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -20781,7 +20781,7 @@
       "leverage": 54.4466,
       "valuation": 29.9847,
       "fwd_7d_pct": -1.97,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -22.43,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -20799,7 +20799,7 @@
       "leverage": 46.439,
       "valuation": 31.5123,
       "fwd_7d_pct": -2.21,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -23.16,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -20817,7 +20817,7 @@
       "leverage": 47.4035,
       "valuation": 35.2187,
       "fwd_7d_pct": -4.47,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -23.81,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -20835,7 +20835,7 @@
       "leverage": 52.0346,
       "valuation": 30.3851,
       "fwd_7d_pct": -1.88,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -23.28,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -20853,7 +20853,7 @@
       "leverage": 56.5415,
       "valuation": 31.2245,
       "fwd_7d_pct": -4.72,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -33.13,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -20871,7 +20871,7 @@
       "leverage": 76.8313,
       "valuation": 44.0355,
       "fwd_7d_pct": -8.06,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -35.75,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -21194,7 +21194,7 @@
       "spot_flow": 52.132,
       "leverage": 46.8538,
       "valuation": 15.244,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -2.05,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
@@ -21212,7 +21212,7 @@
       "spot_flow": 68.5043,
       "leverage": 57.1163,
       "valuation": 14.6859,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -2.71,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
@@ -21230,7 +21230,7 @@
       "spot_flow": 55.3477,
       "leverage": 57.0766,
       "valuation": 12.4785,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -0.23,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
@@ -21248,7 +21248,7 @@
       "spot_flow": 66.1695,
       "leverage": 50.6266,
       "valuation": 14.3277,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -2.52,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
@@ -21267,7 +21267,7 @@
       "spot_flow": 62.2811,
       "leverage": 23.7833,
       "valuation": 13.4624,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -14.49,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
     },
@@ -21285,7 +21285,7 @@
       "spot_flow": 49.4284,
       "leverage": 53.7721,
       "valuation": 12.4158,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -13.68,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
     },
@@ -21303,6 +21303,114 @@
       "spot_flow": 37.9653,
       "leverage": 37.0708,
       "valuation": 11.3115,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29T00:00:00+00:00",
+      "fwi": 27.42,
+      "cm": -72.2253,
+      "fri": 71.9139,
+      "stage": "ACCUMULATION",
+      "btc_price": 60013.02,
+      "formula_version": "FWI-1.0.0",
+      "trend": 7.7601,
+      "breadth": 17.6444,
+      "spot_flow": 48.8835,
+      "leverage": 63.6546,
+      "valuation": 13.1207,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-11-30",
+      "timestamp": "2026-11-30T00:00:00+00:00",
+      "fwi": 29.8,
+      "cm": -65.0748,
+      "fri": 66.9635,
+      "stage": "ACCUMULATION",
+      "btc_price": 59612.76,
+      "formula_version": "FWI-1.0.0",
+      "trend": 7.6338,
+      "breadth": 23.5365,
+      "spot_flow": 58.5487,
+      "leverage": 57.2718,
+      "valuation": 14.4171,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-12-01",
+      "timestamp": "2026-12-01T00:00:00+00:00",
+      "fwi": 31.82,
+      "cm": -56.5178,
+      "fri": 64.0531,
+      "stage": "ACCUMULATION",
+      "btc_price": 59696.32,
+      "formula_version": "FWI-1.0.0",
+      "trend": 8.244,
+      "breadth": 23.1734,
+      "spot_flow": 72.6142,
+      "leverage": 51.8793,
+      "valuation": 14.1163,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02T00:00:00+00:00",
+      "fwi": 29.27,
+      "cm": -89.2635,
+      "fri": 69.9452,
+      "stage": "ACCUMULATION",
+      "btc_price": 58934.83,
+      "formula_version": "FWI-1.0.0",
+      "trend": 7.1329,
+      "breadth": 20.8247,
+      "spot_flow": 63.425,
+      "leverage": 55.8562,
+      "valuation": 11.2776,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-12-03",
+      "timestamp": "2026-12-03T00:00:00+00:00",
+      "fwi": 29.52,
+      "cm": -53.1919,
+      "fri": 61.8538,
+      "stage": "ACCUMULATION",
+      "btc_price": 52853.16,
+      "formula_version": "FWI-1.0.0",
+      "trend": 3.9569,
+      "breadth": 27.1669,
+      "spot_flow": 74.6445,
+      "leverage": 47.5798,
+      "valuation": 5.1475,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-12-04",
+      "timestamp": "2026-12-04T00:00:00+00:00",
+      "fwi": 23.71,
+      "cm": -78.7625,
+      "fri": 75.7702,
+      "stage": "ACCUMULATION",
+      "btc_price": 51724.57,
+      "formula_version": "FWI-1.0.0",
+      "trend": 3.1335,
+      "breadth": 27.2854,
+      "spot_flow": 44.1177,
+      "leverage": 53.364,
+      "valuation": 3.2073,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
