@@ -29,9 +29,14 @@ def compute_raw(data: dict) -> dict[str, pd.Series]:
         oi_d = oi["oi_value"].resample("D").mean()
         fr_d = funding["funding_rate"].resample("D").mean()
         aligned = pd.concat([oi_d.rename("oi"), fr_d.rename("fr")], axis=1).ffill()
-        weighted = aligned["fr"] * aligned["oi"]
-        raw["L2"] = weighted.rolling(7, min_periods=3).mean()
-        raw["L4"] = aligned["fr"].abs().rolling(14, min_periods=5).mean()
+        # L2 = OI-weighted 7d mean funding rate = Σ(fr·OI) / Σ(OI).
+        # Dividing by the notional is what keeps the rate in a human scale;
+        # the old implementation returned Σ(fr·OI) (hundreds of thousands).
+        num = (aligned["fr"] * aligned["oi"]).rolling(7, min_periods=3).sum()
+        den = aligned["oi"].rolling(7, min_periods=3).sum()
+        raw["L2"] = (num / den.replace(0, np.nan)) * 100.0  # % per funding interval
+        # L4 = 14d mean |funding|, also expressed in % so it is not rounded to 0.0.
+        raw["L4"] = aligned["fr"].abs().rolling(14, min_periods=5).mean() * 100.0
     if fvol is not None and not fvol.empty and "volume" in fvol.columns and btc is not None and eth is not None:
         # FUTURES_VOLUME is a DataFrame with a single 'volume' column.
         fv = fvol["volume"].astype(float).reindex(btc.index.union(eth.index)).ffill()
@@ -53,8 +58,8 @@ def compute(data: dict) -> dict:
         "sources": ["Binance", "Gate.io"],
         "proxy_notes": {
             "L1": "BTC+ETH aggregate open interest value (Binance USDT-M; Gate.io USDT perpetual fallback when Binance futures is geo-blocked).",
-            "L2": "OI-weighted 7d mean funding rate (freshest labelled source).",
+            "L2": "OI-weighted 7d mean funding rate (% per interval) = Σ(fr·OI)/Σ(OI) over the window.",
             "L3": "Futures/spot quote-volume ratio (BTC+ETH), futures leg may be Gate.io fallback.",
-            "L4": "14d mean absolute funding rate - crowding from both long and short side.",
+            "L4": "14d mean absolute funding rate (% per interval) - crowding from both long and short side.",
         },
     }

@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from config import EXCLUDE_SYMBOLS, SOURCE_BINANCE
+from config import EXCLUDE_SYMBOLS, SOURCE_BINANCE, is_excluded_symbol
 from .base import BaseCollector
 
 SPOT = "https://api.binance.com"
@@ -167,7 +167,7 @@ class BinanceCollector(BaseCollector):
             if not pair.endswith("USDT"):
                 continue
             base = pair[:-4]
-            if not base or base in EXCLUDE_SYMBOLS:
+            if not base or is_excluded_symbol(base):
                 continue
             if any(base.endswith(s) for s in ("UP", "DOWN", "BULL", "BEAR")):
                 continue

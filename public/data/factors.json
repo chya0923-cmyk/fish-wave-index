@@ -12,29 +12,29 @@
   "factors": {
     "trend": {
       "name": "趋势结构",
-      "score": 3.13,
-      "change_7d": -3.56,
-      "contribution": 0.783,
+      "score": 2.66,
+      "change_7d": -4.04,
+      "contribution": 0.664,
       "weight": 0.25,
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.1075,
-          "score_latest": 1.5756,
+          "raw_latest": -0.1113,
+          "score_latest": 1.1555,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.2824,
+          "raw_latest": -0.2906,
           "score_latest": 1.0466,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.0924,
-          "score_latest": 13.6555,
+          "raw_latest": -0.0986,
+          "score_latest": 11.4496,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.3553,
+          "raw_latest": -0.3627,
           "score_latest": 1.088,
           "weight": 0.25
         }
@@ -50,30 +50,30 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 27.29,
-      "change_7d": 7.16,
-      "contribution": 5.457,
+      "score": 23.97,
+      "change_7d": 3.85,
+      "contribution": 4.795,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "B1": {
-          "raw_latest": 0.0667,
+          "raw_latest": 0.0,
           "score_latest": 7.9452,
           "weight": 0.35
         },
         "B2": {
-          "raw_latest": 0.2,
-          "score_latest": 32.8767,
+          "raw_latest": 0.1333,
+          "score_latest": 23.105,
           "weight": 0.3
         },
         "B3": {
-          "raw_latest": 0.0667,
-          "score_latest": 11.2329,
+          "raw_latest": 0.0,
+          "score_latest": 10.8676,
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.0946,
-          "score_latest": 82.6331,
+          "raw_latest": 0.0816,
+          "score_latest": 80.5789,
           "weight": 0.15
         }
       },
@@ -87,30 +87,30 @@
     },
     "spot_flow": {
       "name": "现货资金",
-      "score": 44.12,
-      "change_7d": -5.31,
-      "contribution": 8.824,
+      "score": 43.57,
+      "change_7d": -5.86,
+      "contribution": 8.714,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": 0.0612,
-          "score_latest": 92.5114,
+          "raw_latest": 0.0614,
+          "score_latest": 92.6027,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": -0.0138,
-          "score_latest": 45.6621,
+          "raw_latest": -0.0437,
+          "score_latest": 22.6484,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.5324,
-          "score_latest": 11.6451,
+          "raw_latest": -0.3599,
+          "score_latest": 24.0296,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.6709,
-          "score_latest": 1.1091,
+          "raw_latest": -0.5411,
+          "score_latest": 7.3013,
           "weight": 0.25
         }
       },
@@ -128,9 +128,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 53.36,
-      "change_7d": 12.66,
-      "contribution": 8.005,
+      "score": 51.35,
+      "change_7d": -2.42,
+      "contribution": 7.703,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -140,18 +140,18 @@
           "weight": 0.3
         },
         "L2": {
-          "raw_latest": 230396.8487,
-          "score_latest": 59.8326,
+          "raw_latest": 0.0061,
+          "score_latest": 67.1672,
           "weight": 0.3
         },
         "L4": {
-          "raw_latest": 0.0,
-          "score_latest": 60.3376,
+          "raw_latest": 0.0048,
+          "score_latest": 44.4749,
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 2.1184,
-          "score_latest": 46.1538,
+          "raw_latest": 1.5385,
+          "score_latest": 40.959,
           "weight": 0.2
         }
       },
@@ -161,17 +161,17 @@
       ],
       "proxy_notes": {
         "L1": "BTC+ETH aggregate open interest value (Binance USDT-M; Gate.io USDT perpetual fallback when Binance futures is geo-blocked).",
-        "L2": "OI-weighted 7d mean funding rate (freshest labelled source).",
+        "L2": "OI-weighted 7d mean funding rate (% per interval) = Σ(fr·OI)/Σ(OI) over the window.",
         "L3": "Futures/spot quote-volume ratio (BTC+ETH), futures leg may be Gate.io fallback.",
-        "L4": "14d mean absolute funding rate - crowding from both long and short side."
+        "L4": "14d mean absolute funding rate (% per interval) - crowding from both long and short side."
       },
       "status": "OK"
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 3.21,
-      "change_7d": -9.21,
-      "contribution": 0.641,
+      "score": 3.13,
+      "change_7d": -9.29,
+      "contribution": 0.626,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -181,17 +181,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.2727,
-          "score_latest": 3.7815,
+          "raw_latest": -0.2809,
+          "score_latest": 3.4664,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.3481,
+          "raw_latest": -0.3555,
           "score_latest": 1.9608,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.4397,
+          "raw_latest": -0.4447,
           "score_latest": 1.087,
           "weight": 0.25
         }

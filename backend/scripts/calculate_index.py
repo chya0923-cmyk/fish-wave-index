@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from config import DATA_DIR  # noqa: E402
+from config import DATA_DIR, MIN_SAMPLES, is_excluded_symbol  # noqa: E402
 from indicators import trend, breadth, spot_flow, leverage, valuation  # noqa: E402
 from engine import compute_fwi, compute_cm, compute_fri, assess  # noqa: E402
 
@@ -34,16 +34,24 @@ def load(name: str) -> pd.DataFrame:
 
 
 def load_freshest(names: List[str]) -> pd.DataFrame:
-    """Pick the series with the most recent timestamp across labelled sources."""
+    """Pick the freshest series; on a tie prefer the one with deeper history.
+
+    Binance OI only retains ~30 days, while the Gate.io fallback reaches back
+    years. When both end on the same day the old rule picked the 29-row Binance
+    file, starving the 3-year percentile (L1/L2 became NaN). Depth breaks ties.
+    """
     best = pd.DataFrame()
-    best_ts = None
+    best_key = None
     for name in names:
         df = load(name)
         if df.empty:
             continue
-        ts = df.index.max()
-        if best.empty or (best_ts is not None and ts > best_ts):
-            best, best_ts = df, ts
+        # 1) prefer a series long enough for the 3y percentile, 2) then freshest,
+        # 3) then deepest. A 30-row Binance file must not outrank Gate.io's
+        # multi-year history just because it ends a few hours later.
+        key = (1 if len(df) >= MIN_SAMPLES else 0, df.index.max(), len(df))
+        if best_key is None or key > best_key:
+            best, best_key = df, key
     return best
 
 
@@ -80,6 +88,10 @@ def load_data() -> Dict[str, Any]:
     # Primary breadth history: Binance 1D K-lines for TOP-N + core assets (3y).
     for path in DATA_DIR.glob("binance_asset_*.csv"):
         sym = path.stem.replace("binance_asset_", "")
+        if is_excluded_symbol(sym):
+            # Stablecoins / wrapped assets must never enter breadth or EMA stats.
+            logger.info("Skipping excluded asset history: %s", sym)
+            continue
         df = load(f"binance_asset_{sym}")
         if df.empty:
             continue
@@ -113,6 +125,8 @@ def load_data() -> Dict[str, Any]:
                 break
         except Exception:  # noqa: BLE001
             pass
+    # A recycled universe file may still carry stablecoins / wrapped assets.
+    universe = [a for a in universe if not is_excluded_symbol(a.get("symbol"))]
 
     return {
         "BTCUSDT": btc, "ETHUSDT": eth,

@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from config import (  # noqa: E402
     CORE_SYMBOLS, DATA_DIR, MODEL_VERSION, SOURCE_BINANCE, SOURCE_COINPAPRIKA,
-    SOURCE_FNG, TOP_N, utc_now_iso,
+    SOURCE_FNG, TOP_N, is_excluded_symbol, utc_now_iso,
 )
 from collectors import (  # noqa: E402
     BinanceCollector, BybitCollector, OKXCollector, CoinPaprikaCollector,
@@ -170,14 +170,19 @@ def collect() -> Dict[str, Any]:
     paprika = CoinPaprikaCollector()
     universe: List[Dict[str, Any]] = []
     universe_source = "existing"
+    universe_stale = True          # True whenever the list came from a cached file
+    global_stale = True
     try:
         result = paprika.collect_all()
         if result["global"]:
             market["global"] = dict(result["global"])
             market["global"]["source"] = SOURCE_COINPAPRIKA
+            market["global"]["stale"] = False
+            global_stale = False
         if result["universe"]:
-            universe = result["universe"][:TOP_N]
+            universe = [a for a in result["universe"] if not is_excluded_symbol(a.get("symbol"))][:TOP_N]
             universe_source = SOURCE_COINPAPRIKA
+            universe_stale = False
             (DATA_DIR / "coinpaprika_universe.json").write_text(
                 json.dumps(universe, ensure_ascii=False, indent=2), encoding="utf-8"
             )
@@ -192,10 +197,24 @@ def collect() -> Dict[str, Any]:
     # Universe fallback: reuse the last saved list, otherwise build a real
     # TOP-N USDT list from Binance 24h quote volume (no fabricated names).
     if not universe:
-        universe = _load_universe()
+        universe = [a for a in _load_universe() if not is_excluded_symbol(a.get("symbol"))]
+        universe_stale = True
     if not universe:
         universe = binance.get_top_universe(TOP_N)
         universe_source = SOURCE_BINANCE if universe else "none"
+        universe_stale = False
+    # Always enforce the eligibility blacklist, even on a recycled list, then
+    # top up to TOP_N from Binance's ranked universe when fewer than 20 remain.
+    universe = [a for a in universe if not is_excluded_symbol(a.get("symbol"))][:TOP_N]
+    if len(universe) < TOP_N:
+        have = {a.get("symbol") for a in universe}
+        for extra in binance.get_top_universe(TOP_N * 2):
+            sym = extra.get("symbol")
+            if sym and sym not in have and not is_excluded_symbol(sym):
+                universe.append(extra)
+                have.add(sym)
+            if len(universe) >= TOP_N:
+                break
     if universe:
         for i, a in enumerate(universe[:TOP_N], start=1):
             a.setdefault("rank", i)
@@ -205,6 +224,13 @@ def collect() -> Dict[str, Any]:
             json.dumps(universe, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         market["universe_source"] = universe_source
+        market["universe_stale"] = universe_stale
+        market["global_stale"] = global_stale
+        market["metadata_stale"] = universe_stale or global_stale
+        market["eligibility_note"] = (
+            "稳定币、封装/质押 BTC-ETH 与杠杆代币已从资产池剔除；"
+            "metadata_stale=true 表示市值/排名来自缓存而非本次实时抓取。"
+        )
 
     # Always refresh TOP-N daily K-lines, even if CoinPaprika failed. This is
     # what keeps market breadth current instead of frozen at the last run.

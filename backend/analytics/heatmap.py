@@ -67,10 +67,23 @@ def compute_heatmap(result: Dict[str, Any], asset_rows: List[Dict[str, Any]]) ->
     a50 = sum(1 for r in out if r["above_ema50"] is True)
     a200 = sum(1 for r in out if r["above_sma200"] is True)
     alt_avg = round(sum(alt) / len(alt), 1) if alt else None
-    if btc is not None and alt_avg is not None:
+    avg_temp = round(sum(temps) / len(temps), 1) if temps else None
+    # Absolute-temperature gate comes FIRST: a gap-based "expansion" reading is
+    # misleading when the whole market is frozen (e.g. BTC 0.0, avg 14.8).
+    cold_market = ((avg_temp is not None and avg_temp < 30)
+                   or (btc is not None and btc < 15))
+    if cold_market:
+        gap = round(btc - alt_avg, 1) if (btc is not None and alt_avg is not None) else None
+        if avg_temp is not None and avg_temp < 20:
+            regime = (f"全市场平均温度仅 {avg_temp}（BTC {btc}），整体处于冰冷区间，"
+                      "未见扩张信号，山寨的相对强弱不代表广度改善")
+        else:
+            regime = (f"全市场平均温度 {avg_temp}（BTC {btc}），市场整体偏弱，"
+                      "扩张尚无广度支撑")
+    elif btc is not None and alt_avg is not None:
         gap = round(btc - alt_avg, 1)
         regime = ("BTC 相对山寨明显偏强，市场扩张尚未扩散到主流山寨" if gap > 12
-                  else "山寨温度整体不弱于 BTC，扩张具备一定广度" if gap < -12
+                  else "山寨温度整体不弱于 BTC，但仅在整体温度回升后才有扩张含义" if gap < -12
                   else "BTC 与山寨温度接近，市场结构相对均衡")
     else:
         gap, regime = None, "样本不足，无法比较 BTC 与山寨温度"
@@ -82,9 +95,10 @@ def compute_heatmap(result: Dict[str, Any], asset_rows: List[Dict[str, Any]]) ->
         "summary": {
             "asset_count": len(out),
             "with_reading": len(temps),
-            "avg_temperature": round(sum(temps) / len(temps), 1) if temps else None,
+            "avg_temperature": avg_temp,
             "btc_temperature": btc, "eth_temperature": eth,
             "alt_avg_temperature": alt_avg, "btc_minus_alt": gap,
+            "market_cold": cold_market,
             "above_ema50_pct": round(100 * a50 / n, 1),
             "above_sma200_pct": round(100 * a200 / n, 1),
             "regime_hint": regime,

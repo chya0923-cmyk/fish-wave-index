@@ -23,12 +23,45 @@ CORE_SYMBOLS = ["BTCUSDT", "ETHUSDT"]
 TOP_N = 20
 
 # Excluded from breadth universe: stablecoins, wrapped assets, leveraged tokens.
+# Kept explicit so new pegged assets are easy to audit.
 EXCLUDE_SYMBOLS = {
+    # --- stablecoins / USD pegs ---
     "USDT", "USDC", "DAI", "BUSD", "TUSD", "FDUSD", "USDE", "USDD", "PYUSD",
+    "USDS", "USD1", "RLUSD", "USDP", "FRAX", "LUSD", "CRVUSD", "GUSD", "USDN",
+    "EURS", "MIM", "DOLA", "GHO", "SUSD", "UST", "USTC", "USDB", "USDY",
+    "USDT0", "USDEB",
+    # --- wrapped / staked / receipt assets (BTC & ETH) ---
     "WBTC", "WETH", "STETH", "WSTETH", "CETH", "CWBTC", "TBTC", "WBETH",
-    "BTCB", "BTTC", "USDP", "FRAX", "LUSD", "CRVUSD", "GUSD", "USDN", "EURS",
+    "BTCB", "CBBTC", "WEETH", "EZETH", "RETH", "CBETH", "METH", "RSETH",
+    "SFRXETH", "OSETH", "SOLVBTC", "LBTC", "BTTC",
+    # --- leveraged / synthetic tokens ---
     "UP", "DOWN", "BULL", "BEAR", "FARM",
 }
+
+# Suffix heuristics for wrapped BTC / ETH variants (e.g. CBBTC, WEETH, TBTC).
+# BTC and ETH themselves are the core assets and stay in the universe.
+_WRAPPED_SUFFIXES = ("BTC", "ETH")
+
+
+def is_excluded_symbol(symbol: str) -> bool:
+    """Single source of truth for universe eligibility.
+
+    Excludes stablecoins, wrapped/staked BTC-ETH variants and leveraged
+    tokens, so every consumer (collector, loader, JSON generator) filters the
+    same way — including recycled universe files from earlier runs.
+    """
+    sym = (symbol or "").upper().strip()
+    if not sym:
+        return True
+    if sym in EXCLUDE_SYMBOLS:
+        return True
+    # USD-pegged tickers not caught by the explicit list (e.g. NEWUSD).
+    if sym.endswith("USD") and sym not in ("USDT",):
+        return True
+    # Wrapped BTC / ETH variants: CBBTC, WBTC, TBTC, WEETH, WSTETH, ...
+    if sym not in ("BTC", "ETH") and sym.endswith(_WRAPPED_SUFFIXES):
+        return True
+    return False
 
 # Factor weights (must sum to 1.0) - UNCHANGED since 1.0.0
 FACTOR_WEIGHTS = {
@@ -77,6 +110,10 @@ STATUS_STALE = "STALE DATA"
 
 REQUEST_TIMEOUT = int(os.getenv("FWI_REQUEST_TIMEOUT", "12"))
 MAX_RETRIES = int(os.getenv("FWI_MAX_RETRIES", "2"))
+# CoinPaprika free tier is the slowest source (large /tickers payload). Give it
+# a longer budget plus an extra attempt so stale-cache fallback is rarer.
+COINPAPRIKA_TIMEOUT = int(os.getenv("FWI_COINPAPRIKA_TIMEOUT", "30"))
+COINPAPRIKA_RETRIES = int(os.getenv("FWI_COINPAPRIKA_RETRIES", "3"))
 RATE_LIMIT_SLEEP = 0.25
 
 # Data source identifiers (never mix silently)

@@ -14,7 +14,7 @@ from typing import Any, Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from config import MODEL_VERSION, PUBLIC_DATA_DIR  # noqa: E402
+from config import DATA_DIR, MODEL_VERSION, PUBLIC_DATA_DIR  # noqa: E402
 from backtest.metrics import performance, mfe_mae  # noqa: E402
 
 STAGES = ["FROZEN", "ACCUMULATION", "RECOVERY", "EXPANSION", "OVERHEAT"]
@@ -28,12 +28,27 @@ def _load_rows() -> List[Dict[str, Any]]:
 
 
 def _fng_map() -> Dict[str, float]:
-    p = ROOT / "data" / "raw" / "fear_greed.csv"
+    # NOTE: use config.DATA_DIR (repo_root/data/raw). The old
+    # ROOT/"data"/"raw" resolved to backend/data/raw, which does not exist,
+    # so every fear_greed45 bucket silently ended up with count=0.
+    p = DATA_DIR / "fear_greed.csv"
     if not p.exists():
         return {}
     import pandas as pd
-    df = pd.read_csv(p, index_col="timestamp", parse_dates=True)
-    return {ts.strftime("%Y-%m-%d"): float(v) for ts, v in df["value"].items() if pd.notna(v)}
+    try:
+        df = pd.read_csv(p)
+    except Exception:  # noqa: BLE001
+        return {}
+    if "timestamp" not in df.columns or "value" not in df.columns:
+        return {}
+    ts = pd.to_datetime(df["timestamp"], utc=True, errors="coerce")
+    val = pd.to_numeric(df["value"], errors="coerce")
+    out: Dict[str, float] = {}
+    for stamp, v in zip(ts, val):
+        if pd.isna(stamp) or pd.isna(v):
+            continue
+        out[stamp.strftime("%Y-%m-%d")] = float(v)
+    return out
 
 
 def _rsi(prices: List[float], period: int = 14) -> List[float | None]:

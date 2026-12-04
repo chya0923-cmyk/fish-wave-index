@@ -1,40 +1,48 @@
 {
   "btc": {
-    "price": 51709.07,
-    "change_24h_pct": -10.696,
-    "high_24h": 57902.0,
+    "price": 51174.46,
+    "change_24h_pct": -9.448,
+    "high_24h": 56890.19,
     "low_24h": 50855.0,
-    "volume_24h_quote": 7253650045.729785,
+    "volume_24h_quote": 6987697875.089247,
     "source": "Binance"
   },
   "eth": {
-    "price": 1574.54,
-    "change_24h_pct": -3.052,
+    "price": 1549.32,
+    "change_24h_pct": -2.425,
     "high_24h": 1665.0,
     "low_24h": 1480.0,
-    "volume_24h_quote": 1846207433.236052,
+    "volume_24h_quote": 1727132806.064574,
     "source": "Binance"
   },
-  "global": {},
+  "global": {
+    "market_cap_usd": 1932516031774.0,
+    "volume_24h_usd": 297782388701.0,
+    "btc_dominance": 53.49,
+    "market_cap_change_24h": -6.08,
+    "last_updated": 1796367636,
+    "source": "CoinPaprika",
+    "stale": false
+  },
   "cross_check": [
     {
       "source": "Bybit",
-      "last_price": null,
-      "change_24h_pct": null,
-      "kline_bars": 0,
-      "available": false
+      "last_price": 51209.3,
+      "change_24h_pct": -9.49,
+      "kline_bars": 30,
+      "available": true
     },
     {
       "source": "OKX",
-      "last_price": null,
-      "funding_rate": null,
-      "kline_bars": 0,
-      "available": false
+      "last_price": 51224.9,
+      "funding_rate": 7.58404723128e-05,
+      "kline_bars": 30,
+      "available": true
     },
     {
       "source": "Gate.io",
-      "last_price": 51645.2,
-      "change_24h_pct": -10.46,
+      "last_price": 51219.8,
+      "change_24h_pct": -9.4,
       "kline_bars": 30,
       "available": true
     }
@@ -43,53 +51,57 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-04T05:26:10Z",
+      "last_success": "2026-12-04T07:06:44Z",
       "last_error": null,
-      "request_count": 12,
+      "request_count": 26,
       "notes": ""
     },
     {
       "source": "Bybit",
-      "status": "error",
-      "last_success": null,
-      "last_error": "ReadTimeout: HTTPSConnectionPool(host='api.bybit.com', port=443): Read timed out. (read timeout=12)",
-      "request_count": 0,
+      "status": "ok",
+      "last_success": "2026-12-04T07:06:56Z",
+      "last_error": null,
+      "request_count": 2,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "OKX",
-      "status": "error",
-      "last_success": null,
-      "last_error": "ReadTimeout: HTTPSConnectionPool(host='www.okx.com', port=443): Read timed out. (read timeout=12)",
-      "request_count": 0,
+      "status": "ok",
+      "last_success": "2026-12-04T07:06:58Z",
+      "last_error": null,
+      "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
     },
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-04T05:28:27Z",
+      "last_success": "2026-12-04T07:06:59Z",
       "last_error": null,
-      "request_count": 22,
+      "request_count": 20,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
     },
     {
       "source": "CoinPaprika",
-      "status": "error",
-      "last_success": null,
-      "last_error": "ReadTimeout: HTTPSConnectionPool(host='api.coinpaprika.com', port=443): Read timed out. (read timeout=12)",
-      "request_count": 0,
+      "status": "ok",
+      "last_success": "2026-12-04T07:07:01Z",
+      "last_error": null,
+      "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
     },
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-04T05:29:57Z",
+      "last_success": "2026-12-04T07:07:17Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
-  "collected_at": "2026-12-04T05:24:38Z",
+  "collected_at": "2026-12-04T07:06:28Z",
   "model_version": "FWI-2.0.0",
-  "universe_source": "existing"
+  "universe_source": "CoinPaprika",
+  "universe_stale": false,
+  "global_stale": false,
+  "metadata_stale": false,
+  "eligibility_note": "稳定币、封装/质押 BTC-ETH 与杠杆代币已从资产池剔除；metadata_stale=true 表示市值/排名来自缓存而非本次实时抓取。"
 }

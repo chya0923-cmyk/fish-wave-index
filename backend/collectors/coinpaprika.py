@@ -11,7 +11,10 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from config import EXCLUDE_SYMBOLS, SOURCE_COINPAPRIKA, TOP_N
+from config import (
+    COINPAPRIKA_RETRIES, COINPAPRIKA_TIMEOUT, SOURCE_COINPAPRIKA, TOP_N,
+    is_excluded_symbol,
+)
 from .base import BaseCollector
 
 BASE = "https://api.coinpaprika.com/v1"
@@ -19,7 +22,10 @@ BASE = "https://api.coinpaprika.com/v1"
 
 class CoinPaprikaCollector(BaseCollector):
     def __init__(self) -> None:
-        super().__init__(SOURCE_COINPAPRIKA)
+        # Free tier is slow under load: give the ticker payload a longer budget
+        # and one extra attempt before falling back to cached metadata.
+        super().__init__(SOURCE_COINPAPRIKA, timeout=COINPAPRIKA_TIMEOUT,
+                         retries=COINPAPRIKA_RETRIES)
         self.status["notes"] = (
             "Free public tier; TOP-N history uses current constituents (survivorship bias). "
             "Rate limited by provider."
@@ -55,7 +61,7 @@ class CoinPaprikaCollector(BaseCollector):
         universe: List[Dict[str, Any]] = []
         for t in tickers:
             sym = (t.get("symbol") or "").upper()
-            if sym in EXCLUDE_SYMBOLS or sym.endswith("USD") and sym != "USDT":
+            if is_excluded_symbol(sym):
                 continue
             if sym in {"BTC", "ETH"}:
                 pass  # keep core assets in breadth universe

@@ -23,7 +23,7 @@ sys.path.insert(0, str(BACKEND_ROOT))
 from config import (  # noqa: E402
     BRAND_SLOGAN_CN, BRAND_SLOGAN_EN, CYCLE_STAGES, DATA_DIR, FACTOR_CN,
     FACTOR_WEIGHTS, FORMULA_VERSION, MODEL_VERSION, MODEL_VERSION_HISTORY,
-    PUBLIC_DATA_DIR, SUB_WEIGHTS, utc_now_iso,
+    PUBLIC_DATA_DIR, SUB_WEIGHTS, is_excluded_symbol, utc_now_iso,
 )
 from indicators.normalization import last  # noqa: E402
 from engine.cycle_state import classify  # noqa: E402
@@ -218,13 +218,37 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
     as_of_ts = fwi["series"].dropna().index[-1] if not fwi["series"].dropna().empty else None
     as_of = as_of_ts.isoformat() if as_of_ts is not None else generated_at
 
+    # ---- history with preservation -------------------------------------
+    # Computed BEFORE the factor cards so `change_7d` shares one single
+    # calibration with attribution.json: last published bar vs 7 published
+    # bars back, not an iloc offset on a sparse raw series.
+    hist_path = PUBLIC_DATA_DIR / "history.json"
+    existing_rows: List[Dict[str, Any]] = []
+    if hist_path.exists():
+        try:
+            existing_rows = json.loads(hist_path.read_text(encoding="utf-8")).get("rows", [])
+        except Exception:  # noqa: BLE001
+            existing_rows = []
+    rows = _merge_history(_history_rows(result), existing_rows)
+
+    def _published_delta(name: str, days: int) -> Any:
+        if len(rows) <= days:
+            return None
+        cur, prev = rows[-1].get(name), rows[-1 - days].get(name)
+        if cur is None or prev is None:
+            return None
+        return float(cur) - float(prev)
+
     factor_out: Dict[str, Any] = {}
     for name, f in factors.items():
         s = f["series"].dropna()
-        prev7 = _series_delta(s, 7)
+        prev7 = _published_delta(name, 7)
+        score = rows[-1].get(name) if rows else None
+        if score is None and len(s):
+            score = float(s.iloc[-1])
         factor_out[name] = {
             "name": FACTOR_CN[name],
-            "score": round(float(s.iloc[-1]), 2) if len(s) else None,
+            "score": round(float(score), 2) if score is not None else None,
             "change_7d": round(prev7, 2) if prev7 is not None else None,
             "contribution": fwi["contributions"].get(name),
             "weight": FACTOR_WEIGHTS[name],
@@ -241,16 +265,6 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
             "proxy_notes": f.get("proxy_notes", {}),
             "status": "OK" if len(s) else "DATA INSUFFICIENT",
         }
-
-    # ---- history with preservation -------------------------------------
-    hist_path = PUBLIC_DATA_DIR / "history.json"
-    existing_rows: List[Dict[str, Any]] = []
-    if hist_path.exists():
-        try:
-            existing_rows = json.loads(hist_path.read_text(encoding="utf-8")).get("rows", [])
-        except Exception:  # noqa: BLE001
-            existing_rows = []
-    rows = _merge_history(_history_rows(result), existing_rows)
 
     # ---- P0 quality layer -----------------------------------------------
     quality = compute_quality(result, rows, market_raw, generated_at)
@@ -324,6 +338,11 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
         "eth": market_raw.get("eth", {}),
         "global": market_raw.get("global", {}),
         "cross_check": market_raw.get("cross_check", []),
+        "universe_source": market_raw.get("universe_source"),
+        "metadata_stale": bool(market_raw.get("metadata_stale")),
+        "universe_stale": market_raw.get("universe_stale"),
+        "global_stale": market_raw.get("global_stale"),
+        "eligibility_note": market_raw.get("eligibility_note"),
     })
 
     write_json(PUBLIC_DATA_DIR / "factors.json", {
@@ -356,24 +375,38 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
 
     # ---- assets + heatmap ------------------------------------------------
     universe = data.get("UNIVERSE", [])
+    # Defense in depth: even a recycled universe file must not leak
+    # stablecoins / wrapped assets into breadth or the heatmap.
+    universe = [a for a in universe if not is_excluded_symbol(a.get("symbol"))]
+    metadata_stale = bool(market_raw.get("metadata_stale"))
     asset_rows = []
     for a in universe:
         sym = a["symbol"]
         hist = data["ASSET_HISTORY"].get(sym, pd.DataFrame())
         above50 = above200 = None
         price = a.get("price")
+        price_source = "CoinPaprika" if price is not None else None
+        price_stale = metadata_stale
         change_30d = a.get("change_30d")
+        change_30d_source = "CoinPaprika"
         volume_24h = a.get("volume_24h")
         if not hist.empty and "close" in hist.columns:
             c = hist["close"].dropna()
+            if len(c):
+                # Latest Binance daily close always wins over a cached metadata
+                # price — never mix a stale quote with fresh spot data.
+                price = float(c.iloc[-1])
+                price_source = "Binance"
+                price_stale = False
             if len(c) > 50:
                 above50 = bool(c.iloc[-1] > c.ewm(span=50, adjust=False).mean().iloc[-1])
             if len(c) > 150:
                 above200 = bool(c.iloc[-1] > c.rolling(200, min_periods=150).mean().iloc[-1])
-            if len(c):
-                price = float(c.iloc[-1])  # real latest close, never a frozen metadata price
-            if change_30d is None and len(c) > 30:
+            if len(c) > 30:
+                # Recompute 30d change from real closes instead of trusting a
+                # possibly stale CoinPaprika metadata field.
                 change_30d = round((float(c.iloc[-1]) / float(c.iloc[-31]) - 1) * 100, 2)
+                change_30d_source = "Binance"
             if not volume_24h and "quote_volume" in hist.columns:
                 volume_24h = float(hist["quote_volume"].dropna().iloc[-1])
         asset_rows.append({
@@ -382,11 +415,20 @@ def generate_all(result: Dict[str, Any]) -> Dict[str, Any]:
             "volume_24h": volume_24h, "change_30d": change_30d,
             "above_ema50": above50, "above_sma200": above200,
             "history_bars": len(hist),
+            "price_source": price_source,
+            "price_stale": price_stale,
+            "change_30d_source": change_30d_source,
+            "market_cap_stale": metadata_stale,
+            "market_cap_as_of": a.get("last_updated"),
         })
     write_json(PUBLIC_DATA_DIR / "assets.json", {
         "as_of": as_of,
         "universe": "TOP-20 current constituents, stablecoins/wrapped/leveraged excluded",
         "survivorship_bias": True,
+        "metadata_stale": metadata_stale,
+        "metadata_note": ("metadata_stale=true 表示市值/排名来自缓存，价格与涨跌幅已改用最新 Binance 收盘，"
+                          "不与过期元数据静默混算。" if metadata_stale else
+                          "价格、市值与排名均来自本次实时抓取。"),
         "assets": asset_rows,
     })
 

@@ -1,44 +1,57 @@
 {
   "model_version": "FWI-2.0.0",
-  "collected_at": "2026-12-04T05:24:38Z",
+  "collected_at": "2026-12-04T07:06:28Z",
   "btc": {
-    "price": 51709.07,
-    "change_24h_pct": -10.696,
-    "high_24h": 57902.0,
+    "price": 51174.46,
+    "change_24h_pct": -9.448,
+    "high_24h": 56890.19,
     "low_24h": 50855.0,
-    "volume_24h_quote": 7253650045.7298,
+    "volume_24h_quote": 6987697875.0892,
     "source": "Binance"
   },
   "eth": {
-    "price": 1574.54,
-    "change_24h_pct": -3.052,
+    "price": 1549.32,
+    "change_24h_pct": -2.425,
     "high_24h": 1665.0,
     "low_24h": 1480.0,
-    "volume_24h_quote": 1846207433.2361,
+    "volume_24h_quote": 1727132806.0646,
     "source": "Binance"
   },
-  "global": {},
+  "global": {
+    "market_cap_usd": 1932516031774.0,
+    "volume_24h_usd": 297782388701.0,
+    "btc_dominance": 53.49,
+    "market_cap_change_24h": -6.08,
+    "last_updated": 1796367636,
+    "source": "CoinPaprika",
+    "stale": false
+  },
   "cross_check": [
     {
       "source": "Bybit",
-      "last_price": null,
-      "change_24h_pct": null,
-      "kline_bars": 0,
-      "available": false
+      "last_price": 51209.3,
+      "change_24h_pct": -9.49,
+      "kline_bars": 30,
+      "available": true
     },
     {
       "source": "OKX",
-      "last_price": null,
-      "funding_rate": null,
-      "kline_bars": 0,
-      "available": false
+      "last_price": 51224.9,
+      "funding_rate": 0.0001,
+      "kline_bars": 30,
+      "available": true
     },
     {
       "source": "Gate.io",
-      "last_price": 51645.2,
-      "change_24h_pct": -10.46,
+      "last_price": 51219.8,
+      "change_24h_pct": -9.4,
       "kline_bars": 30,
       "available": true
     }
-  ]
+  ],
+  "universe_source": "CoinPaprika",
+  "metadata_stale": false,
+  "universe_stale": false,
+  "global_stale": false,
+  "eligibility_note": "稳定币、封装/质押 BTC-ETH 与杠杆代币已从资产池剔除；metadata_stale=true 表示市值/排名来自缓存而非本次实时抓取。"
 }
