@@ -16,7 +16,16 @@ export type LivePrices = {
 
 type Pair = { BTC: LiveQuote; ETH: LiveQuote }
 
-/* ---------------- WebSocket providers (true real-time, tick-by-tick) ---------------- */
+/* ---------------- WebSocket providers (true real-time, tick-by-tick) ----------------
+ *
+ * 中国大陆可达性说明（2026-12 实测，绕过代理直连）：
+ *   wss://stream.binance.com      ❌ 被封
+ *   wss://ws.okx.com              ❌ 被封
+ *   wss://stream.bybit.com        ❌ 被封
+ *   wss://data-stream.binance.vision  ✅ 通（Binance 官方公开行情镜像，无需 Key）
+ *   wss://api.gateio.ws/ws/v4/        ✅ 通
+ * 所以主源用 binance.vision，备源用 Gate.io。若将来镜像也被拦，只需在这里换 URL。
+ */
 
 type WsProvider = {
   name: string
@@ -28,44 +37,47 @@ type WsProvider = {
 const WS_PROVIDERS: WsProvider[] = [
   {
     name: 'Binance',
-    url: 'wss://stream.binance.com:443/ws/btcusdt@ticker/ethusdt@ticker',
+    // /stream?streams= 是官方多流端点；单流 /ws/<name> 只保证一条流。
+    url: 'wss://data-stream.binance.vision/stream?streams=btcusdt@ticker/ethusdt@ticker',
     parse: (d) => {
-      if (!d || !d.s || !d.c) return null
-      const q: LiveQuote = { price: +d.c, change24h: d.P !== undefined ? +d.P : null, source: 'Binance', ts: Date.now() }
-      return d.s === 'BTCUSDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
+      // 多流端点外层包了 { stream, data }，单流端点没有包裹层，两种都兼容。
+      const t = d && d.data ? d.data : d
+      if (!t || !t.s || !t.c) return null
+      const q: LiveQuote = { price: +t.c, change24h: t.P !== undefined ? +t.P : null, source: 'Binance', ts: Date.now() }
+      return t.s === 'BTCUSDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
     },
   },
   {
-    name: 'OKX',
-    url: 'wss://ws.okx.com:8443/ws/v5/public',
+    name: 'Gate.io',
+    url: 'wss://api.gateio.ws/ws/v4/',
     subscribe: (ws) => ws.send(JSON.stringify({
-      op: 'subscribe', args: [{ channel: 'tickers', instId: 'BTC-USDT' }, { channel: 'tickers', instId: 'ETH-USDT' }],
+      time: Math.floor(Date.now() / 1000),
+      channel: 'spot.tickers',
+      event: 'subscribe',
+      payload: ['BTC_USDT', 'ETH_USDT'],
     })),
     parse: (d) => {
-      if (d?.event === 'error' || !d?.data?.length) return null
-      const t = d.data[0]
-      const last = parseFloat(t.last), open = parseFloat(t.open24h)
+      // 只处理 update 帧；subscribe 的 ack 帧没有 result.currency_pair。
+      if (!d || d.event !== 'update' || !d.result) return null
+      const t = d.result
+      const last = parseFloat(t.last)
       if (!Number.isFinite(last)) return null
-      const q: LiveQuote = { price: last, change24h: open > 0 ? ((last / open) - 1) * 100 : null, source: 'OKX', ts: Date.now() }
-      return t.instId === 'BTC-USDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
-    },
-  },
-  {
-    name: 'Bybit',
-    url: 'wss://stream.bybit.com/v5/public/spot',
-    subscribe: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['tickers.BTCUSDT', 'tickers.ETHUSDT'] })),
-    parse: (d) => {
-      if (!d?.data) return null
-      const t = d.data
-      const last = parseFloat(t.lastPrice), open = parseFloat(t.openPrice)
-      if (!Number.isFinite(last)) return null
-      const q: LiveQuote = { price: last, change24h: open > 0 ? ((last / open) - 1) * 100 : null, source: 'Bybit', ts: Date.now() }
-      return t.symbol === 'BTCUSDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
+      const chg = parseFloat(t.change_percentage)
+      const q: LiveQuote = {
+        price: last,
+        change24h: Number.isFinite(chg) ? chg : null,
+        source: 'Gate.io',
+        ts: Date.now(),
+      }
+      return t.currency_pair === 'BTC_USDT' ? { BTC: q, ETH: null as any } : { BTC: null as any, ETH: q }
     },
   },
 ]
 
-/* ---------------- HTTP fallback providers (polled only if WS fails) ---------------- */
+/* ---------------- HTTP fallback providers (polled only if WS fails) ----------------
+ * 同样按大陆可达性排序：Gate.io REST 与 binance.vision REST 都实测可直连；
+ * CoinGecko / api.binance.com / api.coinpaprika.com 在大陆均不可达，已移除。
+ */
 
 async function getJson(url: string, timeout = 5000): Promise<any> {
   const ctl = new AbortController()
@@ -79,14 +91,18 @@ async function getJson(url: string, timeout = 5000): Promise<any> {
 
 const HTTP_PROVIDERS: Array<{ name: string; fetch: () => Promise<Pair> }> = [
   {
-    name: 'CoinGecko',
+    name: 'Gate.io',
     fetch: async () => {
-      const d = await getJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true')
-      if (!d?.bitcoin?.usd || !d?.ethereum?.usd) throw new Error('bad payload')
+      const [b, e] = await Promise.all([
+        getJson('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT'),
+        getJson('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ETH_USDT'),
+      ])
+      const pb = parseFloat(b?.[0]?.last), pe = parseFloat(e?.[0]?.last)
+      if (!Number.isFinite(pb) || !Number.isFinite(pe)) throw new Error('bad payload')
       const ts = Date.now()
       return {
-        BTC: { price: d.bitcoin.usd, change24h: d.bitcoin.usd_24h_change ?? null, source: 'CoinGecko', ts },
-        ETH: { price: d.ethereum.usd, change24h: d.ethereum.usd_24h_change ?? null, source: 'CoinGecko', ts },
+        BTC: { price: pb, change24h: parseFloat(b[0].change_percentage) || null, source: 'Gate.io', ts },
+        ETH: { price: pe, change24h: parseFloat(e[0].change_percentage) || null, source: 'Gate.io', ts },
       }
     },
   },
@@ -94,8 +110,8 @@ const HTTP_PROVIDERS: Array<{ name: string; fetch: () => Promise<Pair> }> = [
     name: 'Binance',
     fetch: async () => {
       const [b, e] = await Promise.all([
-        getJson('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'),
-        getJson('https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT'),
+        getJson('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT'),
+        getJson('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=ETHUSDT'),
       ])
       const ts = Date.now()
       return {
@@ -109,7 +125,8 @@ const HTTP_PROVIDERS: Array<{ name: string; fetch: () => Promise<Pair> }> = [
 /**
  * True real-time BTC/ETH quotes. Tries WebSocket providers first (push, ~1s),
  * automatically reconnects / fails over, and falls back to HTTP polling only
- * when no WebSocket can be established. No API keys, all free public endpoints.
+ * when no WebSocket can be established. No API keys, all free public endpoints,
+ * all reachable from mainland China without a VPN.
  */
 export function useLivePrice(_intervalMs = 5000, enabled = true) {
   const [prices, setPrices] = useState<LivePrices>({ BTC: null, ETH: null, live: false, lastUpdate: null })
@@ -121,6 +138,7 @@ export function useLivePrice(_intervalMs = 5000, enabled = true) {
     if (!enabled) return
     let ws: WebSocket | null = null
     let pi = 0
+    let openedAt = 0
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null
     let pollTimer: ReturnType<typeof setInterval> | null = null
     let disposed = false
@@ -161,6 +179,7 @@ export function useLivePrice(_intervalMs = 5000, enabled = true) {
         ws.onopen = () => {
           clearTimeout(opened)
           if (disposed) return
+          openedAt = Date.now()
           setMode('ws')
           provider.subscribe?.(ws!)
         }
@@ -175,7 +194,9 @@ export function useLivePrice(_intervalMs = 5000, enabled = true) {
         ws.onclose = () => {
           clearTimeout(opened)
           if (disposed) return
-          pi += 1
+          // 稳定跑过 60 秒后断开，说明这条链路本身没问题，下次仍从主源重试；
+          // 刚连上就断则视为该源不可用，降级到下一个。
+          pi = Date.now() - openedAt > 60_000 ? 0 : pi + 1
           reconnectTimer = setTimeout(connect, 800)
         }
       } catch {
