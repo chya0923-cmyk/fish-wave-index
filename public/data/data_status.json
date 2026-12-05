@@ -1,7 +1,7 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-12-05T06:21:10Z",
+  "generated_at": "2026-12-05T08:17:03Z",
   "as_of": "2026-12-05T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "OK",
@@ -19,7 +19,7 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-05T06:20:39Z",
+      "last_success": "2026-12-05T08:16:30Z",
       "last_error": null,
       "request_count": 12,
       "notes": ""
@@ -35,7 +35,7 @@
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-05T06:20:54Z",
+      "last_success": "2026-12-05T08:16:45Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -43,7 +43,7 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-05T06:20:55Z",
+      "last_success": "2026-12-05T08:16:46Z",
       "last_error": null,
       "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
@@ -51,7 +51,7 @@
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-05T06:20:56Z",
+      "last_success": "2026-12-05T08:16:47Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -59,7 +59,7 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-05T06:21:09Z",
+      "last_success": "2026-12-05T08:17:01Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
@@ -76,28 +76,28 @@
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 1.77,
+          "score": 1.81,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 22.42,
+          "score": 24.26,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 41.23,
+          "score": 46.23,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 47.85,
+          "score": 47.17,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -182,7 +182,7 @@
       "Bybit"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-12-05T06:21:10Z",
+    "generated_at": "2026-12-05T08:17:03Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",
