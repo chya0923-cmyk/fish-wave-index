@@ -3620,21 +3620,21 @@
     {
       "period": "2026-W49",
       "start": "2026-11-30",
-      "end": "2026-12-04",
-      "bars": 5,
+      "end": "2026-12-05",
+      "bars": 6,
       "fwi_open": 29.8,
-      "fwi_close": 27.82,
-      "fwi_avg": 29.78,
-      "cm_avg": -65.62,
-      "fri_avg": 66.49,
-      "btc_close": 45345.8,
-      "stage": "ACCUMULATION",
+      "fwi_close": 15.12,
+      "fwi_avg": 27.3,
+      "cm_avg": -67.13,
+      "fri_avg": 68.08,
+      "btc_close": 44817.91,
+      "stage": "FROZEN",
       "factors": {
-        "trend": 5.75,
-        "breadth": 22.59,
-        "spot_flow": 67.72,
-        "leverage": 55.86,
-        "valuation": 9.5
+        "trend": 5.09,
+        "breadth": 23.36,
+        "spot_flow": 57.62,
+        "leverage": 54.24,
+        "valuation": 8.46
       },
       "formula_version": "FWI-1.0.0"
     }
