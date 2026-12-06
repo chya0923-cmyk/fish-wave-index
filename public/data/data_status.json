@@ -1,8 +1,8 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-12-05T23:58:44Z",
-  "as_of": "2026-12-05T00:00:00+00:00",
+  "generated_at": "2026-12-06T03:32:49Z",
+  "as_of": "2026-12-06T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "OK",
   "valid_factors": [
@@ -19,7 +19,7 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-05T23:58:14Z",
+      "last_success": "2026-12-06T03:32:17Z",
       "last_error": null,
       "request_count": 12,
       "notes": ""
@@ -35,7 +35,7 @@
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-05T23:58:27Z",
+      "last_success": "2026-12-06T03:32:32Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -43,7 +43,7 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-05T23:58:28Z",
+      "last_success": "2026-12-06T03:32:33Z",
       "last_error": null,
       "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
@@ -51,7 +51,7 @@
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-05T23:58:29Z",
+      "last_success": "2026-12-06T03:32:35Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -59,14 +59,14 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-05T23:58:41Z",
+      "last_success": "2026-12-06T03:32:47Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
   "history_start": "2023-08-16",
-  "history_end": "2026-12-05",
+  "history_end": "2026-12-06",
   "quality": {
     "model_status": "NORMAL",
     "model_status_reason": "全部发布条件通过",
@@ -76,35 +76,35 @@
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 1.39,
+          "score": 1.83,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 22.73,
+          "score": 22.21,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 63.93,
+          "score": 43.98,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 46.48,
+          "score": 45.73,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "valuation": {
           "coverage": 1.0,
-          "score": 3.27,
+          "score": 3.01,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -116,10 +116,10 @@
     },
     "history_status": {
       "status": "NORMAL",
-      "history_days": 1208,
+      "history_days": 1209,
       "required_days": 1095,
       "coverage_start": "2023-08-16",
-      "coverage_end": "2026-12-05",
+      "coverage_end": "2026-12-06",
       "note": "历史窗口已满足 3 年滚动百分位要求"
     },
     "checks": [
@@ -132,7 +132,7 @@
       {
         "name": "timestamp_alignment",
         "status": "PASS",
-        "detail": "各因子最新读数相对 FWI 基准日 2026-12-05 的滞后天数",
+        "detail": "各因子最新读数相对 FWI 基准日 2026-12-06 的滞后天数",
         "lags_days": {
           "trend": 0,
           "breadth": 0,
@@ -145,7 +145,7 @@
       {
         "name": "duplicate_dates",
         "status": "PASS",
-        "detail": "1208 条历史记录，去重后 1208 个日期"
+        "detail": "1209 条历史记录，去重后 1209 个日期"
       },
       {
         "name": "sorted_history",
@@ -182,7 +182,7 @@
       "Bybit"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-12-05T23:58:44Z",
+    "generated_at": "2026-12-06T03:32:49Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",
