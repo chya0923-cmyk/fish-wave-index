@@ -1,6 +1,6 @@
 {
   "year": "2026",
-  "count": 340,
+  "count": 341,
   "formula_version": "FWI-1.0.0",
   "note": "分段历史，按年只更新变化年份，不全量覆盖。",
   "rows": [
@@ -4519,7 +4519,7 @@
       "valuation": 53.1192,
       "fwd_7d_pct": -3.58,
       "fwd_30d_pct": 4.2,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -40.07,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -5598,7 +5598,7 @@
       "leverage": 36.92,
       "valuation": 26.7853,
       "fwd_7d_pct": -15.44,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -38.03,
       "fwd_90d_pct": null,
       "formula_version": "FWI-1.0.0"
     },
@@ -6012,7 +6012,7 @@
       "spot_flow": 58.5487,
       "leverage": 57.2718,
       "valuation": 14.4171,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -21.13,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
     },
@@ -6109,17 +6109,35 @@
     {
       "date": "2026-12-06",
       "timestamp": "2026-12-06T00:00:00+00:00",
-      "fwi": 22.89,
-      "cm": -45.5085,
-      "fri": 66.8582,
+      "fwi": 23.17,
+      "cm": -44.6196,
+      "fri": 66.6343,
       "stage": "ACCUMULATION",
-      "btc_price": 46284.06,
+      "btc_price": 46428.74,
       "formula_version": "FWI-1.0.0",
-      "trend": 2.0473,
-      "breadth": 22.3596,
-      "spot_flow": 51.7933,
-      "leverage": 45.9811,
+      "trend": 2.0159,
+      "breadth": 22.3317,
+      "spot_flow": 53.1289,
+      "leverage": 46.1406,
       "valuation": 3.2542,
+      "fwd_7d_pct": null,
+      "fwd_30d_pct": null,
+      "fwd_90d_pct": null
+    },
+    {
+      "date": "2026-12-07",
+      "timestamp": "2026-12-07T00:00:00+00:00",
+      "fwi": 17.43,
+      "cm": -77.3083,
+      "fri": 73.5312,
+      "stage": "FROZEN",
+      "btc_price": 47017.72,
+      "formula_version": "FWI-1.0.0",
+      "trend": 2.1552,
+      "breadth": 22.2051,
+      "spot_flow": 29.4608,
+      "leverage": 39.7528,
+      "valuation": 2.9848,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
