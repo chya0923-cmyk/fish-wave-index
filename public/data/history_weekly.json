@@ -3643,19 +3643,19 @@
       "start": "2026-12-07",
       "end": "2026-12-08",
       "bars": 2,
-      "fwi_open": 20.66,
-      "fwi_close": 19.04,
-      "fwi_avg": 19.85,
-      "cm_avg": -67.09,
-      "fri_avg": 68.63,
-      "btc_close": 47760.3,
+      "fwi_open": 20.69,
+      "fwi_close": 17.34,
+      "fwi_avg": 19.02,
+      "cm_avg": -69.35,
+      "fri_avg": 68.2,
+      "btc_close": 46360.59,
       "stage": "FROZEN",
       "factors": {
-        "trend": 2.15,
-        "breadth": 23.19,
-        "spot_flow": 39.54,
-        "leverage": 40.7,
-        "valuation": 3.31
+        "trend": 2.01,
+        "breadth": 22.43,
+        "spot_flow": 36.17,
+        "leverage": 41.27,
+        "valuation": 2.99
       },
       "formula_version": "FWI-1.0.0"
     }
