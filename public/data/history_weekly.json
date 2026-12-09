@@ -3644,18 +3644,18 @@
       "end": "2026-12-09",
       "bars": 3,
       "fwi_open": 20.69,
-      "fwi_close": 21.6,
-      "fwi_avg": 20.64,
-      "cm_avg": -63.81,
-      "fri_avg": 68.38,
-      "btc_close": 50838.99,
+      "fwi_close": 21.0,
+      "fwi_avg": 20.44,
+      "cm_avg": -64.59,
+      "fri_avg": 67.11,
+      "btc_close": 49642.07,
       "stage": "ACCUMULATION",
       "factors": {
-        "trend": 2.54,
-        "breadth": 22.1,
-        "spot_flow": 44.68,
-        "leverage": 39.8,
-        "valuation": 3.37
+        "trend": 2.36,
+        "breadth": 22.11,
+        "spot_flow": 43.93,
+        "leverage": 39.81,
+        "valuation": 3.33
       },
       "formula_version": "FWI-1.0.0"
     }
