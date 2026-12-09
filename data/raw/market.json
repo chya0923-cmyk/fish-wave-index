@@ -1,26 +1,26 @@
 {
   "btc": {
-    "price": 48608.33,
-    "change_24h_pct": 1.553,
-    "high_24h": 49242.0,
-    "low_24h": 46191.05,
-    "volume_24h_quote": 1259363381.6669905,
+    "price": 50827.27,
+    "change_24h_pct": 9.362,
+    "high_24h": 51100.24,
+    "low_24h": 46467.89,
+    "volume_24h_quote": 1616221600.8552063,
     "source": "Binance"
   },
   "eth": {
-    "price": 1444.32,
-    "change_24h_pct": -1.0,
-    "high_24h": 1464.1,
+    "price": 1506.01,
+    "change_24h_pct": 6.644,
+    "high_24h": 1541.74,
     "low_24h": 1402.65,
-    "volume_24h_quote": 547874461.288298,
+    "volume_24h_quote": 697116942.620408,
     "source": "Binance"
   },
   "global": {
-    "market_cap_usd": 1829684560459.0,
-    "volume_24h_usd": 86454256701.0,
-    "btc_dominance": 53.36,
-    "market_cap_change_24h": 0.58,
-    "last_updated": 1796816977,
+    "market_cap_usd": 1896239624028.0,
+    "volume_24h_usd": 99566180661.0,
+    "btc_dominance": 54.04,
+    "market_cap_change_24h": 6.8,
+    "last_updated": 1796836477,
     "source": "CoinPaprika",
     "stale": false
   },
@@ -34,15 +34,15 @@
     },
     {
       "source": "OKX",
-      "last_price": 48567.8,
-      "funding_rate": -2.10422806939e-05,
+      "last_price": 50797.6,
+      "funding_rate": -7.76164527341e-05,
       "kline_bars": 30,
       "available": true
     },
     {
       "source": "Gate.io",
-      "last_price": 48562.1,
-      "change_24h_pct": 1.48,
+      "last_price": 50804.7,
+      "change_24h_pct": 9.3,
       "kline_bars": 30,
       "available": true
     }
@@ -51,7 +51,7 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-09T11:53:30Z",
+      "last_success": "2026-12-09T17:20:56Z",
       "last_error": null,
       "request_count": 12,
       "notes": ""
@@ -67,7 +67,7 @@
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-09T11:53:45Z",
+      "last_success": "2026-12-09T17:21:10Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -75,7 +75,7 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-09T11:53:46Z",
+      "last_success": "2026-12-09T17:21:11Z",
       "last_error": null,
       "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
@@ -83,7 +83,7 @@
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-09T11:53:48Z",
+      "last_success": "2026-12-09T17:21:13Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -91,13 +91,13 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-09T11:54:00Z",
+      "last_success": "2026-12-09T17:21:25Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
-  "collected_at": "2026-12-09T11:53:22Z",
+  "collected_at": "2026-12-09T17:20:48Z",
   "model_version": "FWI-2.0.0",
   "universe_source": "CoinPaprika",
   "universe_stale": false,
