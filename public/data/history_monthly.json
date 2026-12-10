@@ -848,21 +848,21 @@
     {
       "period": "2026-12",
       "start": "2026-12-01",
-      "end": "2026-12-09",
-      "bars": 9,
+      "end": "2026-12-10",
+      "bars": 10,
       "fwi_open": 31.82,
-      "fwi_close": 21.0,
-      "fwi_avg": 25.4,
-      "cm_avg": -61.35,
-      "fri_avg": 66.05,
-      "btc_close": 49642.07,
-      "stage": "ACCUMULATION",
+      "fwi_close": 13.99,
+      "fwi_avg": 24.39,
+      "cm_avg": -60.29,
+      "fri_avg": 66.67,
+      "btc_close": 48851.04,
+      "stage": "FROZEN",
       "factors": {
-        "trend": 3.51,
-        "breadth": 22.28,
-        "spot_flow": 58.79,
-        "leverage": 48.08,
-        "valuation": 5.51
+        "trend": 3.48,
+        "breadth": 22.3,
+        "spot_flow": 54.8,
+        "leverage": 46.87,
+        "valuation": 5.34
       },
       "formula_version": "FWI-1.0.0"
     }
