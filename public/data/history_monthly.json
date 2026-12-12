@@ -853,13 +853,13 @@
       "fwi_open": 31.82,
       "fwi_close": 14.95,
       "fwi_avg": 23.26,
-      "cm_avg": -48.73,
+      "cm_avg": -48.72,
       "fri_avg": 67.04,
-      "btc_close": 47539.89,
+      "btc_close": 47720.77,
       "stage": "FROZEN",
       "factors": {
         "trend": 3.26,
-        "breadth": 22.43,
+        "breadth": 22.42,
         "spot_flow": 51.36,
         "leverage": 44.63,
         "valuation": 4.98

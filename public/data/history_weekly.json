@@ -3646,16 +3646,16 @@
       "fwi_open": 20.69,
       "fwi_close": 14.95,
       "fwi_avg": 18.64,
-      "cm_avg": -37.73,
+      "cm_avg": -37.72,
       "fri_avg": 68.55,
-      "btc_close": 47539.89,
+      "btc_close": 47720.77,
       "stage": "FROZEN",
       "factors": {
-        "trend": 2.43,
-        "breadth": 22.5,
+        "trend": 2.44,
+        "breadth": 22.49,
         "spot_flow": 36.5,
         "leverage": 37.05,
-        "valuation": 3.35
+        "valuation": 3.36
       },
       "formula_version": "FWI-1.0.0"
     }
