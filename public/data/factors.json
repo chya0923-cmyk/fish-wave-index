@@ -12,29 +12,29 @@
   "factors": {
     "trend": {
       "name": "趋势结构",
-      "score": 2.88,
-      "change_7d": 0.86,
-      "contribution": 0.719,
+      "score": 2.95,
+      "change_7d": 0.94,
+      "contribution": 0.738,
       "weight": 0.25,
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.1155,
+          "raw_latest": -0.1153,
           "score_latest": 1.6649,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.3124,
+          "raw_latest": -0.3121,
           "score_latest": 1.0377,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.101,
-          "score_latest": 11.7586,
+          "raw_latest": -0.0981,
+          "score_latest": 12.2789,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.3337,
+          "raw_latest": -0.3333,
           "score_latest": 1.0784,
           "weight": 0.25
         }
@@ -50,9 +50,9 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 22.13,
-      "change_7d": -0.22,
-      "contribution": 4.426,
+      "score": 22.14,
+      "change_7d": -0.2,
+      "contribution": 4.429,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -72,8 +72,8 @@
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.0851,
-          "score_latest": 81.2037,
+          "raw_latest": 0.0862,
+          "score_latest": 81.2963,
           "weight": 0.15
         }
       },
@@ -87,29 +87,29 @@
     },
     "spot_flow": {
       "name": "现货资金",
-      "score": 51.85,
-      "change_7d": -1.49,
-      "contribution": 10.37,
+      "score": 28.53,
+      "change_7d": -24.81,
+      "contribution": 5.706,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": 0.1109,
-          "score_latest": 98.6301,
+          "raw_latest": -0.0426,
+          "score_latest": 31.6895,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": 0.0382,
-          "score_latest": 84.3836,
+          "raw_latest": 0.0397,
+          "score_latest": 84.9315,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.9696,
+          "raw_latest": -0.7657,
           "score_latest": 1.0082,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.9585,
+          "raw_latest": -0.7406,
           "score_latest": 1.0082,
           "weight": 0.25
         }
@@ -128,9 +128,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 32.12,
-      "change_7d": -14.02,
-      "contribution": 4.819,
+      "score": 33.11,
+      "change_7d": -13.03,
+      "contribution": 4.967,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -140,18 +140,18 @@
           "weight": 0.3
         },
         "L2": {
-          "raw_latest": 0.0006,
-          "score_latest": 18.5484,
+          "raw_latest": 0.0004,
+          "score_latest": 16.9355,
           "weight": 0.3
         },
         "L4": {
           "raw_latest": 0.0026,
-          "score_latest": 14.6341,
+          "score_latest": 12.1951,
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 2.5519,
-          "score_latest": 50.297,
+          "raw_latest": 3.9763,
+          "score_latest": 60.099,
           "weight": 0.2
         }
       },
@@ -169,9 +169,9 @@
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 4.8,
-      "change_7d": 1.55,
-      "contribution": 0.96,
+      "score": 4.83,
+      "change_7d": 1.57,
+      "contribution": 0.965,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -181,17 +181,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.3128,
-          "score_latest": 3.0177,
+          "raw_latest": -0.3124,
+          "score_latest": 3.1217,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.3937,
+          "raw_latest": -0.3934,
           "score_latest": 8.1081,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.5382,
+          "raw_latest": -0.5381,
           "score_latest": 1.0738,
           "weight": 0.25
         }
