@@ -1,8 +1,8 @@
 {
-  "started_at": "2026-12-15T04:56:04Z",
-  "finished_at": "2026-12-15T04:56:42Z",
+  "started_at": "2026-12-15T19:47:22Z",
+  "finished_at": "2026-12-15T19:47:58Z",
   "status": "success",
-  "fwi": 10.36,
+  "fwi": 21.87,
   "as_of": "2026-12-15T00:00:00+00:00",
   "model_status": "NORMAL",
   "backtest_status": "OK",
