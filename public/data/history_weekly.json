@@ -3662,21 +3662,21 @@
     {
       "period": "2026-W51",
       "start": "2026-12-14",
-      "end": "2026-12-14",
-      "bars": 1,
-      "fwi_open": 20.23,
-      "fwi_close": 20.23,
-      "fwi_avg": 20.23,
-      "cm_avg": 44.44,
-      "fri_avg": 71.8,
-      "btc_close": 47000.0,
-      "stage": "ACCUMULATION",
+      "end": "2026-12-15",
+      "bars": 2,
+      "fwi_open": 21.37,
+      "fwi_close": 14.9,
+      "fwi_avg": 18.14,
+      "cm_avg": 34.85,
+      "fri_avg": 69.31,
+      "btc_close": 45465.78,
+      "stage": "FROZEN",
       "factors": {
-        "trend": 2.77,
-        "breadth": 23.09,
-        "spot_flow": 46.2,
-        "leverage": 33.13,
-        "valuation": 3.55
+        "trend": 2.05,
+        "breadth": 22.74,
+        "spot_flow": 40.58,
+        "leverage": 29.64,
+        "valuation": 2.57
       },
       "formula_version": "FWI-1.0.0"
     }
