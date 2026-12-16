@@ -3,11 +3,11 @@
   "model_version": "FWI-2.0.0",
   "as_of": "2026-12-16",
   "current_state": {
-    "fwi": 18.39,
-    "cm": 67.93,
+    "fwi": 18.56,
+    "cm": 68.47,
     "fri": 72.46,
     "stage": "FROZEN",
-    "btc_price": 43999.11,
+    "btc_price": 44080.0,
     "available_dimensions": 9
   },
   "method": "过去信息标准化的加权欧氏距离 → 相似度 = 100·exp(−d/2.5)",
@@ -40,8 +40,8 @@
   "matches": [
     {
       "date": "2026-03-03",
-      "similarity": 84.34,
-      "distance": 0.4259,
+      "similarity": 84.63,
+      "distance": 0.4171,
       "dimensions": 9,
       "fwi": 26.44,
       "cm": 51.45,
@@ -55,8 +55,8 @@
     },
     {
       "date": "2025-12-02",
-      "similarity": 83.7,
-      "distance": 0.4449,
+      "similarity": 83.73,
+      "distance": 0.4439,
       "dimensions": 9,
       "fwi": 20.38,
       "cm": 45.79,
@@ -70,8 +70,8 @@
     },
     {
       "date": "2025-03-08",
-      "similarity": 81.57,
-      "distance": 0.5093,
+      "similarity": 81.54,
+      "distance": 0.5103,
       "dimensions": 9,
       "fwi": 24.67,
       "cm": 40.55,
@@ -85,8 +85,8 @@
     },
     {
       "date": "2024-09-02",
-      "similarity": 76.84,
-      "distance": 0.6586,
+      "similarity": 76.83,
+      "distance": 0.6589,
       "dimensions": 9,
       "fwi": 24.93,
       "cm": 50.24,
@@ -100,8 +100,8 @@
     },
     {
       "date": "2024-06-22",
-      "similarity": 71.4,
-      "distance": 0.8423,
+      "similarity": 71.39,
+      "distance": 0.8425,
       "dimensions": 7,
       "fwi": 31.6,
       "cm": -43.24,
@@ -114,24 +114,9 @@
       "max_drawdown_90d_pct": -20.93
     },
     {
-      "date": "2024-04-18",
-      "similarity": 71.26,
-      "distance": 0.8471,
-      "dimensions": 6,
-      "fwi": 35.05,
-      "cm": null,
-      "fri": 57.09,
-      "stage": "ACCUMULATION",
-      "btc_price": 63470.08,
-      "fwd_7d_pct": 1.62,
-      "fwd_30d_pct": 5.43,
-      "fwd_90d_pct": 0.97,
-      "max_drawdown_90d_pct": -21.82
-    },
-    {
       "date": "2026-07-03",
-      "similarity": 71.0,
-      "distance": 0.8562,
+      "similarity": 71.28,
+      "distance": 0.8464,
       "dimensions": 9,
       "fwi": 37.59,
       "cm": 61.73,
@@ -144,9 +129,24 @@
       "max_drawdown_90d_pct": -6.92
     },
     {
+      "date": "2024-04-18",
+      "similarity": 71.18,
+      "distance": 0.8498,
+      "dimensions": 6,
+      "fwi": 35.05,
+      "cm": null,
+      "fri": 57.09,
+      "stage": "ACCUMULATION",
+      "btc_price": 63470.08,
+      "fwd_7d_pct": 1.62,
+      "fwd_30d_pct": 5.43,
+      "fwd_90d_pct": 0.97,
+      "max_drawdown_90d_pct": -21.82
+    },
+    {
       "date": "2026-04-19",
-      "similarity": 70.11,
-      "distance": 0.8879,
+      "similarity": 70.15,
+      "distance": 0.8862,
       "dimensions": 9,
       "fwi": 38.47,
       "cm": 77.48,
