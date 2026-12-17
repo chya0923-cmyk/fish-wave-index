@@ -19,22 +19,22 @@
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.1297,
+          "raw_latest": -0.1306,
           "score_latest": 1.0363,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.3473,
+          "raw_latest": -0.3489,
           "score_latest": 1.0338,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.1141,
+          "raw_latest": -0.1143,
           "score_latest": 8.601,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.3611,
+          "raw_latest": -0.3627,
           "score_latest": 1.0742,
           "weight": 0.25
         }
@@ -50,9 +50,9 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 22.63,
-      "change_7d": -0.07,
-      "contribution": 4.526,
+      "score": 22.67,
+      "change_7d": -0.03,
+      "contribution": 4.534,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -72,8 +72,8 @@
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.0964,
-          "score_latest": 83.6716,
+          "raw_latest": 0.0985,
+          "score_latest": 83.9483,
           "weight": 0.15
         }
       },
@@ -94,22 +94,22 @@
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": 0.2065,
+          "raw_latest": 0.1863,
           "score_latest": 98.9954,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": 0.1164,
+          "raw_latest": 0.1289,
           "score_latest": 98.9954,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.9306,
+          "raw_latest": -0.9215,
           "score_latest": 1.0046,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.9399,
+          "raw_latest": -0.9306,
           "score_latest": 1.0046,
           "weight": 0.25
         }
@@ -128,9 +128,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 39.52,
-      "change_7d": 4.97,
-      "contribution": 5.929,
+      "score": 39.21,
+      "change_7d": 4.65,
+      "contribution": 5.881,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -150,8 +150,8 @@
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 4.6503,
-          "score_latest": 67.9487,
+          "raw_latest": 4.5117,
+          "score_latest": 66.3708,
           "weight": 0.2
         }
       },
@@ -181,17 +181,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.3489,
+          "raw_latest": -0.3506,
           "score_latest": 1.0363,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.4295,
+          "raw_latest": -0.4309,
           "score_latest": 3.4783,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.5468,
+          "raw_latest": -0.5473,
           "score_latest": 1.0681,
           "weight": 0.25
         }
