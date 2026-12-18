@@ -1,7 +1,7 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-12-18T06:28:43Z",
+  "generated_at": "2026-12-18T07:11:17Z",
   "as_of": "2026-12-18T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "OK",
@@ -19,7 +19,7 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-18T06:28:10Z",
+      "last_success": "2026-12-18T07:10:46Z",
       "last_error": null,
       "request_count": 12,
       "notes": ""
@@ -35,7 +35,7 @@
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-18T06:28:25Z",
+      "last_success": "2026-12-18T07:11:01Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -43,7 +43,7 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-18T06:28:25Z",
+      "last_success": "2026-12-18T07:11:02Z",
       "last_error": null,
       "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
@@ -51,7 +51,7 @@
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-18T06:28:27Z",
+      "last_success": "2026-12-18T07:11:04Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -59,7 +59,7 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-18T06:28:40Z",
+      "last_success": "2026-12-18T07:11:16Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
@@ -71,54 +71,48 @@
     "model_status": "NORMAL",
     "model_status_reason": "全部发布条件通过",
     "data_coverage": {
-      "ratio": 0.95,
+      "ratio": 1.0,
       "level": "FULL",
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 2.76,
+          "score": 2.64,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 22.94,
+          "score": 22.97,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 39.2,
+          "score": 37.36,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 42.97,
+          "score": 43.13,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "valuation": {
-          "coverage": 0.75,
-          "score": 2.14,
+          "coverage": 1.0,
+          "score": 4.1,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         }
       },
       "definition": "Σ(因子权重 × 该因子子指标覆盖率)，非仅统计有效因子个数",
-      "non_complete_model": true,
-      "effective_normalised_weights": {
-        "trend": 0.25,
-        "breadth": 0.2,
-        "spot_flow": 0.2,
-        "leverage": 0.15,
-        "valuation": 0.2
-      }
+      "non_complete_model": false,
+      "effective_normalised_weights": null
     },
     "history_status": {
       "status": "NORMAL",
@@ -188,7 +182,7 @@
       "Bybit"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-12-18T06:28:43Z",
+    "generated_at": "2026-12-18T07:11:17Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",
