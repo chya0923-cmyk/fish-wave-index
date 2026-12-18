@@ -1,8 +1,8 @@
 {
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
-  "generated_at": "2026-12-17T21:07:24Z",
-  "as_of": "2026-12-17T00:00:00+00:00",
+  "generated_at": "2026-12-18T00:28:21Z",
+  "as_of": "2026-12-18T00:00:00+00:00",
   "computation_status": "OK",
   "fwi_status": "OK",
   "valid_factors": [
@@ -19,7 +19,7 @@
     {
       "source": "Binance",
       "status": "ok",
-      "last_success": "2026-12-17T21:06:56Z",
+      "last_success": "2026-12-18T00:27:47Z",
       "last_error": null,
       "request_count": 12,
       "notes": ""
@@ -35,7 +35,7 @@
     {
       "source": "OKX",
       "status": "ok",
-      "last_success": "2026-12-17T21:07:09Z",
+      "last_success": "2026-12-18T00:28:02Z",
       "last_error": null,
       "request_count": 3,
       "notes": "Auxiliary cross-check source; not mixed into primary indicators."
@@ -43,7 +43,7 @@
     {
       "source": "Gate.io",
       "status": "ok",
-      "last_success": "2026-12-17T21:07:10Z",
+      "last_success": "2026-12-18T00:28:03Z",
       "last_error": null,
       "request_count": 22,
       "notes": "Public USDT-perpetual fallback for funding / OI / futures volume when Binance futures is geo-blocked. Source is labelled separately."
@@ -51,7 +51,7 @@
     {
       "source": "CoinPaprika",
       "status": "ok",
-      "last_success": "2026-12-17T21:07:11Z",
+      "last_success": "2026-12-18T00:28:05Z",
       "last_error": null,
       "request_count": 4,
       "notes": "Free public tier; TOP-N history uses current constituents (survivorship bias). Rate limited by provider."
@@ -59,67 +59,73 @@
     {
       "source": "Alternative.me",
       "status": "ok",
-      "last_success": "2026-12-17T21:07:23Z",
+      "last_success": "2026-12-18T00:28:18Z",
       "last_error": null,
       "request_count": 1,
       "notes": "Daily sentiment index; historical endpoint free but rate-limited."
     }
   ],
   "history_start": "2023-08-16",
-  "history_end": "2026-12-17",
+  "history_end": "2026-12-18",
   "quality": {
     "model_status": "NORMAL",
     "model_status_reason": "全部发布条件通过",
     "data_coverage": {
-      "ratio": 1.0,
+      "ratio": 0.95,
       "level": "FULL",
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 3.58,
+          "score": 2.99,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 22.93,
+          "score": 22.94,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 63.27,
+          "score": 50.74,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 41.02,
+          "score": 48.05,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "valuation": {
-          "coverage": 1.0,
-          "score": 3.91,
+          "coverage": 0.75,
+          "score": 2.46,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         }
       },
       "definition": "Σ(因子权重 × 该因子子指标覆盖率)，非仅统计有效因子个数",
-      "non_complete_model": false,
-      "effective_normalised_weights": null
+      "non_complete_model": true,
+      "effective_normalised_weights": {
+        "trend": 0.25,
+        "breadth": 0.2,
+        "spot_flow": 0.2,
+        "leverage": 0.15,
+        "valuation": 0.2
+      }
     },
     "history_status": {
       "status": "NORMAL",
-      "history_days": 1220,
+      "history_days": 1221,
       "required_days": 1095,
       "coverage_start": "2023-08-16",
-      "coverage_end": "2026-12-17",
+      "coverage_end": "2026-12-18",
       "note": "历史窗口已满足 3 年滚动百分位要求"
     },
     "checks": [
@@ -132,7 +138,7 @@
       {
         "name": "timestamp_alignment",
         "status": "PASS",
-        "detail": "各因子最新读数相对 FWI 基准日 2026-12-17 的滞后天数",
+        "detail": "各因子最新读数相对 FWI 基准日 2026-12-18 的滞后天数",
         "lags_days": {
           "trend": 0,
           "breadth": 0,
@@ -145,7 +151,7 @@
       {
         "name": "duplicate_dates",
         "status": "PASS",
-        "detail": "1220 条历史记录，去重后 1220 个日期"
+        "detail": "1221 条历史记录，去重后 1221 个日期"
       },
       {
         "name": "sorted_history",
@@ -182,7 +188,7 @@
       "Bybit"
     ],
     "core_quote_available": true,
-    "generated_at": "2026-12-17T21:07:24Z",
+    "generated_at": "2026-12-18T00:28:21Z",
     "status_vocabulary": [
       "NORMAL",
       "WARMING UP",
