@@ -851,18 +851,18 @@
       "end": "2026-12-18",
       "bars": 18,
       "fwi_open": 31.82,
-      "fwi_close": 23.18,
-      "fwi_avg": 22.67,
-      "cm_avg": -10.49,
-      "fri_avg": 68.1,
-      "btc_close": 45319.99,
+      "fwi_close": 22.78,
+      "fwi_avg": 22.64,
+      "cm_avg": -10.52,
+      "fri_avg": 68.11,
+      "btc_close": 45235.0,
       "stage": "ACCUMULATION",
       "factors": {
         "trend": 2.97,
-        "breadth": 22.56,
-        "spot_flow": 51.3,
-        "leverage": 41.93,
-        "valuation": 4.3
+        "breadth": 22.57,
+        "spot_flow": 51.2,
+        "leverage": 41.94,
+        "valuation": 4.28
       },
       "formula_version": "FWI-1.0.0"
     }
