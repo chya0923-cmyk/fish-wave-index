@@ -2,16 +2,16 @@
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
   "as_of": "2026-12-20T00:00:00+00:00",
-  "generated_at": "2026-12-20T13:46:27Z",
+  "generated_at": "2026-12-20T17:11:30Z",
   "brand": {
     "slogan_cn": "人生发财靠康波，币圈发财靠鱼波。",
     "slogan_en": "READ THE CYCLE. NOT JUST THE PRICE."
   },
   "fwi": {
-    "value": 24.56,
+    "value": 23.43,
     "status": "OK",
-    "change_24h": 0.14,
-    "change_7d": 8.8,
+    "change_24h": -0.99,
+    "change_7d": 7.67,
     "stage": {
       "code": "ACCUMULATION",
       "cn": "蓄势期",
@@ -25,7 +25,7 @@
       "code": "UP",
       "cn": "向上",
       "en": "RISING",
-      "change_28d": 0.35
+      "change_28d": -0.78
     },
     "coverage_ratio": 1.0,
     "valid_factors": [
@@ -38,11 +38,11 @@
     "warning": "周期阶段仅描述市场状态，不构成价格预测。Stage describes current regime; it is NOT a price forecast."
   },
   "cm": {
-    "value": 88.82,
+    "value": 87.12,
     "status": "OK"
   },
   "fri": {
-    "value": 81.61,
+    "value": 81.29,
     "status": "OK",
     "weights": {
       "L": 0.4,
@@ -60,30 +60,30 @@
   "factors": {
     "trend": {
       "name": "趋势结构",
-      "score": 5.8,
-      "change_7d": 2.98,
-      "contribution": 1.449,
+      "score": 5.37,
+      "change_7d": 2.55,
+      "contribution": 1.342,
       "weight": 0.25,
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.108,
-          "score_latest": 3.0992,
+          "raw_latest": -0.1112,
+          "score_latest": 2.5826,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.3,
-          "score_latest": 1.5933,
+          "raw_latest": -0.306,
+          "score_latest": 1.4995,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.067,
-          "score_latest": 25.5165,
+          "raw_latest": -0.0726,
+          "score_latest": 24.1736,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.3017,
-          "score_latest": 1.9474,
+          "raw_latest": -0.3077,
+          "score_latest": 1.85,
           "weight": 0.25
         }
       },
@@ -98,9 +98,9 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 25.91,
-      "change_7d": 3.64,
-      "contribution": 5.183,
+      "score": 25.79,
+      "change_7d": 3.52,
+      "contribution": 5.158,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -120,8 +120,8 @@
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.1292,
-          "score_latest": 88.1325,
+          "raw_latest": 0.1212,
+          "score_latest": 87.3045,
           "weight": 0.15
         }
       },
@@ -135,30 +135,30 @@
     },
     "spot_flow": {
       "name": "现货资金",
-      "score": 39.18,
-      "change_7d": 14.82,
-      "contribution": 7.836,
+      "score": 35.73,
+      "change_7d": 11.37,
+      "contribution": 7.145,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": 0.1107,
-          "score_latest": 98.5388,
+          "raw_latest": 0.0468,
+          "score_latest": 88.1279,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": -0.0461,
-          "score_latest": 21.1872,
+          "raw_latest": -0.0507,
+          "score_latest": 19.3607,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.7808,
-          "score_latest": 1.0046,
+          "raw_latest": -0.6795,
+          "score_latest": 3.105,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.7792,
-          "score_latest": 1.0046,
+          "raw_latest": -0.6512,
+          "score_latest": 1.5525,
           "weight": 0.25
         }
       },
@@ -176,9 +176,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 57.83,
-      "change_7d": 25.47,
-      "contribution": 8.675,
+      "score": 56.89,
+      "change_7d": 24.53,
+      "contribution": 8.533,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -188,18 +188,18 @@
           "weight": 0.3
         },
         "L2": {
-          "raw_latest": 0.0042,
-          "score_latest": 74.1176,
+          "raw_latest": 0.004,
+          "score_latest": 70.5882,
           "weight": 0.3
         },
         "L4": {
-          "raw_latest": 0.0028,
-          "score_latest": 23.3202,
+          "raw_latest": 0.0027,
+          "score_latest": 19.7628,
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 5.2754,
-          "score_latest": 80.3343,
+          "raw_latest": 5.523,
+          "score_latest": 84.4641,
           "weight": 0.2
         }
       },
@@ -217,9 +217,9 @@
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 7.1,
-      "change_7d": 2.7,
-      "contribution": 1.419,
+      "score": 6.28,
+      "change_7d": 1.89,
+      "contribution": 1.256,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -229,17 +229,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.3147,
-          "score_latest": 3.3058,
+          "raw_latest": -0.3206,
+          "score_latest": 2.5826,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.4016,
-          "score_latest": 11.0169,
+          "raw_latest": -0.4067,
+          "score_latest": 8.4746,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.5419,
+          "raw_latest": -0.5444,
           "score_latest": 1.0638,
           "weight": 0.25
         }
@@ -259,27 +259,27 @@
   },
   "market": {
     "btc": {
-      "price": 47207.06,
-      "change_24h_pct": -0.1,
-      "high_24h": 47453.42,
-      "low_24h": 46147.98,
-      "volume_24h_quote": 613798103.6618,
+      "price": 46791.78,
+      "change_24h_pct": -0.489,
+      "high_24h": 47442.16,
+      "low_24h": 45900.0,
+      "volume_24h_quote": 691899991.7681,
       "source": "Binance"
     },
     "eth": {
-      "price": 1567.66,
-      "change_24h_pct": 0.462,
+      "price": 1545.52,
+      "change_24h_pct": -0.721,
       "high_24h": 1584.89,
-      "low_24h": 1531.21,
-      "volume_24h_quote": 298108704.4026,
+      "low_24h": 1515.13,
+      "volume_24h_quote": 364971798.9451,
       "source": "Binance"
     },
     "global": {
-      "market_cap_usd": 1834514428525.0,
-      "volume_24h_usd": 39462335601.0,
-      "btc_dominance": 51.76,
-      "market_cap_change_24h": 0.06,
-      "last_updated": 1797774276,
+      "market_cap_usd": 1819900762504.0,
+      "volume_24h_usd": 43874023634.0,
+      "btc_dominance": 51.79,
+      "market_cap_change_24h": -0.57,
+      "last_updated": 1797786517,
       "source": "CoinPaprika",
       "stale": false
     }
@@ -293,35 +293,35 @@
       "per_factor": {
         "trend": {
           "coverage": 1.0,
-          "score": 5.8,
+          "score": 5.37,
           "weight": 0.25,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "breadth": {
           "coverage": 1.0,
-          "score": 25.91,
+          "score": 25.79,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "spot_flow": {
           "coverage": 1.0,
-          "score": 39.18,
+          "score": 35.73,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "leverage": {
           "coverage": 1.0,
-          "score": 57.83,
+          "score": 56.89,
           "weight": 0.15,
           "missing_sub_indicators": [],
           "status": "OK"
         },
         "valuation": {
           "coverage": 1.0,
-          "score": 7.1,
+          "score": 6.28,
           "weight": 0.2,
           "missing_sub_indicators": [],
           "status": "OK"
@@ -354,18 +354,18 @@
     "end": "2026-12-20",
     "bars": 7,
     "fwi_open": 21.37,
-    "fwi_close": 24.56,
-    "fwi_avg": 23.26,
-    "cm_avg": 77.62,
-    "fri_avg": 72.05,
-    "btc_close": 47195.98,
+    "fwi_close": 23.43,
+    "fwi_avg": 23.09,
+    "cm_avg": 77.38,
+    "fri_avg": 72.01,
+    "btc_close": 46788.06,
     "stage": "ACCUMULATION",
     "factors": {
-      "trend": 3.45,
-      "breadth": 23.45,
-      "spot_flow": 53.43,
-      "leverage": 41.3,
-      "valuation": 4.12
+      "trend": 3.39,
+      "breadth": 23.43,
+      "spot_flow": 52.93,
+      "leverage": 41.16,
+      "valuation": 4.0
     },
     "formula_version": "FWI-1.0.0"
   }
