@@ -18,9 +18,9 @@
     {
       "year": "2026",
       "file": "history_segments/2026.json",
-      "count": 353
+      "count": 354
     }
   ],
-  "total_rows": 1222,
+  "total_rows": 1223,
   "note": "前端可按需分段加载；history.json 保留完整合并视图。"
 }
