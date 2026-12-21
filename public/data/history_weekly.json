@@ -2,7 +2,7 @@
   "model_version": "FWI-2.0.0",
   "formula_version": "FWI-1.0.0",
   "period": "weekly",
-  "count": 175,
+  "count": 176,
   "note": "由已发布日线读数聚合的真实周线/月线，非独立重算，也不覆盖历史日线。",
   "rows": [
     {
@@ -3665,18 +3665,39 @@
       "end": "2026-12-20",
       "bars": 7,
       "fwi_open": 21.37,
-      "fwi_close": 22.31,
-      "fwi_avg": 22.93,
-      "cm_avg": 77.07,
-      "fri_avg": 72.04,
-      "btc_close": 45844.0,
+      "fwi_close": 22.72,
+      "fwi_avg": 22.99,
+      "cm_avg": 77.21,
+      "fri_avg": 71.96,
+      "btc_close": 46442.97,
       "stage": "ACCUMULATION",
       "factors": {
-        "trend": 3.27,
+        "trend": 3.37,
         "breadth": 23.43,
-        "spot_flow": 52.34,
-        "leverage": 41.21,
-        "valuation": 3.9
+        "spot_flow": 52.52,
+        "leverage": 41.12,
+        "valuation": 3.96
+      },
+      "formula_version": "FWI-1.0.0"
+    },
+    {
+      "period": "2026-W52",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "bars": 1,
+      "fwi_open": 22.04,
+      "fwi_close": 22.04,
+      "fwi_avg": 22.04,
+      "cm_avg": 77.31,
+      "fri_avg": 77.96,
+      "btc_close": 45877.28,
+      "stage": "ACCUMULATION",
+      "factors": {
+        "trend": 4.56,
+        "breadth": 25.88,
+        "spot_flow": 36.16,
+        "leverage": 48.84,
+        "valuation": 5.83
       },
       "formula_version": "FWI-1.0.0"
     }
