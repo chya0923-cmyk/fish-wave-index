@@ -12,30 +12,30 @@
   "factors": {
     "trend": {
       "name": "趋势结构",
-      "score": 4.21,
-      "change_7d": 2.2,
-      "contribution": 1.052,
+      "score": 3.72,
+      "change_7d": 1.71,
+      "contribution": 0.929,
       "weight": 0.25,
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.1185,
-          "score_latest": 1.8576,
+          "raw_latest": -0.1228,
+          "score_latest": 1.548,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.3255,
+          "raw_latest": -0.3336,
           "score_latest": 1.03,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.0819,
-          "score_latest": 19.4014,
+          "raw_latest": -0.0863,
+          "score_latest": 17.3375,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.3325,
-          "score_latest": 1.5564,
+          "raw_latest": -0.3405,
+          "score_latest": 1.2646,
           "weight": 0.25
         }
       },
@@ -50,9 +50,9 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 25.82,
-      "change_7d": 2.94,
-      "contribution": 5.165,
+      "score": 25.85,
+      "change_7d": 2.96,
+      "contribution": 5.17,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -72,8 +72,8 @@
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.1234,
-          "score_latest": 87.3162,
+          "raw_latest": 0.1239,
+          "score_latest": 87.5,
           "weight": 0.15
         }
       },
@@ -87,29 +87,29 @@
     },
     "spot_flow": {
       "name": "现货资金",
-      "score": 11.82,
-      "change_7d": -43.24,
-      "contribution": 2.363,
+      "score": 7.52,
+      "change_7d": -47.54,
+      "contribution": 1.504,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": -0.0484,
-          "score_latest": 28.4018,
+          "raw_latest": -0.0681,
+          "score_latest": 16.0731,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": -0.0818,
-          "score_latest": 7.1233,
+          "raw_latest": -0.0803,
+          "score_latest": 7.2146,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.8043,
+          "raw_latest": -0.7473,
           "score_latest": 1.0046,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.8279,
+          "raw_latest": -0.783,
           "score_latest": 1.0046,
           "weight": 0.25
         }
@@ -128,9 +128,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 51.42,
-      "change_7d": 19.84,
-      "contribution": 7.713,
+      "score": 51.5,
+      "change_7d": 19.92,
+      "contribution": 7.724,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -150,8 +150,8 @@
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 4.8405,
-          "score_latest": 71.2181,
+          "raw_latest": 4.8635,
+          "score_latest": 71.611,
           "weight": 0.2
         }
       },
@@ -169,9 +169,9 @@
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 5.81,
-      "change_7d": 3.11,
-      "contribution": 1.161,
+      "score": 5.1,
+      "change_7d": 2.4,
+      "contribution": 1.02,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -181,17 +181,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.3355,
-          "score_latest": 1.4448,
+          "raw_latest": -0.3433,
+          "score_latest": 1.1352,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.4203,
-          "score_latest": 6.7227,
+          "raw_latest": -0.4271,
+          "score_latest": 4.2017,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.552,
+          "raw_latest": -0.5562,
           "score_latest": 1.0624,
           "weight": 0.25
         }
