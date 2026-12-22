@@ -3,11 +3,11 @@
   "model_version": "FWI-2.0.0",
   "as_of": "2026-12-22",
   "current_state": {
-    "fwi": 16.69,
-    "cm": 72.62,
-    "fri": 78.34,
+    "fwi": 18.29,
+    "cm": 77.23,
+    "fri": 78.91,
     "stage": "FROZEN",
-    "btc_price": 44872.0,
+    "btc_price": 45479.82,
     "available_dimensions": 9
   },
   "method": "过去信息标准化的加权欧氏距离 → 相似度 = 100·exp(−d/2.5)",
@@ -32,16 +32,16 @@
   "summary": {
     "candidate_pool": 907,
     "selected_matches": 8,
-    "avg_fwd_30d_pct": 3.11,
-    "avg_fwd_90d_pct": 11.27,
-    "positive_30d_ratio_pct": 87.5,
-    "avg_max_drawdown_90d_pct": -21.43
+    "avg_fwd_30d_pct": 0.91,
+    "avg_fwd_90d_pct": 9.71,
+    "positive_30d_ratio_pct": 75.0,
+    "avg_max_drawdown_90d_pct": -21.53
   },
   "matches": [
     {
       "date": "2025-12-27",
-      "similarity": 84.57,
-      "distance": 0.4189,
+      "similarity": 83.9,
+      "distance": 0.4389,
       "dimensions": 9,
       "fwi": 18.51,
       "cm": 76.15,
@@ -54,24 +54,24 @@
       "max_drawdown_90d_pct": -35.11
     },
     {
-      "date": "2026-03-07",
-      "similarity": 80.84,
-      "distance": 0.5316,
+      "date": "2026-03-05",
+      "similarity": 81.92,
+      "distance": 0.4986,
       "dimensions": 9,
-      "fwi": 17.32,
-      "cm": 41.36,
-      "fri": 60.79,
-      "stage": "FROZEN",
-      "btc_price": 67262.91,
-      "fwd_7d_pct": 5.87,
-      "fwd_30d_pct": 2.36,
-      "fwd_90d_pct": -9.23,
-      "max_drawdown_90d_pct": -22.29
+      "fwi": 20.97,
+      "cm": 39.56,
+      "fri": 62.4,
+      "stage": "ACCUMULATION",
+      "btc_price": 70890.72,
+      "fwd_7d_pct": -0.49,
+      "fwd_30d_pct": -5.06,
+      "fwd_90d_pct": -9.52,
+      "max_drawdown_90d_pct": -18.79
     },
     {
       "date": "2025-03-21",
-      "similarity": 77.5,
-      "distance": 0.6371,
+      "similarity": 76.71,
+      "distance": 0.6628,
       "dimensions": 9,
       "fwi": 17.68,
       "cm": 24.65,
@@ -85,8 +85,8 @@
     },
     {
       "date": "2025-11-08",
-      "similarity": 72.34,
-      "distance": 0.8094,
+      "similarity": 73.57,
+      "distance": 0.7672,
       "dimensions": 9,
       "fwi": 25.24,
       "cm": -10.6,
@@ -100,8 +100,8 @@
     },
     {
       "date": "2026-07-08",
-      "similarity": 71.51,
-      "distance": 0.8382,
+      "similarity": 72.9,
+      "distance": 0.7903,
       "dimensions": 9,
       "fwi": 30.42,
       "cm": 34.5,
@@ -115,8 +115,8 @@
     },
     {
       "date": "2024-09-08",
-      "similarity": 69.54,
-      "distance": 0.9083,
+      "similarity": 69.42,
+      "distance": 0.9125,
       "dimensions": 9,
       "fwi": 18.37,
       "cm": 27.28,
@@ -129,9 +129,24 @@
       "max_drawdown_90d_pct": -8.4
     },
     {
+      "date": "2026-04-19",
+      "similarity": 67.39,
+      "distance": 0.9868,
+      "dimensions": 9,
+      "fwi": 38.47,
+      "cm": 77.48,
+      "fri": 63.02,
+      "stage": "ACCUMULATION",
+      "btc_price": 73801.79,
+      "fwd_7d_pct": 6.58,
+      "fwd_30d_pct": 4.11,
+      "fwd_90d_pct": -12.15,
+      "max_drawdown_90d_pct": -28.69
+    },
+    {
       "date": "2024-07-07",
-      "similarity": 67.33,
-      "distance": 0.9889,
+      "similarity": 66.84,
+      "distance": 1.007,
       "dimensions": 7,
       "fwi": 20.21,
       "cm": -40.1,
@@ -142,21 +157,6 @@
       "fwd_30d_pct": 0.29,
       "fwd_90d_pct": 11.1,
       "max_drawdown_90d_pct": -20.93
-    },
-    {
-      "date": "2024-05-11",
-      "similarity": 65.79,
-      "distance": 1.0469,
-      "dimensions": 6,
-      "fwi": 26.23,
-      "cm": null,
-      "fri": 51.37,
-      "stage": "ACCUMULATION",
-      "btc_price": 60825.99,
-      "fwd_7d_pct": 10.01,
-      "fwd_30d_pct": 14.33,
-      "fwd_90d_pct": 0.02,
-      "max_drawdown_90d_pct": -24.39
     }
   ],
   "disclaimer": "历史相似状态仅供研究对照，不是未来预测，也不代表准确率。样本为重叠日频窗口且已按 45 天间隔去重，统计显著性有限。"
