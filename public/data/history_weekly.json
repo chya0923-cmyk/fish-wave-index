@@ -3686,18 +3686,18 @@
       "end": "2026-12-23",
       "bars": 3,
       "fwi_open": 18.14,
-      "fwi_close": 15.96,
-      "fwi_avg": 21.25,
-      "cm_avg": 73.87,
-      "fri_avg": 76.58,
-      "btc_close": 46890.2,
+      "fwi_close": 18.24,
+      "fwi_avg": 22.01,
+      "cm_avg": 76.55,
+      "fri_avg": 76.57,
+      "btc_close": 47244.35,
       "stage": "FROZEN",
       "factors": {
-        "trend": 5.11,
-        "breadth": 26.32,
-        "spot_flow": 28.63,
-        "leverage": 51.22,
-        "valuation": 6.49
+        "trend": 5.24,
+        "breadth": 27.05,
+        "spot_flow": 31.2,
+        "leverage": 51.29,
+        "valuation": 6.77
       },
       "formula_version": "FWI-1.0.0"
     }
