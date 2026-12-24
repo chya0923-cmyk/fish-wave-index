@@ -3683,21 +3683,21 @@
     {
       "period": "2026-W52",
       "start": "2026-12-21",
-      "end": "2026-12-23",
-      "bars": 3,
+      "end": "2026-12-24",
+      "bars": 4,
       "fwi_open": 18.14,
-      "fwi_close": 20.48,
-      "fwi_avg": 22.76,
-      "cm_avg": 78.55,
-      "fri_avg": 75.44,
-      "btc_close": 47069.79,
+      "fwi_close": 21.87,
+      "fwi_avg": 22.63,
+      "cm_avg": 80.01,
+      "fri_avg": 77.03,
+      "btc_close": 47189.36,
       "stage": "ACCUMULATION",
       "factors": {
-        "trend": 5.2,
-        "breadth": 27.2,
-        "spot_flow": 35.29,
-        "leverage": 50.83,
-        "valuation": 6.66
+        "trend": 5.73,
+        "breadth": 27.47,
+        "spot_flow": 32.14,
+        "leverage": 52.49,
+        "valuation": 7.01
       },
       "formula_version": "FWI-1.0.0"
     }
