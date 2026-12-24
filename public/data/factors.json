@@ -12,29 +12,29 @@
   "factors": {
     "trend": {
       "name": "趋势结构",
-      "score": 8.43,
-      "change_7d": 5.81,
-      "contribution": 2.107,
+      "score": 8.5,
+      "change_7d": 5.88,
+      "contribution": 2.125,
       "weight": 0.25,
       "coverage": 1.0,
       "sub_indicators": {
         "T1": {
-          "raw_latest": -0.0953,
+          "raw_latest": -0.0944,
           "score_latest": 5.0412,
           "weight": 0.35
         },
         "T2": {
-          "raw_latest": -0.1716,
-          "score_latest": 8.31,
+          "raw_latest": -0.1698,
+          "score_latest": 8.5901,
           "weight": 0.25
         },
         "T3": {
-          "raw_latest": -0.0642,
+          "raw_latest": -0.064,
           "score_latest": 26.5432,
           "weight": 0.15
         },
         "T4": {
-          "raw_latest": -0.288,
+          "raw_latest": -0.2864,
           "score_latest": 2.4248,
           "weight": 0.25
         }
@@ -50,9 +50,9 @@
     },
     "breadth": {
       "name": "市场广度",
-      "score": 27.76,
-      "change_7d": 4.83,
-      "contribution": 5.552,
+      "score": 28.76,
+      "change_7d": 5.83,
+      "contribution": 5.753,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -67,12 +67,12 @@
           "weight": 0.3
         },
         "B3": {
-          "raw_latest": 0.1875,
-          "score_latest": 32.0548,
+          "raw_latest": 0.25,
+          "score_latest": 37.0776,
           "weight": 0.2
         },
         "B4": {
-          "raw_latest": 0.1207,
+          "raw_latest": 0.1223,
           "score_latest": 87.0761,
           "weight": 0.15
         }
@@ -87,29 +87,29 @@
     },
     "spot_flow": {
       "name": "现货资金",
-      "score": 45.39,
-      "change_7d": -21.94,
-      "contribution": 9.078,
+      "score": 42.99,
+      "change_7d": -24.34,
+      "contribution": 8.598,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
         "S1": {
-          "raw_latest": 0.0506,
-          "score_latest": 89.4064,
+          "raw_latest": 0.0437,
+          "score_latest": 87.3059,
           "weight": 0.35
         },
         "S2": {
-          "raw_latest": 0.0096,
-          "score_latest": 68.2192,
+          "raw_latest": 0.0001,
+          "score_latest": 59.9087,
           "weight": 0.2
         },
         "S3": {
-          "raw_latest": -0.7721,
+          "raw_latest": -0.7531,
           "score_latest": 1.0046,
           "weight": 0.2
         },
         "S4": {
-          "raw_latest": -0.7516,
+          "raw_latest": -0.7209,
           "score_latest": 1.0046,
           "weight": 0.25
         }
@@ -128,9 +128,9 @@
     },
     "leverage": {
       "name": "杠杆风险",
-      "score": 55.14,
-      "change_7d": 14.58,
-      "contribution": 8.272,
+      "score": 55.12,
+      "change_7d": 14.56,
+      "contribution": 8.269,
       "weight": 0.15,
       "coverage": 1.0,
       "sub_indicators": {
@@ -150,8 +150,8 @@
           "weight": 0.2
         },
         "L3": {
-          "raw_latest": 4.4184,
-          "score_latest": 64.4466,
+          "raw_latest": 4.4003,
+          "score_latest": 64.3487,
           "weight": 0.2
         }
       },
@@ -169,9 +169,9 @@
     },
     "valuation": {
       "name": "情绪估值",
-      "score": 8.9,
-      "change_7d": 5.5,
-      "contribution": 1.779,
+      "score": 8.92,
+      "change_7d": 5.53,
+      "contribution": 1.784,
       "weight": 0.2,
       "coverage": 1.0,
       "sub_indicators": {
@@ -181,17 +181,17 @@
           "weight": 0.25
         },
         "V3": {
-          "raw_latest": -0.2976,
-          "score_latest": 4.7325,
+          "raw_latest": -0.296,
+          "score_latest": 4.8354,
           "weight": 0.25
         },
         "V2": {
-          "raw_latest": -0.3884,
+          "raw_latest": -0.3871,
           "score_latest": 16.3934,
           "weight": 0.25
         },
         "V4": {
-          "raw_latest": -0.5447,
+          "raw_latest": -0.5442,
           "score_latest": 1.455,
           "weight": 0.25
         }
