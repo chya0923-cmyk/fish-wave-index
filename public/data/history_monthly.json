@@ -855,10 +855,10 @@
       "fwi_avg": 23.4,
       "cm_avg": 16.63,
       "fri_avg": 70.46,
-      "btc_close": 49736.24,
+      "btc_close": 49734.24,
       "stage": "ACCUMULATION",
       "factors": {
-        "trend": 4.1,
+        "trend": 4.09,
         "breadth": 23.77,
         "spot_flow": 49.31,
         "leverage": 44.73,

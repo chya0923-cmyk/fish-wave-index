@@ -5,9 +5,9 @@
   "current_state": {
     "fwi": 28.17,
     "cm": 94.42,
-    "fri": 79.23,
+    "fri": 79.22,
     "stage": "ACCUMULATION",
-    "btc_price": 49736.24,
+    "btc_price": 49734.24,
     "available_dimensions": 9
   },
   "method": "过去信息标准化的加权欧氏距离 → 相似度 = 100·exp(−d/2.5)",
@@ -55,8 +55,8 @@
     },
     {
       "date": "2025-12-30",
-      "similarity": 82.6,
-      "distance": 0.478,
+      "similarity": 82.61,
+      "distance": 0.4777,
       "dimensions": 9,
       "fwi": 28.89,
       "cm": 82.32,
@@ -70,8 +70,8 @@
     },
     {
       "date": "2025-04-15",
-      "similarity": 76.03,
-      "distance": 0.685,
+      "similarity": 76.04,
+      "distance": 0.6848,
       "dimensions": 9,
       "fwi": 26.14,
       "cm": 88.57,
@@ -101,7 +101,7 @@
     {
       "date": "2026-07-17",
       "similarity": 74.32,
-      "distance": 0.7418,
+      "distance": 0.7419,
       "dimensions": 9,
       "fwi": 39.02,
       "cm": 73.57,
@@ -116,7 +116,7 @@
     {
       "date": "2024-04-03",
       "similarity": 67.24,
-      "distance": 0.9922,
+      "distance": 0.9923,
       "dimensions": 6,
       "fwi": 53.25,
       "cm": null,
@@ -131,7 +131,7 @@
     {
       "date": "2024-10-03",
       "similarity": 66.71,
-      "distance": 1.012,
+      "distance": 1.0119,
       "dimensions": 9,
       "fwi": 38.39,
       "cm": 79.21,
@@ -146,7 +146,7 @@
     {
       "date": "2024-06-19",
       "similarity": 65.95,
-      "distance": 1.0408,
+      "distance": 1.0406,
       "dimensions": 7,
       "fwi": 41.77,
       "cm": -12.0,

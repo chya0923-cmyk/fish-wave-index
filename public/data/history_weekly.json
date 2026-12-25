@@ -3690,12 +3690,12 @@
       "fwi_avg": 25.87,
       "cm_avg": 85.32,
       "fri_avg": 76.32,
-      "btc_close": 49736.24,
+      "btc_close": 49734.24,
       "stage": "ACCUMULATION",
       "factors": {
         "trend": 7.38,
         "breadth": 27.0,
-        "spot_flow": 46.05,
+        "spot_flow": 46.06,
         "leverage": 52.35,
         "valuation": 7.81
       },
