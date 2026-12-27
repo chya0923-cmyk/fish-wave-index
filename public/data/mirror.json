@@ -3,11 +3,11 @@
   "model_version": "FWI-2.0.0",
   "as_of": "2026-12-27",
   "current_state": {
-    "fwi": 24.48,
-    "cm": 89.29,
-    "fri": 81.13,
+    "fwi": 24.95,
+    "cm": 89.96,
+    "fri": 81.08,
     "stage": "ACCUMULATION",
-    "btc_price": 49277.49,
+    "btc_price": 49359.35,
     "available_dimensions": 9
   },
   "method": "过去信息标准化的加权欧氏距离 → 相似度 = 100·exp(−d/2.5)",
@@ -40,8 +40,8 @@
   "matches": [
     {
       "date": "2026-03-29",
-      "similarity": 85.26,
-      "distance": 0.3986,
+      "similarity": 85.25,
+      "distance": 0.399,
       "dimensions": 9,
       "fwi": 26.37,
       "cm": 31.66,
@@ -55,8 +55,8 @@
     },
     {
       "date": "2025-12-28",
-      "similarity": 80.16,
-      "distance": 0.553,
+      "similarity": 80.39,
+      "distance": 0.5456,
       "dimensions": 9,
       "fwi": 25.36,
       "cm": 78.06,
@@ -70,8 +70,8 @@
     },
     {
       "date": "2025-04-17",
-      "similarity": 75.24,
-      "distance": 0.7112,
+      "similarity": 75.2,
+      "distance": 0.7125,
       "dimensions": 9,
       "fwi": 25.87,
       "cm": 86.34,
@@ -85,8 +85,8 @@
     },
     {
       "date": "2026-07-08",
-      "similarity": 74.01,
-      "distance": 0.7526,
+      "similarity": 74.07,
+      "distance": 0.7505,
       "dimensions": 9,
       "fwi": 30.42,
       "cm": 34.5,
@@ -100,8 +100,8 @@
     },
     {
       "date": "2025-11-08",
-      "similarity": 71.46,
-      "distance": 0.8402,
+      "similarity": 71.41,
+      "distance": 0.8417,
       "dimensions": 9,
       "fwi": 25.24,
       "cm": -10.6,
@@ -115,8 +115,8 @@
     },
     {
       "date": "2024-04-04",
-      "similarity": 67.1,
-      "distance": 0.9975,
+      "similarity": 67.15,
+      "distance": 0.9957,
       "dimensions": 6,
       "fwi": 51.48,
       "cm": null,
@@ -130,8 +130,8 @@
     },
     {
       "date": "2024-09-08",
-      "similarity": 66.05,
-      "distance": 1.037,
+      "similarity": 65.85,
+      "distance": 1.0444,
       "dimensions": 9,
       "fwi": 18.37,
       "cm": 27.28,
@@ -145,8 +145,8 @@
     },
     {
       "date": "2024-06-16",
-      "similarity": 64.6,
-      "distance": 1.0922,
+      "similarity": 64.8,
+      "distance": 1.0847,
       "dimensions": 7,
       "fwi": 41.08,
       "cm": 35.05,

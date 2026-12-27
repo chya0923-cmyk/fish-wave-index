@@ -4,219 +4,219 @@
     "symbol": "BTC",
     "name": "Bitcoin",
     "rank": 1,
-    "price": 49271.4789317883,
-    "market_cap": 991558507171.0,
-    "volume_24h": 5857287497.472578,
+    "price": 49305.02604024582,
+    "market_cap": 992233622299.0,
+    "volume_24h": 5792584345.575069,
     "change_30d": -17.510000228881836,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "eth-ethereum",
     "symbol": "ETH",
     "name": "Ethereum",
     "rank": 2,
-    "price": 1578.1480166942542,
-    "market_cap": 193062868608.0,
-    "volume_24h": 2227010642.490239,
+    "price": 1581.1862940708988,
+    "market_cap": 193434556523.0,
+    "volume_24h": 2200229073.7955146,
     "change_30d": -4.679999828338623,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "bnb-binance-coin",
     "symbol": "BNB",
     "name": "BNB",
     "rank": 5,
-    "price": 467.9632464181182,
-    "market_cap": 61540831056.0,
-    "volume_24h": 144295936.14790556,
+    "price": 469.13875774971723,
+    "market_cap": 61695420000.0,
+    "volume_24h": 140996103.47660178,
     "change_30d": -15.170000076293945,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "xrp-xrp",
     "symbol": "XRP",
     "name": "XRP",
     "rank": 6,
-    "price": 0.8022851099951511,
-    "market_cap": 51142959823.0,
-    "volume_24h": 451976140.9358362,
+    "price": 0.8029218738174286,
+    "market_cap": 51183551361.0,
+    "volume_24h": 451463899.3137838,
     "change_30d": -15.140000343322754,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "sol-solana",
     "symbol": "SOL",
     "name": "Solana",
     "rank": 7,
-    "price": 59.953718045850856,
-    "market_cap": 35767329043.0,
-    "volume_24h": 564648352.4917935,
+    "price": 60.06702144155316,
+    "market_cap": 35834923848.0,
+    "volume_24h": 574014845.5356773,
     "change_30d": -15.779999732971191,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "trx-tron",
     "symbol": "TRX",
     "name": "TRON",
     "rank": 8,
-    "price": 0.2865079850539726,
-    "market_cap": 27248428266.0,
-    "volume_24h": 109215776.87522024,
+    "price": 0.2864940140857087,
+    "market_cap": 27247099553.0,
+    "volume_24h": 108700743.90743868,
     "change_30d": -4.260000228881836,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "hype-hyperliquid",
     "symbol": "HYPE",
     "name": "Hyperliquid",
     "rank": 9,
-    "price": 68.9132368268127,
-    "market_cap": 16196052250.0,
-    "volume_24h": 74995909.22225021,
+    "price": 68.98620720962238,
+    "market_cap": 16213201816.0,
+    "volume_24h": 76604833.40667468,
     "change_30d": 9.369999885559082,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "zec-zcash",
     "symbol": "ZEC",
     "name": "Zcash",
     "rank": 11,
-    "price": 806.736318732056,
-    "market_cap": 13807108159.0,
-    "volume_24h": 274151567.1317138,
+    "price": 808.4886233746181,
+    "market_cap": 13837098453.0,
+    "volume_24h": 276338127.5753397,
     "change_30d": 9.3100004196167,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "leo-leo-token",
     "symbol": "LEO",
     "name": "LEO Token",
     "rank": 12,
-    "price": 8.89889142754971,
-    "market_cap": 8185715153.0,
-    "volume_24h": 233175.82318032873,
+    "price": 8.899085679703132,
+    "market_cap": 8185893838.0,
+    "volume_24h": 233235.44607817044,
     "change_30d": -2.0999999046325684,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "doge-dogecoin",
     "symbol": "DOGE",
     "name": "Dogecoin",
     "rank": 13,
-    "price": 0.048557418937594694,
-    "market_cap": 7638209358.0,
-    "volume_24h": 170380023.67653975,
+    "price": 0.04861169224248716,
+    "market_cap": 7646746691.0,
+    "volume_24h": 168764080.1470287,
     "change_30d": -14.720000267028809,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "xmr-monero",
     "symbol": "XMR",
     "name": "Monero",
     "rank": 15,
-    "price": 390.5521763505715,
-    "market_cap": 7361330897.0,
-    "volume_24h": 43045097.4036468,
+    "price": 388.4372816156052,
+    "market_cap": 7321468259.0,
+    "volume_24h": 42928699.56759639,
     "change_30d": -6.300000190734863,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "link-chainlink",
     "symbol": "LINK",
     "name": "Chainlink",
     "rank": 18,
-    "price": 7.789435574445018,
-    "market_cap": 6060959586.0,
-    "volume_24h": 63957361.76096703,
+    "price": 7.79668461610272,
+    "market_cap": 6066600065.0,
+    "volume_24h": 63832143.66134107,
     "change_30d": -15.010000228881836,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "wbt-whitebit",
     "symbol": "WBT",
     "name": "WhiteBIT Coin",
     "rank": 19,
-    "price": 50.3359641548497,
-    "market_cap": 5963464459.0,
-    "volume_24h": 47252621.05089765,
+    "price": 50.390463121571685,
+    "market_cap": 5969921128.0,
+    "volume_24h": 47344055.01275249,
     "change_30d": -16.31999969482422,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "ada-cardano",
     "symbol": "ADA",
     "name": "Cardano",
     "rank": 22,
-    "price": 0.12666694617800914,
-    "market_cap": 4948499809.0,
-    "volume_24h": 105802692.98414257,
+    "price": 0.12720217869386283,
+    "market_cap": 4969409747.0,
+    "volume_24h": 108383116.66861969,
     "change_30d": -13.289999961853027,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "xlm-stellar",
     "symbol": "XLM",
     "name": "Stellar",
     "rank": 25,
-    "price": 0.11514101776691792,
-    "market_cap": 4119705354.0,
-    "volume_24h": 47720334.84652876,
+    "price": 0.11541872074695807,
+    "market_cap": 4129641469.0,
+    "volume_24h": 48026470.09744721,
     "change_30d": -7.420000076293945,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "bch-bitcoin-cash",
     "symbol": "BCH",
     "name": "Bitcoin Cash",
     "rank": 26,
-    "price": 186.08575786314918,
-    "market_cap": 3747028030.0,
-    "volume_24h": 40095216.73921141,
+    "price": 186.150196906797,
+    "market_cap": 3748325577.0,
+    "volume_24h": 40119520.94958298,
     "change_30d": -10.119999885559082,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "cc-canton-network",
     "symbol": "CC",
     "name": "Canton Network",
     "rank": 27,
-    "price": 0.09057909488435262,
-    "market_cap": 3648554302.0,
-    "volume_24h": 4129137.4131271653,
+    "price": 0.09066947802856122,
+    "market_cap": 3652194963.0,
+    "volume_24h": 4088144.266318016,
     "change_30d": 21.149999618530273,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "susds-susds",
     "symbol": "SUSDS",
     "name": "sUSDS",
     "rank": 30,
-    "price": 1.1206217072388414,
-    "market_cap": 3364927675.0,
-    "volume_24h": 41557.58424330056,
+    "price": 1.120496000787451,
+    "market_cap": 3364550212.0,
+    "volume_24h": 41557.23162941225,
     "change_30d": 0.20000000298023224,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "ltc-litecoin",
     "symbol": "LTC",
     "name": "Litecoin",
     "rank": 31,
-    "price": 41.86196370120693,
-    "market_cap": 3264254394.0,
-    "volume_24h": 95486912.75875905,
+    "price": 41.93836159829234,
+    "market_cap": 3270211643.0,
+    "volume_24h": 90988913.53439197,
     "change_30d": -5.349999904632568,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   },
   {
     "id": "near-near-protocol",
     "symbol": "NEAR",
     "name": "Near Protocol",
     "rank": 33,
-    "price": 2.2325769408311333,
-    "market_cap": 2936500299.0,
-    "volume_24h": 85715242.31966616,
+    "price": 2.2389409880855404,
+    "market_cap": 2944870907.0,
+    "volume_24h": 85889028.30267909,
     "change_30d": -26.079999923706055,
-    "last_updated": "2026-12-27T06:27:05Z"
+    "last_updated": "2026-12-27T06:58:05Z"
   }
 ]
