@@ -3,11 +3,11 @@
   "model_version": "FWI-2.0.0",
   "as_of": "2026-12-27",
   "current_state": {
-    "fwi": 23.7,
-    "cm": 88.29,
-    "fri": 78.1,
+    "fwi": 22.89,
+    "cm": 87.19,
+    "fri": 77.91,
     "stage": "ACCUMULATION",
-    "btc_price": 49213.57,
+    "btc_price": 49201.35,
     "available_dimensions": 9
   },
   "method": "过去信息标准化的加权欧氏距离 → 相似度 = 100·exp(−d/2.5)",
@@ -40,8 +40,8 @@
   "matches": [
     {
       "date": "2026-03-29",
-      "similarity": 85.79,
-      "distance": 0.3832,
+      "similarity": 85.64,
+      "distance": 0.3874,
       "dimensions": 9,
       "fwi": 26.37,
       "cm": 31.66,
@@ -55,8 +55,8 @@
     },
     {
       "date": "2025-12-28",
-      "similarity": 83.03,
-      "distance": 0.4649,
+      "similarity": 82.23,
+      "distance": 0.4892,
       "dimensions": 9,
       "fwi": 25.36,
       "cm": 78.06,
@@ -70,8 +70,8 @@
     },
     {
       "date": "2025-04-17",
-      "similarity": 78.03,
-      "distance": 0.6201,
+      "similarity": 78.23,
+      "distance": 0.6137,
       "dimensions": 9,
       "fwi": 25.87,
       "cm": 86.34,
@@ -85,8 +85,8 @@
     },
     {
       "date": "2026-07-08",
-      "similarity": 74.75,
-      "distance": 0.7275,
+      "similarity": 74.77,
+      "distance": 0.727,
       "dimensions": 9,
       "fwi": 30.42,
       "cm": 34.5,
@@ -100,8 +100,8 @@
     },
     {
       "date": "2025-11-08",
-      "similarity": 72.53,
-      "distance": 0.8028,
+      "similarity": 72.5,
+      "distance": 0.804,
       "dimensions": 9,
       "fwi": 25.24,
       "cm": -10.6,
@@ -115,8 +115,8 @@
     },
     {
       "date": "2024-04-04",
-      "similarity": 68.51,
-      "distance": 0.9453,
+      "similarity": 68.66,
+      "distance": 0.9398,
       "dimensions": 6,
       "fwi": 51.48,
       "cm": null,
@@ -130,8 +130,8 @@
     },
     {
       "date": "2024-09-08",
-      "similarity": 68.18,
-      "distance": 0.9575,
+      "similarity": 68.62,
+      "distance": 0.9413,
       "dimensions": 9,
       "fwi": 18.37,
       "cm": 27.28,
