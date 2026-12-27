@@ -8,66 +8,66 @@
       "days": 1,
       "from": "2026-12-26",
       "to": "2026-12-27",
-      "fwi_prev": 20.21,
-      "fwi_now": 32.67,
-      "published_delta": 12.46,
-      "computed_delta": 12.458,
-      "residual": 0.002,
+      "fwi_prev": 19.68,
+      "fwi_now": 28.29,
+      "published_delta": 8.61,
+      "computed_delta": 8.606,
+      "residual": 0.004,
       "factors": [
         {
           "key": "trend",
           "name": "趋势结构",
           "score_prev": 9.99,
-          "score_now": 9.74,
+          "score_now": 10.04,
           "eff_weight_prev": 0.25,
           "eff_weight_now": 0.25,
           "contribution_prev": 2.498,
-          "contribution_now": 2.436,
-          "score_effect": -0.062,
+          "contribution_now": 2.511,
+          "score_effect": 0.013,
           "weight_effect": 0.0,
-          "total": -0.062,
+          "total": 0.013,
           "available": true
         },
         {
           "key": "breadth",
           "name": "市场广度",
           "score_prev": 27.25,
-          "score_now": 24.81,
+          "score_now": 24.79,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 5.449,
-          "contribution_now": 4.961,
-          "score_effect": -0.488,
+          "contribution_now": 4.958,
+          "score_effect": -0.491,
           "weight_effect": 0.0,
-          "total": -0.488,
+          "total": -0.491,
           "available": true
         },
         {
           "key": "spot_flow",
           "name": "现货资金",
           "score_prev": 13.73,
-          "score_now": 54.9,
+          "score_now": 54.83,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 2.746,
-          "contribution_now": 10.98,
-          "score_effect": 8.234,
+          "contribution_now": 10.965,
+          "score_effect": 8.219,
           "weight_effect": 0.0,
-          "total": 8.234,
+          "total": 8.219,
           "available": true
         },
         {
           "key": "leverage",
           "name": "杠杆风险",
-          "score_prev": 50.27,
-          "score_now": 81.64,
+          "score_prev": 46.75,
+          "score_now": 52.06,
           "eff_weight_prev": 0.15,
           "eff_weight_now": 0.15,
-          "contribution_prev": 7.54,
-          "contribution_now": 12.246,
-          "score_effect": 4.706,
+          "contribution_prev": 7.012,
+          "contribution_now": 7.809,
+          "score_effect": 0.797,
           "weight_effect": 0.0,
-          "total": 4.706,
+          "total": 0.797,
           "available": true
         },
         {
@@ -88,27 +88,27 @@
       "waterfall": [
         {
           "name": "起始 2026-12-26",
-          "value": 20.21,
+          "value": 19.68,
           "type": "base"
         },
         {
           "name": "趋势结构",
-          "value": -0.062,
+          "value": 0.013,
           "type": "delta"
         },
         {
           "name": "市场广度",
-          "value": -0.488,
+          "value": -0.491,
           "type": "delta"
         },
         {
           "name": "现货资金",
-          "value": 8.234,
+          "value": 8.219,
           "type": "delta"
         },
         {
           "name": "杠杆风险",
-          "value": 4.706,
+          "value": 0.797,
           "type": "delta"
         },
         {
@@ -118,7 +118,7 @@
         },
         {
           "name": "结束 2026-12-27",
-          "value": 32.67,
+          "value": 28.29,
           "type": "total"
         }
       ]
@@ -128,65 +128,65 @@
       "from": "2026-12-20",
       "to": "2026-12-27",
       "fwi_prev": 23.1,
-      "fwi_now": 32.67,
-      "published_delta": 9.57,
-      "computed_delta": 9.568,
+      "fwi_now": 28.29,
+      "published_delta": 5.19,
+      "computed_delta": 5.188,
       "residual": 0.002,
       "factors": [
         {
           "key": "trend",
           "name": "趋势结构",
           "score_prev": 5.22,
-          "score_now": 9.74,
+          "score_now": 10.04,
           "eff_weight_prev": 0.25,
           "eff_weight_now": 0.25,
           "contribution_prev": 1.304,
-          "contribution_now": 2.436,
-          "score_effect": 1.132,
+          "contribution_now": 2.511,
+          "score_effect": 1.207,
           "weight_effect": 0.0,
-          "total": 1.132,
+          "total": 1.207,
           "available": true
         },
         {
           "key": "breadth",
           "name": "市场广度",
           "score_prev": 27.69,
-          "score_now": 24.81,
+          "score_now": 24.79,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 5.537,
-          "contribution_now": 4.961,
-          "score_effect": -0.576,
+          "contribution_now": 4.958,
+          "score_effect": -0.579,
           "weight_effect": 0.0,
-          "total": -0.576,
+          "total": -0.579,
           "available": true
         },
         {
           "key": "spot_flow",
           "name": "现货资金",
           "score_prev": 32.88,
-          "score_now": 54.9,
+          "score_now": 54.83,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 6.576,
-          "contribution_now": 10.98,
-          "score_effect": 4.404,
+          "contribution_now": 10.965,
+          "score_effect": 4.389,
           "weight_effect": 0.0,
-          "total": 4.404,
+          "total": 4.389,
           "available": true
         },
         {
           "key": "leverage",
           "name": "杠杆风险",
           "score_prev": 56.62,
-          "score_now": 81.64,
+          "score_now": 52.06,
           "eff_weight_prev": 0.15,
           "eff_weight_now": 0.15,
           "contribution_prev": 8.493,
-          "contribution_now": 12.246,
-          "score_effect": 3.753,
+          "contribution_now": 7.809,
+          "score_effect": -0.684,
           "weight_effect": 0.0,
-          "total": 3.753,
+          "total": -0.684,
           "available": true
         },
         {
@@ -212,22 +212,22 @@
         },
         {
           "name": "趋势结构",
-          "value": 1.132,
+          "value": 1.207,
           "type": "delta"
         },
         {
           "name": "市场广度",
-          "value": -0.576,
+          "value": -0.579,
           "type": "delta"
         },
         {
           "name": "现货资金",
-          "value": 4.404,
+          "value": 4.389,
           "type": "delta"
         },
         {
           "name": "杠杆风险",
-          "value": 3.753,
+          "value": -0.684,
           "type": "delta"
         },
         {
@@ -237,7 +237,7 @@
         },
         {
           "name": "结束 2026-12-27",
-          "value": 32.67,
+          "value": 28.29,
           "type": "total"
         }
       ]
@@ -247,65 +247,65 @@
       "from": "2026-11-29",
       "to": "2026-12-27",
       "fwi_prev": 27.42,
-      "fwi_now": 32.67,
-      "published_delta": 5.25,
-      "computed_delta": 5.253,
-      "residual": -0.003,
+      "fwi_now": 28.29,
+      "published_delta": 0.87,
+      "computed_delta": 0.874,
+      "residual": -0.004,
       "factors": [
         {
           "key": "trend",
           "name": "趋势结构",
           "score_prev": 7.76,
-          "score_now": 9.74,
+          "score_now": 10.04,
           "eff_weight_prev": 0.25,
           "eff_weight_now": 0.25,
           "contribution_prev": 1.94,
-          "contribution_now": 2.436,
-          "score_effect": 0.496,
+          "contribution_now": 2.511,
+          "score_effect": 0.571,
           "weight_effect": 0.0,
-          "total": 0.496,
+          "total": 0.571,
           "available": true
         },
         {
           "key": "breadth",
           "name": "市场广度",
           "score_prev": 17.64,
-          "score_now": 24.81,
+          "score_now": 24.79,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 3.529,
-          "contribution_now": 4.961,
-          "score_effect": 1.432,
+          "contribution_now": 4.958,
+          "score_effect": 1.429,
           "weight_effect": 0.0,
-          "total": 1.432,
+          "total": 1.429,
           "available": true
         },
         {
           "key": "spot_flow",
           "name": "现货资金",
           "score_prev": 48.88,
-          "score_now": 54.9,
+          "score_now": 54.83,
           "eff_weight_prev": 0.2,
           "eff_weight_now": 0.2,
           "contribution_prev": 9.777,
-          "contribution_now": 10.98,
-          "score_effect": 1.203,
+          "contribution_now": 10.965,
+          "score_effect": 1.189,
           "weight_effect": 0.0,
-          "total": 1.203,
+          "total": 1.189,
           "available": true
         },
         {
           "key": "leverage",
           "name": "杠杆风险",
           "score_prev": 63.65,
-          "score_now": 81.64,
+          "score_now": 52.06,
           "eff_weight_prev": 0.15,
           "eff_weight_now": 0.15,
           "contribution_prev": 9.548,
-          "contribution_now": 12.246,
-          "score_effect": 2.698,
+          "contribution_now": 7.809,
+          "score_effect": -1.739,
           "weight_effect": 0.0,
-          "total": 2.698,
+          "total": -1.739,
           "available": true
         },
         {
@@ -331,22 +331,22 @@
         },
         {
           "name": "趋势结构",
-          "value": 0.496,
+          "value": 0.571,
           "type": "delta"
         },
         {
           "name": "市场广度",
-          "value": 1.432,
+          "value": 1.429,
           "type": "delta"
         },
         {
           "name": "现货资金",
-          "value": 1.203,
+          "value": 1.189,
           "type": "delta"
         },
         {
           "name": "杠杆风险",
-          "value": 2.698,
+          "value": -1.739,
           "type": "delta"
         },
         {
@@ -356,7 +356,7 @@
         },
         {
           "name": "结束 2026-12-27",
-          "value": 32.67,
+          "value": 28.29,
           "type": "total"
         }
       ]
@@ -1427,33 +1427,33 @@
     },
     {
       "date": "2026-12-26",
-      "fwi": 20.21,
+      "fwi": 19.68,
       "trend": -0.653,
       "breadth": 0.026,
       "spot_flow": -8.093,
-      "leverage": -1.048,
+      "leverage": -1.576,
       "valuation": -0.023
     },
     {
       "date": "2026-12-27",
-      "fwi": 32.67,
-      "trend": -0.062,
-      "breadth": -0.488,
-      "spot_flow": 8.234,
-      "leverage": 4.706,
+      "fwi": 28.29,
+      "trend": 0.013,
+      "breadth": -0.491,
+      "spot_flow": 8.219,
+      "leverage": 0.797,
       "valuation": 0.068
     }
   ],
   "headline": {
     "strongest": {
       "name": "现货资金",
-      "value": 8.234
+      "value": 8.219
     },
     "weakest": {
       "name": "市场广度",
-      "value": -0.488
+      "value": -0.491
     },
-    "residual": 0.002
+    "residual": 0.004
   },
   "notes": [
     "贡献 = 有效权重 × 因子分数，来自 Python 计算的真实序列，不是主观描述。",
