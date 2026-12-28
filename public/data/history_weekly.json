@@ -3706,19 +3706,19 @@
       "start": "2026-12-28",
       "end": "2026-12-28",
       "bars": 1,
-      "fwi_open": 16.67,
-      "fwi_close": 16.67,
-      "fwi_avg": 16.67,
-      "cm_avg": 61.61,
-      "fri_avg": 79.4,
-      "btc_close": 47862.97,
+      "fwi_open": 17.8,
+      "fwi_close": 17.8,
+      "fwi_avg": 17.8,
+      "cm_avg": 65.96,
+      "fri_avg": 80.41,
+      "btc_close": 48198.8,
       "stage": "FROZEN",
       "factors": {
-        "trend": 7.86,
-        "breadth": 24.76,
-        "spot_flow": 1.29,
-        "leverage": 52.05,
-        "valuation": 8.46
+        "trend": 8.16,
+        "breadth": 25.16,
+        "spot_flow": 3.92,
+        "leverage": 54.73,
+        "valuation": 8.69
       },
       "formula_version": "FWI-1.0.0"
     }
