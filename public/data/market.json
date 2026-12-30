@@ -1,28 +1,28 @@
 {
   "model_version": "FWI-2.0.0",
-  "collected_at": "2026-12-29T22:40:37Z",
+  "collected_at": "2026-12-30T02:13:00Z",
   "btc": {
-    "price": 48053.21,
-    "change_24h_pct": -1.309,
+    "price": 48189.98,
+    "change_24h_pct": -1.13,
     "high_24h": 49299.99,
     "low_24h": 47735.6,
-    "volume_24h_quote": 959838201.2601,
+    "volume_24h_quote": 840965246.6907,
     "source": "Binance"
   },
   "eth": {
-    "price": 1536.1,
-    "change_24h_pct": -1.435,
+    "price": 1541.08,
+    "change_24h_pct": -1.679,
     "high_24h": 1587.85,
     "low_24h": 1524.3,
-    "volume_24h_quote": 384627178.3803,
+    "volume_24h_quote": 344088612.7275,
     "source": "Binance"
   },
   "global": {
-    "market_cap_usd": 1846316042053.0,
-    "volume_24h_usd": 51839040858.0,
-    "btc_dominance": 52.44,
-    "market_cap_change_24h": -0.76,
-    "last_updated": 1798583856,
+    "market_cap_usd": 1846632852106.0,
+    "volume_24h_usd": 49533683368.0,
+    "btc_dominance": 52.46,
+    "market_cap_change_24h": -0.89,
+    "last_updated": 1798596456,
     "source": "CoinPaprika",
     "stale": false
   },
@@ -36,15 +36,15 @@
     },
     {
       "source": "OKX",
-      "last_price": 48063.5,
+      "last_price": 48189.2,
       "funding_rate": 0.0001,
       "kline_bars": 30,
       "available": true
     },
     {
       "source": "Gate.io",
-      "last_price": 48058.8,
-      "change_24h_pct": -1.26,
+      "last_price": 48189.9,
+      "change_24h_pct": -1.08,
       "kline_bars": 30,
       "available": true
     }
