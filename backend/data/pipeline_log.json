@@ -1,10 +1,10 @@
 {
-  "started_at": "2026-12-30T23:59:57Z",
-  "finished_at": "2026-12-31T00:00:42Z",
+  "started_at": "2026-12-31T00:59:03Z",
+  "finished_at": "2026-12-31T00:59:40Z",
   "status": "success",
-  "fwi": 22.44,
+  "fwi": 29.14,
   "as_of": "2026-12-31T00:00:00+00:00",
-  "model_status": "DATA INSUFFICIENT",
+  "model_status": "NORMAL",
   "backtest_status": "OK",
   "history_rows": 1234,
   "validation": {
@@ -30,8 +30,8 @@
     ],
     "history_rows": 1234,
     "as_of": "2026-12-31T00:00:00+00:00",
-    "model_status": "DATA INSUFFICIENT",
-    "data_coverage": 0.4175,
+    "model_status": "NORMAL",
+    "data_coverage": 1.0,
     "quality_checks": "7/7"
   }
 }
