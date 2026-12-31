@@ -1,12 +1,12 @@
 {
-  "started_at": "2026-12-30T21:36:14Z",
-  "finished_at": "2026-12-30T21:36:54Z",
+  "started_at": "2026-12-30T23:59:57Z",
+  "finished_at": "2026-12-31T00:00:42Z",
   "status": "success",
-  "fwi": 26.98,
-  "as_of": "2026-12-30T00:00:00+00:00",
-  "model_status": "NORMAL",
+  "fwi": 22.44,
+  "as_of": "2026-12-31T00:00:00+00:00",
+  "model_status": "DATA INSUFFICIENT",
   "backtest_status": "OK",
-  "history_rows": 1233,
+  "history_rows": 1234,
   "validation": {
     "valid": true,
     "errors": [],
@@ -28,10 +28,10 @@
       "methodology.json",
       "history_segments/index.json"
     ],
-    "history_rows": 1233,
-    "as_of": "2026-12-30T00:00:00+00:00",
-    "model_status": "NORMAL",
-    "data_coverage": 1.0,
+    "history_rows": 1234,
+    "as_of": "2026-12-31T00:00:00+00:00",
+    "model_status": "DATA INSUFFICIENT",
+    "data_coverage": 0.4175,
     "quality_checks": "7/7"
   }
 }

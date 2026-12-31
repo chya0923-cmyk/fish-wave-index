@@ -1,0 +1,357 @@
+{
+  "model_version": "FWI-2.0.0",
+  "formula_version": "FWI-1.0.0",
+  "as_of": "2026-12-31T00:00:00+00:00",
+  "generated_at": "2026-12-31T00:00:41Z",
+  "brand": {
+    "slogan_cn": "人生发财靠康波，币圈发财靠鱼波。",
+    "slogan_en": "READ THE CYCLE. NOT JUST THE PRICE."
+  },
+  "fwi": {
+    "value": 22.44,
+    "status": "WARMING UP",
+    "change_24h": -7.75,
+    "change_7d": -9.94,
+    "stage": {
+      "code": "ACCUMULATION",
+      "cn": "蓄势期",
+      "en": "ACCUMULATION",
+      "range": [
+        20,
+        40
+      ]
+    },
+    "direction": {
+      "code": "UP",
+      "cn": "向上",
+      "en": "RISING",
+      "change_28d": -7.31
+    },
+    "coverage_ratio": 1.0,
+    "valid_factors": [
+      "trend",
+      "breadth",
+      "spot_flow",
+      "leverage",
+      "valuation"
+    ],
+    "warning": "周期阶段仅描述市场状态，不构成价格预测。Stage describes current regime; it is NOT a price forecast."
+  },
+  "cm": {
+    "value": 90.65,
+    "status": "OK"
+  },
+  "fri": {
+    "value": 1.07,
+    "status": "DATA INSUFFICIENT",
+    "weights": {
+      "L": 0.4,
+      "R": 0.25,
+      "D": 0.2,
+      "Q": 0.15
+    },
+    "notes": {
+      "L": "Leverage factor (OI + funding + futures/spot volume).",
+      "R": "30d annualised realised volatility vs trailing 1y percentile.",
+      "D": "Drawdown from 90d high, expressed as trailing 1y percentile.",
+      "Q": "PROXY: falling BTC spot volume vs 30d average. Not order-book depth."
+    }
+  },
+  "factors": {
+    "trend": {
+      "name": "趋势结构",
+      "score": 30.44,
+      "change_7d": 21.14,
+      "contribution": 7.61,
+      "weight": 0.25,
+      "coverage": 0.15,
+      "sub_indicators": {
+        "T1": {
+          "raw_latest": -0.0771,
+          "score_latest": 7.9755,
+          "weight": 0.35
+        },
+        "T2": {
+          "raw_latest": -0.1284,
+          "score_latest": 14.9489,
+          "weight": 0.25
+        },
+        "T3": {
+          "raw_latest": -0.0572,
+          "score_latest": 30.4392,
+          "weight": 0.15
+        },
+        "T4": {
+          "raw_latest": -0.2611,
+          "score_latest": 4.3394,
+          "weight": 0.25
+        }
+      },
+      "sources": [
+        "Binance",
+        "CoinPaprika"
+      ],
+      "proxy_notes": {
+        "T4": "Uses BTC market-cap history as total-market trend proxy when global history unavailable."
+      },
+      "status": "OK"
+    },
+    "breadth": {
+      "name": "市场广度",
+      "score": 21.22,
+      "change_7d": -7.41,
+      "contribution": 4.244,
+      "weight": 0.2,
+      "coverage": 0.85,
+      "sub_indicators": {
+        "B1": {
+          "raw_latest": 0.0714,
+          "score_latest": 20.6393,
+          "weight": 0.35
+        },
+        "B2": {
+          "raw_latest": 0.0714,
+          "score_latest": 22.1005,
+          "weight": 0.3
+        },
+        "B3": {
+          "raw_latest": 0.0714,
+          "score_latest": 20.9132,
+          "weight": 0.2
+        },
+        "B4": {
+          "raw_latest": 0.0498,
+          "score_latest": 72.6027,
+          "weight": 0.15
+        }
+      },
+      "sources": [
+        "CoinPaprika"
+      ],
+      "proxy_notes": {
+        "B4": "TOP-N equal-weight relative return vs BTC (TOTAL3 proxy)."
+      },
+      "status": "OK"
+    },
+    "spot_flow": {
+      "name": "现货资金",
+      "score": 33.12,
+      "change_7d": -37.49,
+      "contribution": 6.625,
+      "weight": 0.2,
+      "coverage": 0.65,
+      "sub_indicators": {
+        "S1": {
+          "raw_latest": 0.039,
+          "score_latest": 85.3881,
+          "weight": 0.35
+        },
+        "S2": {
+          "raw_latest": 0.0365,
+          "score_latest": 83.7443,
+          "weight": 0.2
+        },
+        "S3": {
+          "raw_latest": -0.3799,
+          "score_latest": 22.6484,
+          "weight": 0.2
+        },
+        "S4": {
+          "raw_latest": -0.9988,
+          "score_latest": 1.0046,
+          "weight": 0.25
+        }
+      },
+      "sources": [
+        "Binance",
+        "CoinPaprika"
+      ],
+      "proxy_notes": {
+        "S1": "Binance spot taker-buy volume ratio - single-exchange proxy, not full-market CVD.",
+        "S2": "Binance spot taker-buy volume ratio - single-exchange proxy.",
+        "S3": "BTC+ETH Binance spot quote volume vs 30d average.",
+        "S4": "Aggregated TOP-N CoinPaprika volume_24h vs 30d average (market demand proxy)."
+      },
+      "status": "OK"
+    },
+    "leverage": {
+      "name": "杠杆风险",
+      "score": 1.07,
+      "change_7d": -54.87,
+      "contribution": 0.161,
+      "weight": 0.15,
+      "coverage": 0.2,
+      "sub_indicators": {
+        "L1": {
+          "raw_latest": 5768064742.4345,
+          "score_latest": 67.3807,
+          "weight": 0.3
+        },
+        "L2": {
+          "raw_latest": 0.0012,
+          "score_latest": 24.5283,
+          "weight": 0.3
+        },
+        "L4": {
+          "raw_latest": 0.0032,
+          "score_latest": 38.403,
+          "weight": 0.2
+        },
+        "L3": {
+          "raw_latest": 0.0031,
+          "score_latest": 1.07,
+          "weight": 0.2
+        }
+      },
+      "sources": [
+        "Binance",
+        "Gate.io"
+      ],
+      "proxy_notes": {
+        "L1": "BTC+ETH aggregate open interest value (Binance USDT-M; Gate.io USDT perpetual fallback when Binance futures is geo-blocked).",
+        "L2": "OI-weighted 7d mean funding rate (% per interval) = Σ(fr·OI)/Σ(OI) over the window.",
+        "L3": "Futures/spot quote-volume ratio (BTC+ETH), futures leg may be Gate.io fallback.",
+        "L4": "14d mean absolute funding rate (% per interval) - crowding from both long and short side."
+      },
+      "status": "OK"
+    },
+    "valuation": {
+      "name": "情绪估值",
+      "score": 19.0,
+      "change_7d": 9.92,
+      "contribution": 3.8,
+      "weight": 0.2,
+      "coverage": 0.25,
+      "sub_indicators": {
+        "V1": {
+          "raw_latest": 19.0,
+          "score_latest": 19.0,
+          "weight": 0.25
+        },
+        "V3": {
+          "raw_latest": -0.2664,
+          "score_latest": 6.544,
+          "weight": 0.25
+        },
+        "V2": {
+          "raw_latest": -0.3638,
+          "score_latest": 20.3125,
+          "weight": 0.25
+        },
+        "V4": {
+          "raw_latest": -0.5407,
+          "score_latest": 2.0997,
+          "weight": 0.25
+        }
+      },
+      "sources": [
+        "Alternative.me",
+        "Binance"
+      ],
+      "proxy_notes": {
+        "V1": "Crypto Fear & Greed Index (already 0-100).",
+        "V2": "BTC vs 200-week SMA deviation; requires ~5y price history.",
+        "V3": "BTC vs 200-day SMA deviation.",
+        "V4": "PROXY: 365d return minus 60d annualised realised volatility. NOT MVRV/NUPL."
+      },
+      "status": "OK"
+    }
+  },
+  "market": {
+    "btc": {
+      "price": 50017.38,
+      "change_24h_pct": 4.032,
+      "high_24h": 50150.0,
+      "low_24h": 47703.3,
+      "volume_24h_quote": 1047375616.3111,
+      "source": "Binance"
+    },
+    "eth": {
+      "price": 1597.75,
+      "change_24h_pct": 3.906,
+      "high_24h": 1603.3,
+      "low_24h": 1533.89,
+      "volume_24h_quote": 440551414.5115,
+      "source": "Binance"
+    },
+    "global": {
+      "market_cap_usd": 1895612917562.0,
+      "volume_24h_usd": 59970397495.0,
+      "btc_dominance": 52.92,
+      "market_cap_change_24h": 2.82,
+      "last_updated": 1798674876,
+      "source": "CoinPaprika",
+      "stale": false
+    }
+  },
+  "status": {
+    "model_status": "DATA INSUFFICIENT",
+    "model_status_reason": "未达到正式发布条件（有效因子≥4、加权覆盖≥80%、BTC 核心行情有效）",
+    "data_coverage": {
+      "ratio": 0.4175,
+      "level": "LOW",
+      "per_factor": {
+        "trend": {
+          "coverage": 0.15,
+          "score": 30.44,
+          "weight": 0.25,
+          "missing_sub_indicators": [],
+          "status": "DEGRADED"
+        },
+        "breadth": {
+          "coverage": 0.85,
+          "score": 21.22,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "OK"
+        },
+        "spot_flow": {
+          "coverage": 0.65,
+          "score": 33.12,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "DEGRADED"
+        },
+        "leverage": {
+          "coverage": 0.2,
+          "score": 1.07,
+          "weight": 0.15,
+          "missing_sub_indicators": [],
+          "status": "DEGRADED"
+        },
+        "valuation": {
+          "coverage": 0.25,
+          "score": 19.0,
+          "weight": 0.2,
+          "missing_sub_indicators": [],
+          "status": "DEGRADED"
+        }
+      },
+      "definition": "Σ(因子权重 × 该因子子指标覆盖率)，非仅统计有效因子个数",
+      "non_complete_model": true,
+      "effective_normalised_weights": {
+        "trend": 0.25,
+        "breadth": 0.2,
+        "spot_flow": 0.2,
+        "leverage": 0.15,
+        "valuation": 0.2
+      }
+    },
+    "history_status": {
+      "status": "NORMAL",
+      "history_days": 1234,
+      "required_days": 1095,
+      "coverage_start": "2023-08-16",
+      "coverage_end": "2026-12-31",
+      "note": "历史窗口已满足 3 年滚动百分位要求"
+    },
+    "checks_passed": 7,
+    "checks_total": 7,
+    "stale_data_days": 0,
+    "errored_sources": [
+      "Bybit"
+    ]
+  },
+  "snapshot_type": "daily",
+  "snapshot_id": "2026-12-31"
+}
