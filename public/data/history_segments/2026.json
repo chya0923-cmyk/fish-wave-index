@@ -4969,7 +4969,7 @@
       "valuation": 56.1351,
       "fwd_7d_pct": -2.08,
       "fwd_30d_pct": -9.37,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -41.79,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -6049,7 +6049,7 @@
       "leverage": 62.0587,
       "valuation": 11.2776,
       "fwd_7d_pct": -19.88,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -16.29,
       "fwd_90d_pct": null
     },
     {
@@ -6462,7 +6462,7 @@
       "spot_flow": 54.1963,
       "leverage": 57.2547,
       "valuation": 10.0112,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -1.14,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
     },
@@ -6559,17 +6559,17 @@
     {
       "date": "2026-12-31",
       "timestamp": "2026-12-31T00:00:00+00:00",
-      "fwi": 33.52,
-      "cm": 94.2899,
-      "fri": 74.3109,
+      "fwi": 33.03,
+      "cm": 93.8724,
+      "fri": 72.6762,
       "stage": "ACCUMULATION",
-      "btc_price": 49570.37,
+      "btc_price": 49382.95,
       "formula_version": "FWI-1.0.0",
-      "trend": 11.7134,
-      "breadth": 30.3059,
-      "spot_flow": 71.8447,
-      "leverage": 51.9759,
-      "valuation": 11.808,
+      "trend": 11.2746,
+      "breadth": 30.21,
+      "spot_flow": 72.7717,
+      "leverage": 48.6083,
+      "valuation": 11.6186,
       "fwd_7d_pct": null,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
