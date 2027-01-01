@@ -871,19 +871,19 @@
       "start": "2027-01-01",
       "end": "2027-01-01",
       "bars": 1,
-      "fwi_open": 26.17,
-      "fwi_close": 26.17,
-      "fwi_avg": 26.17,
-      "cm_avg": 90.19,
-      "fri_avg": 76.22,
-      "btc_close": 49336.17,
+      "fwi_open": 25.91,
+      "fwi_close": 25.91,
+      "fwi_avg": 25.91,
+      "cm_avg": 89.83,
+      "fri_avg": 76.27,
+      "btc_close": 49273.33,
       "stage": "ACCUMULATION",
       "factors": {
-        "trend": 11.58,
-        "breadth": 30.58,
-        "spot_flow": 40.75,
+        "trend": 11.38,
+        "breadth": 30.56,
+        "spot_flow": 39.74,
         "leverage": 44.78,
-        "valuation": 11.47
+        "valuation": 11.42
       },
       "formula_version": "FWI-1.0.0"
     }
