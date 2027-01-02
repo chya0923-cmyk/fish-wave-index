@@ -4987,7 +4987,7 @@
       "valuation": 57.1953,
       "fwd_7d_pct": -3.19,
       "fwd_30d_pct": -10.49,
-      "fwd_90d_pct": null,
+      "fwd_90d_pct": -45.41,
       "formula_version": "FWI-1.0.0"
     },
     {
@@ -6067,7 +6067,7 @@
       "leverage": 53.126,
       "valuation": 5.1475,
       "fwd_7d_pct": -7.57,
-      "fwd_30d_pct": null,
+      "fwd_30d_pct": -10.63,
       "fwd_90d_pct": null
     },
     {
@@ -6480,7 +6480,7 @@
       "spot_flow": 13.7306,
       "leverage": 46.7458,
       "valuation": 9.8976,
-      "fwd_7d_pct": null,
+      "fwd_7d_pct": -4.27,
       "fwd_30d_pct": null,
       "fwd_90d_pct": null
     },
